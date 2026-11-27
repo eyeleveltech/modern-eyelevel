@@ -1,8 +1,10 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import GreenButton from "@/components/shared/GreenButton";
 
 const ContactDirectDetails = () => {
@@ -116,7 +118,7 @@ const ContactDirectDetails = () => {
               </p>
             </div>
           </div>
-          <Link to="/booking" className="w-full md:w-auto mt-2 md:mt-0">
+          <Link href="/booking" className="w-full md:w-auto mt-2 md:mt-0">
             <Button variant="outline" className="w-full rounded-full border border-primary/50 text-primary hover:bg-primary/10 hover:text-primary bg-transparent px-6 py-5 font-bricolage h-12 flex items-center justify-center gap-2 transition-colors">
               Let's talk
               <ArrowUpRight className="w-4 h-4" />

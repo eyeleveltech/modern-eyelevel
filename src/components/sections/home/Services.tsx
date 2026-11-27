@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Megaphone, TrendingUp, Palette, Target, Zap, BarChart3 } from "lucide-react";

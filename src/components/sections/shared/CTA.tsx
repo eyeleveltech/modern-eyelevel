@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import mascotThumbsup from "@/assets/global/mascot/mascot-thumbsup.png";
 import { Button } from "@/components/ui/button";

@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
@@ -34,7 +36,7 @@ export const CTASection = () => {
           {...scrollAnimProps}
           className="flex flex-col sm:flex-row items-center gap-6"
         >
-          <Link to="/booking">
+          <Link href="/booking">
             <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full">
               Book a free 30-min diagnostic
             </Button>

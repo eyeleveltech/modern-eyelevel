@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
-import SEO from "@/components/utils/SEO";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GreenButton from "@/components/shared/GreenButton";
@@ -31,7 +32,7 @@ export const HeroSection = () => {
             <p className="font-bricolage text-sm md:text-base lg:text-base max-w-3xl mx-auto mb-12 leading-relaxed text-foreground/80">
               Chennai and Coimbatore manufacturers. Your market moved online. Your marketing needs to catch up.
             </p>
-            <Link to="/booking" className="w-full sm:w-auto block sm:inline-block">
+            <Link href="/booking" className="w-full sm:w-auto block sm:inline-block">
               <Button
                 size="lg"
                 className="group w-full sm:w-auto px-6 py-5 md:px-10 md:py-7 text-sm md:text-lg flex justify-center items-center"

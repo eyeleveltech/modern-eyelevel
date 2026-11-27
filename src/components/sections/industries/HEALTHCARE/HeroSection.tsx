@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
-import SEO from "@/components/utils/SEO";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GreenButton from "@/components/shared/GreenButton";
@@ -35,7 +36,7 @@ export const HeroSection = () => {
             >
               Patient acquisition built on trust architecture, not product marketing.
             </motion.p>
-            <Link to="/booking" className="w-full sm:w-auto block sm:inline-block">
+            <Link href="/booking" className="w-full sm:w-auto block sm:inline-block">
               <Button
                 size="lg"
                 className="group w-full sm:w-auto px-6 py-6 md:px-10 md:py-7 text-sm md:text-lg flex justify-center items-center"

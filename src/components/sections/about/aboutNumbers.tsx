@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, animate, useInView } from "framer-motion";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { useEffect, useRef, useState } from "react";

@@ -1,7 +1,9 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
 import { forwardRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 const WhatsappMarketingStackSection = forwardRef<HTMLElement>((_, ref) => {
   return (
@@ -30,7 +32,7 @@ const WhatsappMarketingStackSection = forwardRef<HTMLElement>((_, ref) => {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center w-full relative z-10 font-bricolage">
-          <Link to="/booking">
+          <Link href="/booking">
             <Button
               size="lg"
               className="group px-10 py-7 mt-5 text-base md:text-lg"

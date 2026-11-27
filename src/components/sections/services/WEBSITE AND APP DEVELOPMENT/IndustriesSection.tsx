@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -9,9 +11,7 @@ import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
 import { CardsParallax } from "@/components/shared/CardsParallax";
-import { websiteDesignAndDevelopmentSchema, breadcrumbSchema } from "@/hooks/schemas";
 import realestateImg from "@/assets/pages/homepage/realestate.webp";
 import healthcareImg from "@/assets/pages/homepage/healthcare.webp";
 import automotiveImg from "@/assets/pages/homepage/automotive.webp";

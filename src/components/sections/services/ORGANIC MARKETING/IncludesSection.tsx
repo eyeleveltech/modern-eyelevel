@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -9,9 +11,7 @@ import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
-import { CardsParallax, type iCardItem } from "@/components/shared/CardsParallax";
-import { aiEraSeoSchema, breadcrumbSchema } from "@/hooks/schemas";
+import { CardsParallax } from "@/components/shared/CardsParallax";
 
 export const IncludesSection = () => {
   const scrollAnimProps = {
@@ -45,10 +45,10 @@ export const IncludesSection = () => {
             <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">CORE OPTIMIZATION</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/organic-marketing/seo-aeo-geo" className="hover:text-primary hover:underline underline-offset-4 transition-colors">SEO / AEO / GEO</Link>
+                <Link href="/services/organic-marketing/seo-aeo-geo" className="hover:text-primary hover:underline underline-offset-4 transition-colors">SEO / AEO / GEO</Link>
               </li>
               <li>
-                <Link to="/services/organic-marketing/bing-optimization" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Bing Optimization</Link>
+                <Link href="/services/organic-marketing/bing-optimization" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Bing Optimization</Link>
               </li>
             </ul>
           </motion.div>
@@ -64,10 +64,10 @@ export const IncludesSection = () => {
             <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">PLATFORM SETUPS</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/organic-marketing/google-search-console" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Google Search Console</Link>
+                <Link href="/services/organic-marketing/google-search-console" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Google Search Console</Link>
               </li>
               <li>
-                <Link to="/services/organic-marketing/google-business-profile" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Google Business Profile (Google My Business)</Link>
+                <Link href="/services/organic-marketing/google-business-profile" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Google Business Profile (Google My Business)</Link>
               </li>
             </ul>
           </motion.div>

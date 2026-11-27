@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Search, Target, MousePointerClick, LineChart } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
@@ -35,13 +37,13 @@ export const IncludesSection = () => {
           </h3>
           <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
             <li>
-              <Link to="/services/performance-marketing/strategy-and-budgeting" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Strategy & Budgeting</Link>
+              <Link href="/services/performance-marketing/strategy-and-budgeting" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Strategy & Budgeting</Link>
             </li>
             <li>
-              <Link to="/services/performance-marketing/audience-selection-and-setup" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Audience Selection & Setup</Link>
+              <Link href="/services/performance-marketing/audience-selection-and-setup" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Audience Selection & Setup</Link>
             </li>
             <li>
-              <Link to="/services/performance-marketing/ad-campaign-setup" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Ad Campaign Setup</Link>
+              <Link href="/services/performance-marketing/ad-campaign-setup" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Ad Campaign Setup</Link>
             </li>
           </ul>
         </motion.div>
@@ -60,7 +62,7 @@ export const IncludesSection = () => {
           </h3>
           <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
             <li>
-              <Link to="/services/performance-marketing/website-landing-page-development" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Website / Landing Page Development</Link>
+              <Link href="/services/performance-marketing/website-landing-page-development" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Website / Landing Page Development</Link>
             </li>
           </ul>
         </motion.div>
@@ -79,13 +81,13 @@ export const IncludesSection = () => {
           </h3>
           <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
             <li>
-              <Link to="/services/performance-marketing/conversion-tracking" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Conversion Tracking</Link>
+              <Link href="/services/performance-marketing/conversion-tracking" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Conversion Tracking</Link>
             </li>
             <li>
-              <Link to="/services/performance-marketing/marketing-automation" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Marketing Automation</Link>
+              <Link href="/services/performance-marketing/marketing-automation" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Marketing Automation</Link>
             </li>
             <li>
-              <Link to="/services/performance-marketing/performance-analysis-and-reporting" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Performance Analysis & Reporting</Link>
+              <Link href="/services/performance-marketing/performance-analysis-and-reporting" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Performance Analysis & Reporting</Link>
             </li>
           </ul>
         </motion.div>

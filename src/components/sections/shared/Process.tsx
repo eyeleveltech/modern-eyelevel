@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import mascotTrophy from "@/assets/global/mascot/mascot-trophy-new.png";
 

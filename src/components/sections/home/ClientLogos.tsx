@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import logo_1 from "@/assets/global/logos/logo_1.png";
 import logo_2 from "@/assets/global/logos/logo_2.png";

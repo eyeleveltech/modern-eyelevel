@@ -1,5 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
@@ -26,7 +28,7 @@ const JoinUs = () => {
             30 minutes. No pitch deck. We will tell you what we see.
           </p>
 
-          <Link to="/booking">
+          <Link href="/booking">
             <Button className="group h-12 md:h-14 px-5 md:px-8 text-sm md:text-base font-semibold w-full sm:w-auto">
               <span>Book a free 30-min diagnostic</span>
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />

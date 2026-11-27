@@ -1,7 +1,9 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Search, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
@@ -9,24 +11,16 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import GreenButton from "@/components/shared/GreenButton";
 import WavyUnderline from "@/components/shared/WavyUnderline";
-import SEO from "@/components/utils/SEO";
 import {
   ALL_BLOGS_CATEGORY,
   BlogPost,
   blogCategories,
-  getBlogArchiveSchema,
   getBlogCategoryUrl,
 } from "@/data/blogs";
-import { blogPageSchema, breadcrumbSchema, faqPageSchema } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
 import FAQSection from "@/components/sections/shared/FAQSection";
 
 type BlogArchiveProps = {
-  title: string;
-  description: string;
-  keywords?: string[];
-  canonical: string;
-  url: string;
   heroLabel: string;
   heroTitle: string;
   posts: BlogPost[];
@@ -34,11 +28,6 @@ type BlogArchiveProps = {
 };
 
 const BlogArchive = ({
-  title,
-  description,
-  keywords,
-  canonical,
-  url,
   heroLabel,
   heroTitle,
   posts,
@@ -128,46 +117,8 @@ const BlogArchive = ({
     return () => observer.disconnect();
   }, []);
 
-  const baseUrl = "https://theeyelevelstudio.com";
-  
-  const breadcrumbs = activeCategory === ALL_BLOGS_CATEGORY
-    ? breadcrumbSchema([
-        { name: "Home", url: `${baseUrl}/` },
-        { name: "Blog", url: `${baseUrl}/blog` },
-      ])
-    : breadcrumbSchema([
-        { name: "Home", url: `${baseUrl}/` },
-        { name: "Blog", url: `${baseUrl}/blog` },
-        { name: activeCategory, url: `${baseUrl}${getBlogCategoryUrl(activeCategory)}` },
-      ]);
-
-  const archiveSchema = getBlogArchiveSchema(activeCategory);
-  const schemas = Array.isArray(archiveSchema)
-    ? [
-        ...(activeCategory === ALL_BLOGS_CATEGORY ? [blogPageSchema] : []),
-        ...archiveSchema,
-        breadcrumbs,
-        faqPageSchema(faqs["Blog"], { url }),
-      ]
-    : [
-        ...(activeCategory === ALL_BLOGS_CATEGORY ? [blogPageSchema] : []),
-        archiveSchema,
-        breadcrumbs,
-        faqPageSchema(faqs["Blog"], { url }),
-      ];
-
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-secondary">
-      <SEO
-        title={title}
-        description={description}
-        keywords={keywords}
-        image={posts[0]?.image ? `${baseUrl}${posts[0].image}` : undefined}
-        imageAlt={posts[0]?.title ?? title}
-        schema={schemas}
-        canonical={canonical}
-        url={url}
-      />
       <Header />
 
       <section
@@ -257,7 +208,7 @@ const BlogArchive = ({
                     transition={{ delay: index * 0.05 }}
                   >
                     <Link
-                      to={getBlogCategoryUrl(category)}
+                      href={getBlogCategoryUrl(category)}
                       className="block px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 font-bricolage"
                       style={{
                         backgroundColor: isActive
@@ -292,7 +243,7 @@ const BlogArchive = ({
                 className="group h-full flex flex-col"
               >
                 <Link
-                  to={`/blog/${post.slug}`}
+                  href={`/blog/${post.slug}`}
                   className="flex flex-col h-full rounded-3xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E2FEA5]/40 focus-visible:ring-offset-0"
                 >
                   <div className="flex flex-col h-full rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-brand-hover bg-[rgba(248,255,232,0.03)] border border-primary/15 hover:border-primary/30">

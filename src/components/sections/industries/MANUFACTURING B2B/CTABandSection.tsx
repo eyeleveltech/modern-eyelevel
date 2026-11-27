@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
-import SEO from "@/components/utils/SEO";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GreenButton from "@/components/shared/GreenButton";
@@ -24,7 +25,7 @@ export const CTABandSection = () => {
             30 minutes. No pitch deck. We will tell you what we see.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 w-full max-w-[280px] sm:max-w-none mx-auto">
-            <Link to="/booking" className="w-full sm:w-auto">
+            <Link href="/booking" className="w-full sm:w-auto">
               <Button
                 size="lg"
                 className="group w-full sm:w-auto px-6 py-5 md:px-10 md:py-7 text-sm md:text-lg flex justify-center items-center"
@@ -34,7 +35,7 @@ export const CTABandSection = () => {
               </Button>
             </Link>
             <Link
-              to="/industries"
+              href="/industries"
               className="w-full sm:w-auto font-bricolage font-semibold text-primary hover:text-primary/80 border-2 border-primary/20 hover:bg-primary/10 rounded-full transition-all flex items-center justify-center gap-2 px-6 py-4 md:px-8 md:py-4 text-sm md:text-lg"
             >
               See all industries

@@ -1,6 +1,8 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 
@@ -39,7 +41,7 @@ const CTABand = () => {
             size="lg"
             className="group px-5 sm:px-10 py-4 mt-5 text-sm md:text-lg w-full sm:w-auto"
           >
-            <Link to="/booking">
+            <Link href="/booking">
               Book a free 30-min diagnostic
               <ArrowRight className="ml-3 w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
             </Link>

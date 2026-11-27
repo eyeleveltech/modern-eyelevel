@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef } from "react";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
@@ -7,11 +9,9 @@ import WavyUnderline from "@/components/shared/WavyUnderline";
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { CardsParallax, type iCardItem } from "@/components/shared/CardsParallax";
-import { socialMediaManagementSchema, breadcrumbSchema } from "@/hooks/schemas";
+import { CardsParallax } from "@/components/shared/CardsParallax";
 
 export const WhoIsItForSection = () => {
   const scrollAnimProps = {

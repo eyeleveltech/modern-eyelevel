@@ -1,5 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
@@ -152,7 +154,7 @@ const ServicesHero = () => {
         </motion.p>
       </div>
       <div className="flex items-center rounded-full relative font-bricolage z-1000 mt-8 justify-start gap-4">
-        <Link to="/booking">
+        <Link href="/booking">
           <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full">
             Book a free 30-min diagnostic
           </Button>

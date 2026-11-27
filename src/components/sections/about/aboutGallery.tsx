@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import teamImage1 from "@/assets/content/works/galleries/about/aboutImage1.jpeg";

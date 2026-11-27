@@ -1,3 +1,5 @@
+"use client";
+
 import industryEducation from "@/assets/pages/industries/edu.webp";
 import industrySports from "@/assets/pages/industries/sport.webp";
 import industryRealestate from "@/assets/pages/industries/new/realestate.webp";

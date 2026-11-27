@@ -1,5 +1,8 @@
+"use client";
+
 import { useState, useEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ArrowUp } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -68,7 +71,7 @@ const Header = ({ compact = false }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const location = useLocation();
+  const pathname = usePathname() ?? "";
   const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -99,7 +102,7 @@ const Header = ({ compact = false }: HeaderProps) => {
   // Close menu when route changes
   useEffect(() => {
     setIsMenuOpen(false);
-  }, [location.pathname]);
+  }, [pathname]);
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -173,7 +176,7 @@ const Header = ({ compact = false }: HeaderProps) => {
           <div
             className="w-full bg-card border-3 border-brand-black shadow-neo-sm px-5 py-2 transition-all rounded-full flex items-center justify-between"
           >
-            <Link to="/" className="relative z-50 flex items-center">
+            <Link href="/" className="relative z-50 flex items-center">
               <img loading="lazy"
                 src={eyelevelLogo}
                 alt="Eyelevel Studio"
@@ -185,11 +188,11 @@ const Header = ({ compact = false }: HeaderProps) => {
             {!compact && (
               <div className="hidden lg:flex items-center space-x-6 font-bricolage z-50">
                 {navLinks.map((link) => {
-                  const isActive = location.pathname.startsWith(link.href);
+                  const isActive = pathname.startsWith(link.href);
                   return (
                     <Link
                       key={link.href}
-                      to={link.href}
+                      href={link.href}
                       className={`relative transition-colors text-[15px] ${isActive
                         ? "text-brand-black font-bold"
                         : "text-brand-black/70 hover:text-brand-black font-medium"
@@ -220,7 +223,7 @@ const Header = ({ compact = false }: HeaderProps) => {
               </div>
             ) : (
               <div className="hidden md:flex items-center rounded-full relative font-bricolage z-50">
-                <Link to="/booking">
+                <Link href="/booking">
                   <Button
                     size="sm"
                     className="px-6 font-semibold"
@@ -294,9 +297,9 @@ const Header = ({ compact = false }: HeaderProps) => {
                         transition={{ delay: index * 0.05 }}
                       >
                         <Link
-                          to={link.href}
+                          href={link.href}
                           onClick={() => setIsMenuOpen(false)}
-                          className={`font-dela text-xl md:text-2xl lg:text-3xl tracking-[0.08em] transition-all duration-200 text-primary hover:scale-105 block py-3 md:py-2 text-center ${location.pathname.startsWith(link.href) ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
+                          className={`font-dela text-xl md:text-2xl lg:text-3xl tracking-[0.08em] transition-all duration-200 text-primary hover:scale-105 block py-3 md:py-2 text-center ${pathname.startsWith(link.href) ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
                         >
                           {link.label.toUpperCase()}
                         </Link>

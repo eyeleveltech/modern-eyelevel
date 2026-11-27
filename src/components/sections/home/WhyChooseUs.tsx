@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Target, Crosshair, Users, Quote } from "lucide-react";
 import {

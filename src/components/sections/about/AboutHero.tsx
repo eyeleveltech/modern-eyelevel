@@ -1,5 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { useEffect, useRef, useState } from "react";
@@ -143,7 +145,7 @@ const AboutHero = () => {
                     Eyelevel was not built by an agency chasing clients. It was built by a marketing head who spent 15 years hiring agencies, and knowing exactly what they failed to deliver.
                 </motion.p>
                 <div className="flex items-center rounded-full relative font-bricolage z-1000 mt-8 justify-center gap-4">
-                    <Link to="/booking">
+                    <Link href="/booking">
                         <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full">
                             Book a free 30-min diagnostic
                         </Button>

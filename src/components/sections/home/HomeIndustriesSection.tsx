@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
@@ -109,7 +111,7 @@ const HomeIndustriesSection = () => {
         className="mt-12 md:mt-16 flex justify-center px-4"
       >
         <Link
-          to="/industries"
+          href="/industries"
         >
           <Button
             size="lg"

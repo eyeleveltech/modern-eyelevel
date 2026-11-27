@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -8,10 +10,8 @@ import WavyUnderline from "@/components/shared/WavyUnderline";
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
 import { Button } from "@/components/ui/button";
-import { CardsParallax, type iCardItem } from "@/components/shared/CardsParallax";
-import { socialMediaManagementSchema, breadcrumbSchema } from "@/hooks/schemas";
+import { CardsParallax } from "@/components/shared/CardsParallax";
 
 export const IncludesSection = () => {
   const scrollAnimProps = {
@@ -45,10 +45,10 @@ export const IncludesSection = () => {
             <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">STRATEGY & MANAGEMENT</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/social-media-management/social-media-strategy" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Social Media Strategy</Link>
+                <Link href="/services/social-media-management/social-media-strategy" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Social Media Strategy</Link>
               </li>
               <li>
-                <Link to="/services/social-media-management/social-media-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Social Media Management</Link>
+                <Link href="/services/social-media-management/social-media-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Social Media Management</Link>
               </li>
             </ul>
           </motion.div>
@@ -64,10 +64,10 @@ export const IncludesSection = () => {
             <h3 className="font-dela text-xl md:text-2xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">CONTENT & DESIGN</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/social-media-management/content-creation" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Content Creation</Link>
+                <Link href="/services/social-media-management/content-creation" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Content Creation</Link>
               </li>
               <li>
-                <Link to="/services/social-media-management/designing-and-creative-services" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Designing & Creative Services</Link>
+                <Link href="/services/social-media-management/designing-and-creative-services" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Designing & Creative Services</Link>
               </li>
             </ul>
           </motion.div>
@@ -83,10 +83,10 @@ export const IncludesSection = () => {
             <h3 className="font-dela text-xl md:text-2xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">PARTNERSHIPS</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/social-media-management/influencer-marketing" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Influencer Marketing</Link>
+                <Link href="/services/social-media-management/influencer-marketing" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Influencer Marketing</Link>
               </li>
               <li>
-                <Link to="/services/social-media-management/celebrity-and-brand-partnerships" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Celebrity & Brand Partnerships</Link>
+                <Link href="/services/social-media-management/celebrity-and-brand-partnerships" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Celebrity & Brand Partnerships</Link>
               </li>
             </ul>
           </motion.div>
@@ -102,13 +102,13 @@ export const IncludesSection = () => {
             <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">PRODUCTION & STUDIO</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/social-media-management/photography-and-camera-crew" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Photography & Camera Crew</Link>
+                <Link href="/services/social-media-management/photography-and-camera-crew" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Photography & Camera Crew</Link>
               </li>
               <li>
-                <Link to="/services/social-media-management/videography" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Videography</Link>
+                <Link href="/services/social-media-management/videography" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Videography</Link>
               </li>
               <li>
-                <Link to="/services/social-media-management/podcast-studio-setup" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Podcast Studio Setup</Link>
+                <Link href="/services/social-media-management/podcast-studio-setup" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Podcast Studio Setup</Link>
               </li>
             </ul>
           </motion.div>

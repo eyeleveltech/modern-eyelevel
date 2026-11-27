@@ -1,5 +1,7 @@
+"use client";
+
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ServiceGallery from "@/components/sections/services/ServiceGallery";
@@ -236,7 +238,7 @@ const ServicesList = () => {
                       transition={{ delay: 0.5 }}
                       className="pt-4"
                     >
-                      <Link to={service.cta.link}>
+                      <Link href={service.cta.link}>
                         <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full group overflow-hidden relative">
                           <span className="relative z-10 flex items-center gap-2">
                             {service.cta.text.replace("→", "")}

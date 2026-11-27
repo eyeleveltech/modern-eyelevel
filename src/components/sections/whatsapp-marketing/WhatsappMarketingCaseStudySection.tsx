@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect, useRef } from "react";
 import WhatsappMarketingSectionHeader from "./WhatsappMarketingSectionHeader";
 import { Iphone } from "@/components/ui/iphone";

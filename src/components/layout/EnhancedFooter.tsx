@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -15,7 +17,7 @@ import {
   Facebook,
   Youtube,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
@@ -414,7 +416,7 @@ const EnhancedFooter = ({
                       </span>
                     </a>
                     <Link
-                      to="/booking"
+                      href="/booking"
                       className="flex items-center gap-3 hover:opacity-80 transition-colors group text-primary"
                     >
                       <div
@@ -772,13 +774,13 @@ const EnhancedFooter = ({
             </p>
             <div className="flex gap-6">
               <Link
-                to="/terms-and-condition"
+                href="/terms-and-condition"
                 className="text-white/40 hover:text-primary transition-colors text-sm font-bricolage"
               >
                 Terms & Conditions
               </Link>
               <Link
-                to="/privacy-policy"
+                href="/privacy-policy"
                 className="text-white/40 hover:text-primary transition-colors text-sm font-bricolage"
               >
                 Privacy Policy

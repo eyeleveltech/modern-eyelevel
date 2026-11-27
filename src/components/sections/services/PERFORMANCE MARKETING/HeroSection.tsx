@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Star18 } from "@/components/shared/Star18";
 import WavyUnderline from "@/components/shared/WavyUnderline";
@@ -78,7 +80,7 @@ export const HeroSection = () => {
           transition={{ delay: 1.1 }}
           className="flex items-center rounded-full relative font-bricolage z-1000 justify-start gap-4"
         >
-          <Link to="/booking">
+          <Link href="/booking">
             <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full group overflow-hidden relative">
               <span className="relative z-10">Book a free 30-min diagnostic</span>
               <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />

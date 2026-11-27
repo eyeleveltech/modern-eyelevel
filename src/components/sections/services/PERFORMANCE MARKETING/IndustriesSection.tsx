@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { CardsParallax } from "@/components/shared/CardsParallax";

@@ -1,7 +1,9 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 const AnnouncementBar = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -42,7 +44,7 @@ const AnnouncementBar = () => {
           <div className="relative py-3 px-4">
             <div className="max-w-7xl mx-auto flex items-center justify-center gap-4">
               <Link
-                to="/booking"
+                href="/booking"
                 className="flex items-center gap-2 group"
               >
                 <span

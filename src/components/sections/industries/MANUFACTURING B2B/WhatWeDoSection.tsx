@@ -1,7 +1,8 @@
-import { Link } from "react-router-dom";
+"use client";
+
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
-import SEO from "@/components/utils/SEO";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import GreenButton from "@/components/shared/GreenButton";
@@ -34,7 +35,7 @@ export const WhatWeDoSection = () => {
               {services.map((service, i) => (
                 <Link
                   key={i}
-                  to={`/services/${service.slug}`}
+                  href={`/services/${service.slug}`}
                   className={`block group w-full h-full max-w-[350px] md:max-w-none lg:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`}
                 >
                   <motion.div 

@@ -1,8 +1,10 @@
+"use client";
+
 import { MouseEvent } from "react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 

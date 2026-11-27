@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -9,9 +11,7 @@ import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
-import { CardsParallax, type iCardItem } from "@/components/shared/CardsParallax";
-import { contentAndCreativeSchema, breadcrumbSchema } from "@/hooks/schemas";
+import { CardsParallax } from "@/components/shared/CardsParallax";
 
 export const IncludesSection = () => {
   const scrollAnimProps = {
@@ -47,19 +47,19 @@ export const IncludesSection = () => {
             </h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/ai-and-video-production/tvc-commercial-videos" className="hover:text-primary hover:underline underline-offset-4 transition-colors">TVC / Commercial Videos</Link>
+                <Link href="/services/ai-and-video-production/tvc-commercial-videos" className="hover:text-primary hover:underline underline-offset-4 transition-colors">TVC / Commercial Videos</Link>
               </li>
               <li>
-                <Link to="/services/ai-and-video-production/reels-and-stories" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Reels & Stories</Link>
+                <Link href="/services/ai-and-video-production/reels-and-stories" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Reels & Stories</Link>
               </li>
               <li>
-                <Link to="/services/ai-and-video-production/documentary-videos" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Documentary Videos</Link>
+                <Link href="/services/ai-and-video-production/documentary-videos" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Documentary Videos</Link>
               </li>
               <li>
-                <Link to="/services/ai-and-video-production/ugc-content" className="hover:text-primary hover:underline underline-offset-4 transition-colors">UGC Content</Link>
+                <Link href="/services/ai-and-video-production/ugc-content" className="hover:text-primary hover:underline underline-offset-4 transition-colors">UGC Content</Link>
               </li>
               <li>
-                <Link to="/services/ai-and-video-production/digital-advertisements" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Digital Advertisements</Link>
+                <Link href="/services/ai-and-video-production/digital-advertisements" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Digital Advertisements</Link>
               </li>
             </ul>
           </motion.div>
@@ -77,10 +77,10 @@ export const IncludesSection = () => {
             </h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/ai-and-video-production/logo-animation" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Logo Animation</Link>
+                <Link href="/services/ai-and-video-production/logo-animation" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Logo Animation</Link>
               </li>
               <li>
-                <Link to="/services/ai-and-video-production/motion-graphics" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Motion Graphics</Link>
+                <Link href="/services/ai-and-video-production/motion-graphics" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Motion Graphics</Link>
               </li>
             </ul>
           </motion.div>

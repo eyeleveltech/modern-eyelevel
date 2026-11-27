@@ -1,6 +1,8 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Check, X, Trophy, Star, ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 
@@ -285,7 +287,7 @@ const ComparisonTable = () => {
             size="lg"
             className="group px-5 sm:px-10 py-4 mt-5 text-sm md:text-lg w-full sm:w-auto h-auto whitespace-normal text-center"
           >
-            <Link to="/booking" className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-0">
+            <Link href="/booking" className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-0">
               <span>Ready for the team that checks every box? Let's talk.</span>
               <ArrowRight className="sm:ml-3 w-5 h-5 shrink-0 group-hover:translate-x-1.5 transition-transform" />
             </Link>

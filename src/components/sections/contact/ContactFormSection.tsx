@@ -1,9 +1,11 @@
+"use client";
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -109,7 +111,7 @@ const ContactFormSection = () => {
             </p>
 
             <div className="flex flex-col items-center lg:items-start w-full max-w-md mx-auto lg:mx-0 px-2 sm:px-0 mt-4">
-              <Link to="/booking" className="w-full">
+              <Link href="/booking" className="w-full">
                 <Button className="w-full flex items-center justify-center gap-1 sm:gap-3 text-[12px] min-[380px]:text-[13px] sm:text-base px-1 sm:px-6 py-4 h-auto whitespace-normal rounded-full font-semibold transition-transform hover:translate-y-1 hover:shadow-none text-forest-dark"
                 >
                   <Calendar className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />

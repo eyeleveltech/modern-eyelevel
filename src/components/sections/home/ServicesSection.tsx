@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import GreenButton from "@/components/shared/GreenButton";
@@ -18,7 +20,7 @@ import {
   Plus,
   Minus
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -183,7 +185,7 @@ const ServicesSection = () => {
               </motion.h2>
             </div>
 
-            <Link to="/services" className="shrink-0 mt-2 md:mt-0">
+            <Link href="/services" className="shrink-0 mt-2 md:mt-0">
               <Button
                 className="bg-primary text-black border-2 border-black shadow-[4px_4px_0_0_#000] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] hover:bg-primary/90 rounded-full px-6 py-4 text-sm font-bricolage group transition-all"
               >
@@ -282,7 +284,7 @@ const ServicesSection = () => {
                       ))}
                     </div>
 
-                    <Link to={activeService.link} className="mt-auto shrink-0 pt-2">
+                    <Link href={activeService.link} className="mt-auto shrink-0 pt-2">
                       <Button className="bg-primary text-black border-2 border-black shadow-[4px_4px_0_0_#000] hover:shadow-none hover:translate-x-[4px] hover:translate-y-[4px] hover:bg-primary/90 rounded-full px-6 py-4 md:py-5 text-sm font-bricolage w-full md:w-fit group transition-all">
                         Learn More <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
                       </Button>

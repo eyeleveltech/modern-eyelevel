@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { Linkedin, Link as LinkIcon } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";

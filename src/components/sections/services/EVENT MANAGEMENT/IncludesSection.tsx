@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -9,9 +11,7 @@ import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
-import { CardsParallax, type iCardItem } from "@/components/shared/CardsParallax";
-import { brandAndIdentitySchema, breadcrumbSchema } from "@/hooks/schemas";
+import { CardsParallax } from "@/components/shared/CardsParallax";
 
 export const IncludesSection = () => {
   const scrollAnimProps = {
@@ -46,10 +46,10 @@ export const IncludesSection = () => {
             </h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/events/event-planning-and-organizing" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Event Planning & Organizing</Link>
+                <Link href="/services/events/event-planning-and-organizing" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Event Planning & Organizing</Link>
               </li>
               <li>
-                <Link to="/services/events/end-to-end-event-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">End-to-End Event Management</Link>
+                <Link href="/services/events/end-to-end-event-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">End-to-End Event Management</Link>
               </li>
             </ul>
           </motion.div>
@@ -67,10 +67,10 @@ export const IncludesSection = () => {
             </h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/events/sponsorship-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Sponsorship Management</Link>
+                <Link href="/services/events/sponsorship-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Sponsorship Management</Link>
               </li>
               <li>
-                <Link to="/services/events/event-branding" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Event Branding</Link>
+                <Link href="/services/events/event-branding" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Event Branding</Link>
               </li>
             </ul>
           </motion.div>

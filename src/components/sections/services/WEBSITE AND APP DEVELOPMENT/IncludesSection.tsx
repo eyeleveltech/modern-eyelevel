@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -9,9 +11,7 @@ import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
-import { CardsParallax, type iCardItem } from "@/components/shared/CardsParallax";
-import { websiteDesignAndDevelopmentSchema, breadcrumbSchema } from "@/hooks/schemas";
+import { CardsParallax } from "@/components/shared/CardsParallax";
 
 export const IncludesSection = () => {
   const scrollAnimProps = {
@@ -46,7 +46,7 @@ export const IncludesSection = () => {
             </h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/web-and-app-development/e-commerce-websites" className="hover:text-primary hover:underline underline-offset-4 transition-colors">E-Commerce Websites (Shopify / WooCommerce / Custom)</Link>
+                <Link href="/services/web-and-app-development/e-commerce-websites" className="hover:text-primary hover:underline underline-offset-4 transition-colors">E-Commerce Websites (Shopify / WooCommerce / Custom)</Link>
               </li>
             </ul>
           </motion.div>
@@ -64,10 +64,10 @@ export const IncludesSection = () => {
             </h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/web-and-app-development/catalogue-portfolio-websites" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Catalogue / Portfolio Websites</Link>
+                <Link href="/services/web-and-app-development/catalogue-portfolio-websites" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Catalogue / Portfolio Websites</Link>
               </li>
               <li>
-                <Link to="/services/web-and-app-development/brand-corporate-websites" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Brand / Corporate Websites</Link>
+                <Link href="/services/web-and-app-development/brand-corporate-websites" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Brand / Corporate Websites</Link>
               </li>
             </ul>
           </motion.div>
@@ -85,7 +85,7 @@ export const IncludesSection = () => {
             </h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link to="/services/web-and-app-development/mobile-app-development" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Mobile App Development</Link>
+                <Link href="/services/web-and-app-development/mobile-app-development" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Mobile App Development</Link>
               </li>
             </ul>
           </motion.div>

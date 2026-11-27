@@ -1,3 +1,5 @@
+"use client";
+
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { motion } from "framer-motion";
 

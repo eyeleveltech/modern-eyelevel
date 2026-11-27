@@ -1,7 +1,9 @@
+"use client";
+
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import GreenButton from "@/components/shared/GreenButton";
 
@@ -187,7 +189,7 @@ const FAQSection = ({
           className="mt-16 text-center"
         >
           <Link
-            to="/contact"
+            href="/contact"
             className="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-full px-6 py-3 hover:bg-white/10 hover:border-primary/30 transition-all duration-300 group"
           >
             <span className="text-white/60 font-bricolage text-sm">

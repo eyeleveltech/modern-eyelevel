@@ -1,5 +1,7 @@
+"use client";
+
 import { useRef } from "react";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -9,9 +11,7 @@ import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 import { Star18 } from "@/components/shared/Star18";
-import SEO from "@/components/utils/SEO";
-import { CardsParallax, type iCardItem } from "@/components/shared/CardsParallax";
-import { aiEraSeoSchema, breadcrumbSchema } from "@/hooks/schemas";
+import { CardsParallax } from "@/components/shared/CardsParallax";
 
 export const CTASection = () => {
   const scrollAnimProps = {
@@ -44,7 +44,7 @@ export const CTASection = () => {
             {...scrollAnimProps}
             className="flex flex-col sm:flex-row items-center gap-6"
           >
-            <Link to="/booking">
+            <Link href="/booking">
               <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full">
                 Book a free 30-min diagnostic
               </Button>
