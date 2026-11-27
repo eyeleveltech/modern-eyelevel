@@ -59,8 +59,8 @@ interface Experience {
   duration: string;
 }
 
-const createEducation = (): Education => ({
-  id: Date.now().toString(),
+const createEducation = (id = Date.now().toString()): Education => ({
+  id,
   degree: "",
   institution: "",
   year: "",
@@ -130,7 +130,7 @@ const Apply = () => {
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [education, setEducation] = useState<Education[]>(() => [
-    createEducation(),
+    createEducation("education-1"),
   ]);
   const [experience, setExperience] = useState<Experience[]>([]);
   const [isFresher, setIsFresher] = useState(false);

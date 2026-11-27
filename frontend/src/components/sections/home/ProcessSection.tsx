@@ -15,12 +15,11 @@ import GreenButton from "@/components/shared/GreenButton";
 type AnimationKey = "stare" | "scatt" | "blocks" | "gun";
 type AnimationMap = Partial<Record<AnimationKey, unknown>>;
 const animationOrder: AnimationKey[] = ["stare", "scatt", "blocks", "gun"];
-const animationLoaders: Record<AnimationKey, () => Promise<{ default: unknown }>> =
-{
-  stare: () => import("@/assets/animations/stacking-cards/stare.json"),
-  scatt: () => import("@/assets/animations/stacking-cards/scatt.json"),
-  blocks: () => import("@/assets/animations/stacking-cards/blocks.json"),
-  gun: () => import("@/assets/animations/stacking-cards/gun.json"),
+const animationUrls: Record<AnimationKey, string> = {
+  stare: "/animations/stacking-cards/stare.json",
+  scatt: "/animations/stacking-cards/scatt.json",
+  blocks: "/animations/stacking-cards/blocks.json",
+  gun: "/animations/stacking-cards/gun.json",
 };
 
 const processSteps = [
@@ -77,10 +76,19 @@ const ProcessSection = () => {
       return;
     }
     loadingAnimationsRef.current.add(key);
-    animationLoaders[key]()
-      .then((mod) => {
+    fetch(animationUrls[key])
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`Failed to load animation ${key}: ${res.status}`);
+        }
+        return res.json();
+      })
+      .then((data) => {
         loadedAnimationsRef.current.add(key);
-        setAnimations((prev) => ({ ...prev, [key]: mod.default }));
+        setAnimations((prev) => ({ ...prev, [key]: data }));
+      })
+      .catch((err) => {
+        console.error(`Failed to load animation ${key}:`, err);
       })
       .finally(() => {
         loadingAnimationsRef.current.delete(key);

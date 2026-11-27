@@ -122,8 +122,8 @@ const HowItConnects = () => {
               <svg className="absolute inset-0 w-full h-full pointer-events-none">
                 {services.map((item, index) => {
                   const angleRad = (item.angle * Math.PI) / 180;
-                  const x2 = 50 + radius * Math.cos(angleRad);
-                  const y2 = 50 + radius * Math.sin(angleRad);
+                  const x2 = Number((50 + radius * Math.cos(angleRad)).toFixed(4)) || 0;
+                  const y2 = Number((50 + radius * Math.sin(angleRad)).toFixed(4)) || 0;
                   return (
                     <line
                       key={`line-${index}`}
@@ -180,8 +180,8 @@ const HowItConnects = () => {
               {/* Radial Node Items */}
               {services.map((item, index) => {
                 const angleRad = (item.angle * Math.PI) / 180;
-                const left = 50 + radius * Math.cos(angleRad);
-                const top = 50 + radius * Math.sin(angleRad);
+                const left = Number((50 + radius * Math.cos(angleRad)).toFixed(4)) || 0;
+                const top = Number((50 + radius * Math.sin(angleRad)).toFixed(4)) || 0;
                 const Icon = item.icon;
 
                 return (

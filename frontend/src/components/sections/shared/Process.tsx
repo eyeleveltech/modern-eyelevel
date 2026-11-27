@@ -51,10 +51,10 @@ const Process = () => {
                     const startAngle = currentAngle;
                     currentAngle += angle;
                     
-                    const x1 = 50 + 40 * Math.cos((startAngle * Math.PI) / 180);
-                    const y1 = 50 + 40 * Math.sin((startAngle * Math.PI) / 180);
-                    const x2 = 50 + 40 * Math.cos(((startAngle + angle) * Math.PI) / 180);
-                    const y2 = 50 + 40 * Math.sin(((startAngle + angle) * Math.PI) / 180);
+                    const x1 = Number((50 + 40 * Math.cos((startAngle * Math.PI) / 180)).toFixed(4)) || 0;
+                    const y1 = Number((50 + 40 * Math.sin((startAngle * Math.PI) / 180)).toFixed(4)) || 0;
+                    const x2 = Number((50 + 40 * Math.cos(((startAngle + angle) * Math.PI) / 180)).toFixed(4)) || 0;
+                    const y2 = Number((50 + 40 * Math.sin(((startAngle + angle) * Math.PI) / 180)).toFixed(4)) || 0;
                     
                     const largeArc = angle > 180 ? 1 : 0;
                     

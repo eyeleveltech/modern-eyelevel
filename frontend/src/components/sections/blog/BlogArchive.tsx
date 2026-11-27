@@ -125,8 +125,8 @@ const BlogArchive = ({
     for (let i = 0; i < points * 2; i++) {
       const radius = i % 2 === 0 ? outerRadius : innerRadius;
       const angle = (Math.PI * i) / points - Math.PI / 2;
-      const x = cx + radius * Math.cos(angle);
-      const y = cy + radius * Math.sin(angle);
+      const x = Number((cx + radius * Math.cos(angle)).toFixed(4)) || 0;
+      const y = Number((cy + radius * Math.sin(angle)).toFixed(4)) || 0;
       pathData += `${i === 0 ? "M" : "L"} ${x} ${y} `;
     }
     pathData += "Z";
