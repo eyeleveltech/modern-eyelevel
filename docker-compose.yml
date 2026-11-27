@@ -6,13 +6,13 @@ services:
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: eyelevel_blog
+      POSTGRES_DB: eyelevel_web
       POSTGRES_USER: eyelevel
       POSTGRES_PASSWORD: eyelevel_dev_password
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U eyelevel -d eyelevel_blog"]
+      test: ["CMD-SHELL", "pg_isready -U eyelevel -d eyelevel_web"]
       interval: 5s
       timeout: 5s
       retries: 5

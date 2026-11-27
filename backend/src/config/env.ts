@@ -7,7 +7,7 @@ const envSchema = z.object({
   DATABASE_URL: z
     .string()
     .min(1, "DATABASE_URL is required")
-    .default("postgresql://eyelevel:eyelevel_dev_password@localhost:5432/eyelevel_blog?schema=public"),
+    .default("postgresql://eyelevel:eyelevel_dev_password@localhost:5432/eyelevel_web?schema=public"),
   ADMIN_EMAIL: z.string().email().default("admin@theeyelevelstudio.com"),
   ADMIN_PASSWORD: z.string().min(6).default("change-me-strong-password"),
   ADMIN_NAME: z.string().min(1).default("Eyelevel Admin"),

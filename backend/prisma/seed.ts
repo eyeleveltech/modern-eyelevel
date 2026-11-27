@@ -127,7 +127,7 @@ function parseDisplayDateToUtc(dateStr: string): Date {
 
 export function loadLegacyBlogPosts(): LegacyBlogPost[] {
   const repoRoot = path.resolve(__dirname, "../..");
-  const blogsFilePath = path.join(repoRoot, "src/data/blogs.ts");
+  const blogsFilePath = path.join(repoRoot, "frontend/src/data/blogs.ts");
   const rawSource = fs.readFileSync(blogsFilePath, "utf8");
 
   const imageBaseUrl = (

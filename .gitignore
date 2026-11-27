@@ -8,8 +8,11 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+frontend/node_modules/
+backend/node_modules/
 dist
 dist-ssr
+backend/dist/
 *.local
 
 # Vite writes these during builds and does not always clean them up.
@@ -18,14 +21,16 @@ vite.config.ts.timestamp-*.mjs
 
 # Next.js
 .next/
+frontend/.next/
 next-env.d.ts
+frontend/next-env.d.ts
 *.tsbuildinfo
 
 # Env files
-.env
-.env.local
-.env.*.local
-backend/.env
+.env*
+!.env.example
+*/.env*
+!*/.env.example
 
 # Editor directories and files
 .vscode/*
