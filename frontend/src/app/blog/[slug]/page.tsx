@@ -3,53 +3,59 @@ import { notFound } from "next/navigation";
 import BlogPostClient from "@/components/pages/BlogPostClient";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { buildMetadata } from "@/lib/seo";
-import { getCleanBlogPostingSchema } from "@/lib/blogSchema";
 import {
-  blogPosts,
-  blogPostsData,
-  getBlogCategoryUrl,
-} from "@/data/blogs";
+  fetchAllPublishedPosts,
+  fetchCategories,
+  fetchPostBySlug,
+  resolveMediaUrl,
+} from "@/lib/blogApi";
+import { buildBlogPostingSchemaFromApi } from "@/lib/blogSchema";
 import {
   breadcrumbSchema,
   organizationSchema,
   websiteSchema,
 } from "@/hooks/schemas";
 
+export const revalidate = 3600;
+export const dynamicParams = true;
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-const baseUrl = "https://theeyelevelstudio.com";
+const BASE_URL = "https://theeyelevelstudio.com";
 
 export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
+  const posts = await fetchAllPublishedPosts();
+  return posts.map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPostsData[slug];
+  const data = await fetchPostBySlug(slug);
 
-  if (!post) {
+  if (!data?.post) {
     return buildMetadata({
       title: "Post Not Found | Eyelevel Growth Studio",
       description: "The requested blog article could not be found.",
       keywords: ["blog post not found", "marketing blog", "eyelevel studio"],
-      canonical: `${baseUrl}/blog`,
-      url: `${baseUrl}/blog/${slug}`,
+      canonical: `${BASE_URL}/blog`,
+      url: `${BASE_URL}/blog/${slug}`,
       noindex: true,
     });
   }
 
-  const postUrl = `${baseUrl}/blog/${slug}`;
+  const { post } = data;
+  const postUrl = `${BASE_URL}/blog/${post.slug}`;
 
   return buildMetadata({
     title: post.seoTitle,
     description: post.seoDescription,
     keywords: post.keywords,
-    image: `${baseUrl}${post.image}`,
-    imageAlt: post.title,
+    image: resolveMediaUrl(post.imageUrl),
+    imageAlt: post.imageAlt || post.title,
     type: "article",
     canonical: postUrl,
     url: postUrl,
@@ -59,16 +65,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = blogPostsData[slug];
+  const [data, categories] = await Promise.all([
+    fetchPostBySlug(slug),
+    fetchCategories(),
+  ]);
 
-  if (!post) {
+  if (!data?.post) {
     notFound();
   }
 
-  const postUrl = `${baseUrl}/blog/${slug}`;
-  const relatedPosts = blogPosts
-    .filter((item) => item.slug !== slug && item.category === post.category)
-    .slice(0, 3);
+  const { post, relatedPosts } = data;
+  const postUrl = `${BASE_URL}/blog/${post.slug}`;
 
   return (
     <>
@@ -76,19 +83,23 @@ export default async function BlogPostPage({ params }: PageProps) {
         schema={[
           organizationSchema,
           websiteSchema,
-          getCleanBlogPostingSchema(post),
+          buildBlogPostingSchemaFromApi(post),
           breadcrumbSchema([
-            { name: "Home", url: `${baseUrl}/` },
-            { name: "Blog", url: `${baseUrl}/blog` },
+            { name: "Home", url: `${BASE_URL}/` },
+            { name: "Blog", url: `${BASE_URL}/blog` },
             {
-              name: post.category,
-              url: `${baseUrl}${getBlogCategoryUrl(post.category)}`,
+              name: post.category.name,
+              url: `${BASE_URL}/blog/category/${post.category.slug}`,
             },
             { name: post.title, url: postUrl },
           ]),
         ]}
       />
-      <BlogPostClient post={post} relatedPosts={relatedPosts} />
+      <BlogPostClient
+        post={post}
+        relatedPosts={relatedPosts}
+        categories={categories}
+      />
     </>
   );
 }

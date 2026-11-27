@@ -1,12 +1,9 @@
 import type { MetadataRoute } from "next";
-import {
-  ALL_BLOGS_CATEGORY,
-  blogCategories,
-  blogPosts,
-  getBlogCategoryUrl,
-} from "@/data/blogs";
+import { fetchAllPublishedPosts, fetchCategories } from "@/lib/blogApi";
 import { careerDetailRoutes } from "@/data/careers";
 import { subServicesData } from "@/data/subServices";
+
+export const revalidate = 3600;
 
 const ORIGIN = "https://theeyelevelstudio.com";
 
@@ -42,32 +39,41 @@ function priorityFor(route: string): number {
   return depth === 1 ? 0.8 : 0.6;
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [posts, categories] = await Promise.all([
+    fetchAllPublishedPosts(),
+    fetchCategories(),
+  ]);
 
   const serviceSubRoutes = Object.values(subServicesData).map(
     (item) => `/services/${item.categorySlug}/${item.id}`,
   );
 
-  const blogCategoryRoutes = blogCategories
-    .filter((category) => category !== ALL_BLOGS_CATEGORY)
-    .map((category) => getBlogCategoryUrl(category));
-
-  const blogPostRoutes = blogPosts.map((post) => `/blog/${post.slug}`);
-
-  const allRoutes = Array.from(
-    new Set([
-      ...staticRoutes,
-      ...serviceSubRoutes,
-      ...careerDetailRoutes,
-      ...blogCategoryRoutes,
-      ...blogPostRoutes,
-    ]),
-  ).sort();
-
-  return allRoutes.map((route) => ({
-    url: `${ORIGIN}${route}`,
-    lastModified,
-    priority: priorityFor(route),
+  const blogCategoryEntries = categories.map((category) => ({
+    url: `${ORIGIN}/blog/category/${category.slug}`,
+    lastModified: new Date(),
+    priority: 0.6,
   }));
+
+  const blogPostEntries = posts.map((post) => ({
+    url: `${ORIGIN}/blog/${post.slug}`,
+    lastModified: new Date(post.updatedAt || post.publishedAt),
+    priority: 0.6,
+  }));
+
+  const staticAndOtherRoutes = Array.from(
+    new Set([...staticRoutes, ...serviceSubRoutes, ...careerDetailRoutes]),
+  )
+    .sort()
+    .map((route) => ({
+      url: `${ORIGIN}${route}`,
+      lastModified: new Date(),
+      priority: priorityFor(route),
+    }));
+
+  return [
+    ...staticAndOtherRoutes,
+    ...blogCategoryEntries,
+    ...blogPostEntries,
+  ].sort((a, b) => a.url.localeCompare(b.url));
 }

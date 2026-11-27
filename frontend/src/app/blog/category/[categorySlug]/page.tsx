@@ -3,93 +3,123 @@ import { redirect } from "next/navigation";
 import BlogArchive from "@/components/sections/blog/BlogArchive";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { buildMetadata } from "@/lib/seo";
-import { getCleanBlogArchiveSchema } from "@/lib/blogSchema";
 import {
-  ALL_BLOGS_CATEGORY,
-  blogCategories,
-  getBlogCategoryBySlug,
-  getBlogCategorySeo,
-  getBlogCategoryUrl,
-  getBlogPostsByCategory,
-  slugifyBlogCategory,
-} from "@/data/blogs";
+  fetchCategories,
+  fetchPosts,
+  resolveMediaUrl,
+} from "@/lib/blogApi";
+import { buildBlogArchiveSchemasFromApi } from "@/lib/blogSchema";
 import { breadcrumbSchema, faqPageSchema } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
 
+export const revalidate = 3600;
+
 type PageProps = {
   params: Promise<{ categorySlug: string }>;
+  searchParams: Promise<{ page?: string; search?: string }>;
 };
 
-const baseUrl = "https://theeyelevelstudio.com";
+const BASE_URL = "https://theeyelevelstudio.com";
 
 export async function generateStaticParams() {
-  return blogCategories
-    .filter((category) => category !== ALL_BLOGS_CATEGORY)
-    .map((category) => ({
-      categorySlug: slugifyBlogCategory(category),
-    }));
+  const categories = await fetchCategories();
+  return categories.map((category) => ({
+    categorySlug: category.slug,
+  }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { categorySlug } = await params;
-  const category = getBlogCategoryBySlug(categorySlug);
+  const [categories, postsRes] = await Promise.all([
+    fetchCategories(),
+    fetchPosts({ category: categorySlug, page: 1, limit: 1 }),
+  ]);
+
+  const category = categories.find((item) => item.slug === categorySlug);
 
   if (!category) {
     return buildMetadata({
       title: "Blog | Eyelevel Growth Studio",
-      canonical: `${baseUrl}/blog`,
-      url: `${baseUrl}/blog`,
+      canonical: `${BASE_URL}/blog`,
+      url: `${BASE_URL}/blog`,
     });
   }
 
-  const seo = getBlogCategorySeo(category);
-  const posts = getBlogPostsByCategory(category);
+  const categoryUrl = `${BASE_URL}/blog/category/${category.slug}`;
+  const firstPost = postsRes.items[0];
 
   return buildMetadata({
-    title: seo.title,
-    description: seo.description,
-    keywords: seo.keywords,
-    image: posts[0]?.image ? `${baseUrl}${posts[0].image}` : undefined,
-    imageAlt: posts[0]?.title ?? seo.title,
-    canonical: seo.canonical,
-    url: seo.url,
+    title: category.seoTitle,
+    description: category.seoDescription,
+    keywords: category.keywords,
+    image: resolveMediaUrl(firstPost?.imageUrl),
+    imageAlt: firstPost?.title ?? category.seoTitle,
+    canonical: categoryUrl,
+    url: categoryUrl,
   });
 }
 
-export default async function BlogCategoryPage({ params }: PageProps) {
+export default async function BlogCategoryPage({
+  params,
+  searchParams,
+}: PageProps) {
   const { categorySlug } = await params;
-  const category = getBlogCategoryBySlug(categorySlug);
+  const sp = await searchParams;
+  const page = Math.max(1, Number.parseInt(sp.page || "1", 10) || 1);
+  const search = (sp.search || "").trim();
+
+  const [categories, postsRes] = await Promise.all([
+    fetchCategories(),
+    fetchPosts({
+      category: categorySlug,
+      page,
+      limit: 9,
+      search: search || undefined,
+    }),
+  ]);
+
+  const category = categories.find((item) => item.slug === categorySlug);
 
   if (!category) {
     redirect("/blog");
   }
 
-  const seo = getBlogCategorySeo(category);
-  const posts = getBlogPostsByCategory(category);
-  const archiveSchema = getCleanBlogArchiveSchema(category);
+  const categoryUrl = `${BASE_URL}/blog/category/${category.slug}`;
+  const archiveSchemas = buildBlogArchiveSchemasFromApi({
+    archiveUrl: categoryUrl,
+    name: category.seoTitle,
+    description: category.seoDescription,
+    posts: postsRes.items,
+  });
+
   const breadcrumbs = breadcrumbSchema([
-    { name: "Home", url: `${baseUrl}/` },
-    { name: "Blog", url: `${baseUrl}/blog` },
+    { name: "Home", url: `${BASE_URL}/` },
+    { name: "Blog", url: `${BASE_URL}/blog` },
     {
-      name: category,
-      url: `${baseUrl}${getBlogCategoryUrl(category)}`,
+      name: category.name,
+      url: categoryUrl,
     },
   ]);
 
   const schemas = [
-    ...(Array.isArray(archiveSchema) ? archiveSchema : [archiveSchema]),
+    ...archiveSchemas,
     breadcrumbs,
-    faqPageSchema(faqs["Blog"], { url: seo.url }),
+    faqPageSchema(faqs["Blog"], { url: categoryUrl }),
   ];
 
   return (
     <>
       <JsonLd schema={schemas} />
       <BlogArchive
-        heroLabel={seo.heroLabel}
-        heroTitle={seo.heroTitle}
-        posts={posts}
-        activeCategory={category}
+        heroLabel={category.name}
+        heroTitle={`${category.name} Blog Articles`}
+        posts={postsRes.items}
+        categories={categories}
+        activeCategorySlug={category.slug}
+        currentPage={postsRes.page}
+        totalPages={postsRes.totalPages}
+        totalPosts={postsRes.total}
+        initialSearch={search}
       />
     </>
   );

@@ -1,31 +1,70 @@
 import {
-  type BlogPost,
-  getBlogArchiveSchema,
-  getBlogPostingSchema,
-} from "@/data/blogs";
+  type BlogPostDetailDTO,
+  type BlogPostSummaryDTO,
+  resolveMediaUrl,
+} from "@/lib/blogApi";
+import { ORG_ID } from "@/hooks/schemas";
 
-const DOUBLE_SLASH_ORIGIN = "https://theeyelevelstudio.com//";
-const CLEAN_ORIGIN = "https://theeyelevelstudio.com/";
+const BASE_URL = "https://theeyelevelstudio.com";
 
-function fixOriginDoubleSlashes<T>(value: T): T {
-  if (typeof value === "string") {
-    return value.split(DOUBLE_SLASH_ORIGIN).join(CLEAN_ORIGIN) as T;
-  }
-  if (Array.isArray(value)) {
-    return value.map((item) => fixOriginDoubleSlashes(item)) as T;
-  }
-  if (value && typeof value === "object") {
-    return Object.fromEntries(
-      Object.entries(value).map(([k, v]) => [k, fixOriginDoubleSlashes(v)]),
-    ) as T;
-  }
-  return value;
+export function buildBlogArchiveSchemasFromApi(params: {
+  archiveUrl: string;
+  name: string;
+  description: string;
+  posts: BlogPostSummaryDTO[];
+}) {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "@id": `${params.archiveUrl}#blog`,
+      url: params.archiveUrl,
+      name: params.name,
+      description: params.description,
+      publisher: { "@id": ORG_ID },
+      blogPost: params.posts.map((post) => ({
+        "@id": `${BASE_URL}/blog/${post.slug}#post`,
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${params.archiveUrl}#itemlist`,
+      itemListElement: params.posts.map((post, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${BASE_URL}/blog/${post.slug}`,
+        name: post.title,
+      })),
+    },
+  ];
 }
 
-export function getCleanBlogArchiveSchema(category: string) {
-  return fixOriginDoubleSlashes(getBlogArchiveSchema(category));
-}
+export function buildBlogPostingSchemaFromApi(post: BlogPostDetailDTO) {
+  const postUrl = `${BASE_URL}/blog/${post.slug}`;
+  const resolvedImage = resolveMediaUrl(post.imageUrl);
 
-export function getCleanBlogPostingSchema(post: BlogPost) {
-  return fixOriginDoubleSlashes(getBlogPostingSchema(post));
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${postUrl}#post`,
+    headline: post.seoTitle || post.title,
+    description: post.seoDescription || post.excerpt,
+    datePublished: post.publishedAt.split("T")[0],
+    dateModified: post.updatedAt.split("T")[0],
+    author: {
+      "@type": "Person",
+      name: post.author.name,
+    },
+    publisher: {
+      "@id": ORG_ID,
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": postUrl,
+    },
+    image: resolvedImage ? [resolvedImage] : undefined,
+    articleSection: post.category.name,
+    keywords: post.tags.join(", "),
+  };
 }

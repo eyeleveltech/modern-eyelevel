@@ -20,68 +20,24 @@ import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import {
-  type BlogPost,
-  blogCategories,
-  getBlogCategoryUrl,
-} from "@/data/blogs";
+  type BlogCategoryDTO,
+  type BlogPostDetailDTO,
+  type BlogPostSummaryDTO,
+  formatBlogDate,
+} from "@/lib/blogApi";
 import ReactMarkdown from "react-markdown";
-
-type BlogContentBlock =
-  | { type: "h2"; text: string }
-  | { type: "h3"; text: string }
-  | { type: "p"; text: string }
-  | { type: "ul"; items: string[] };
-
-const toBlogContentBlocks = (content: string[]): BlogContentBlock[] => {
-  const blocks: BlogContentBlock[] = [];
-  let pendingList: string[] = [];
-
-  const flushList = () => {
-    if (pendingList.length === 0) return;
-    blocks.push({ type: "ul", items: pendingList });
-    pendingList = [];
-  };
-
-  for (const raw of content) {
-    const paragraph = raw.trim();
-    if (!paragraph) continue;
-
-    if (paragraph.startsWith("## ")) {
-      flushList();
-      blocks.push({ type: "h2", text: paragraph.slice(3) });
-      continue;
-    }
-
-    if (paragraph.startsWith("### ")) {
-      flushList();
-      blocks.push({ type: "h3", text: paragraph.slice(4) });
-      continue;
-    }
-
-    const bulletMatch = paragraph.match(/^(-|•)\s+(.*)$/);
-    if (bulletMatch) {
-      pendingList.push(bulletMatch[2]);
-      continue;
-    }
-
-    flushList();
-    blocks.push({ type: "p", text: paragraph });
-  }
-
-  flushList();
-  return blocks;
-};
 
 const BlogPostClient = ({
   post,
   relatedPosts,
+  categories,
 }: {
-  post: BlogPost;
-  relatedPosts: BlogPost[];
+  post: BlogPostDetailDTO;
+  relatedPosts: BlogPostSummaryDTO[];
+  categories: BlogCategoryDTO[];
 }) => {
   const router = useRouter();
   const { toast } = useToast();
-  const contentBlocks = toBlogContentBlocks(post.content);
 
   const handleShare = (platform: string) => {
     if (typeof window === "undefined") return;
@@ -114,6 +70,15 @@ const BlogPostClient = ({
     }
   };
 
+  const categoryItems = [
+    { name: "All Blogs", slug: null as string | null, href: "/blog" },
+    ...categories.map((category) => ({
+      name: category.name,
+      slug: category.slug,
+      href: `/blog/category/${category.slug}`,
+    })),
+  ];
+
   return (
     <div className="min-h-screen bg-secondary">
       <Header />
@@ -124,8 +89,8 @@ const BlogPostClient = ({
           <img
             loading="eager"
             fetchPriority="high"
-            src={post.image}
-            alt={post.title}
+            src={post.imageUrl}
+            alt={post.imageAlt || post.title}
             title={post.title}
             className="w-full h-full object-cover"
           />
@@ -136,10 +101,8 @@ const BlogPostClient = ({
                 animate={{ opacity: 1, y: 0 }}
                 className="max-w-4xl mx-auto"
               >
-                <span
-                  className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold font-bricolage mb-4 bg-primary text-primary-foreground"
-                >
-                  {post.category}
+                <span className="inline-block px-4 py-1.5 rounded-full text-sm font-semibold font-bricolage mb-4 bg-primary text-primary-foreground">
+                  {post.category.name}
                 </span>
                 <h1 className="font-dela text-2xl md:text-4xl lg:text-5xl text-foreground uppercase mb-4">
                   {post.title}
@@ -172,7 +135,7 @@ const BlogPostClient = ({
             >
               <span className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                {post.date}
+                {formatBlogDate(post.publishedAt)}
               </span>
               <span className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
@@ -197,38 +160,10 @@ const BlogPostClient = ({
                 transition={{ delay: 0.3 }}
                 className="prose prose-invert max-w-none prose-headings:font-dela prose-headings:uppercase prose-h2:text-primary prose-h3:text-primary prose-p:font-bricolage prose-p:text-[rgba(248,255,232,0.86)] prose-li:font-bricolage prose-li:text-[rgba(248,255,232,0.86)] prose-li:marker:text-primary prose-ul:pl-6 prose-ul:my-6 prose-li:my-2 prose-strong:text-foreground"
               >
-                {contentBlocks.map((block, index) => {
-                  switch (block.type) {
-                    case "h2":
-                      return <h2 key={index}>{block.text}</h2>;
+                <ReactMarkdown>{post.contentMarkdown}</ReactMarkdown>
 
-                    case "h3":
-                      return <h3 key={index}>{block.text}</h3>;
-
-                    case "p":
-                      return (
-                        <p key={index}>
-                          <ReactMarkdown>{block.text}</ReactMarkdown>
-                        </p>
-                      );
-
-                    case "ul":
-                      return (
-                        <ul key={index}>
-                          {block.items.map((item, i) => (
-                            <li key={i}>
-                              <ReactMarkdown>{item}</ReactMarkdown>
-                            </li>
-                          ))}
-                        </ul>
-                      );
-
-                    default:
-                      return null;
-                  }
-                })}
                 <div
-                  className="mt-10 rounded-3xl p-6 md:p-8 text-center"
+                  className="mt-10 rounded-3xl p-6 md:p-8 text-center not-prose"
                   style={{
                     background:
                       "linear-gradient(135deg, rgba(226, 254, 165, 0.12), rgba(248, 255, 232, 0.04))",
@@ -236,21 +171,19 @@ const BlogPostClient = ({
                   }}
                 >
                   <h3 className="font-dela text-xl md:text-2xl text-foreground uppercase mb-3">
-                    {post.cta?.heading}
+                    {post.ctaHeading}
                   </h3>
                   <p
                     className="font-bricolage text-base mb-6"
                     style={{ color: "rgba(248, 255, 232, 0.78)" }}
                   >
-                    {post.cta?.description}
+                    {post.ctaDescription}
                   </p>
                   <Button
-                    onClick={() =>
-                      router.push(post.cta?.btnLink || "/services")
-                    }
+                    onClick={() => router.push(post.ctaBtnLink || "/services")}
                     className="rounded-full px-7 py-6 font-semibold font-bricolage bg-primary text-primary-foreground"
                   >
-                    {post.cta?.btnText}
+                    {post.ctaBtnText}
                   </Button>
                 </div>
 
@@ -296,13 +229,13 @@ const BlogPostClient = ({
                     Categories
                   </p>
                   <div className="flex flex-col gap-2">
-                    {blogCategories.map((category) => {
-                      const isActive = category === post.category;
+                    {categoryItems.map((category) => {
+                      const isActive = category.slug === post.category.slug;
 
                       return (
                         <Link
-                          key={category}
-                          href={getBlogCategoryUrl(category)}
+                          key={category.name}
+                          href={category.href}
                           className="rounded-xl px-4 py-3 text-sm font-bricolage transition-colors"
                           style={{
                             backgroundColor: isActive
@@ -314,7 +247,7 @@ const BlogPostClient = ({
                               : "1px solid rgba(226, 254, 165, 0.1)",
                           }}
                         >
-                          {category}
+                          {category.name}
                         </Link>
                       );
                     })}
@@ -371,10 +304,10 @@ const BlogPostClient = ({
                       Written by
                     </p>
                     <div className="flex items-center justify-center gap-3">
-                      {post.author.image ? (
+                      {post.author.imageUrl ? (
                         <img
                           loading="lazy"
-                          src={post.author.image}
+                          src={post.author.imageUrl}
                           alt={post.author.name}
                           title={post.author.name}
                           className="size-12 rounded-full object-cover"
@@ -415,9 +348,7 @@ const BlogPostClient = ({
                 viewport={{ once: true }}
                 className="text-center mb-12"
               >
-                <p
-                  className="uppercase tracking-[0.3em] text-sm mb-4 font-bricolage text-primary"
-                >
+                <p className="uppercase tracking-[0.3em] text-sm mb-4 font-bricolage text-primary">
                   Keep Reading
                 </p>
                 <h2 className="text-3xl md:text-4xl font-dela text-foreground">
@@ -446,8 +377,8 @@ const BlogPostClient = ({
                         <div className="relative aspect-[16/10] overflow-hidden">
                           <img
                             loading="lazy"
-                            src={relatedPost.image}
-                            alt={relatedPost.title}
+                            src={relatedPost.imageUrl}
+                            alt={relatedPost.imageAlt || relatedPost.title}
                             title={relatedPost.title}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                           />
@@ -458,7 +389,7 @@ const BlogPostClient = ({
                               color: "#0a0a0a",
                             }}
                           >
-                            {relatedPost.category}
+                            {relatedPost.category.name}
                           </span>
                         </div>
                         <div className="p-6">
@@ -466,7 +397,8 @@ const BlogPostClient = ({
                             className="text-sm mb-2 font-bricolage"
                             style={{ color: "rgba(248, 255, 232, 0.5)" }}
                           >
-                            {relatedPost.date} | {relatedPost.readTime}
+                            {formatBlogDate(relatedPost.publishedAt)} |{" "}
+                            {relatedPost.readTime}
                           </p>
                           <h3 className="font-dela text-lg text-foreground group-hover:text-primary transition-colors">
                             {relatedPost.title}
@@ -524,8 +456,3 @@ const BlogPostClient = ({
 };
 
 export default BlogPostClient;
-
-
-
-
-

@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, ArrowRight } from "lucide-react";
+import { Search, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { z } from "zod";
+import { toast } from "sonner";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
@@ -12,42 +15,104 @@ import { Button } from "@/components/ui/button";
 import GreenButton from "@/components/shared/GreenButton";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import {
-  ALL_BLOGS_CATEGORY,
-  BlogPost,
-  blogCategories,
-  getBlogCategoryUrl,
-} from "@/data/blogs";
+  type BlogCategoryDTO,
+  type BlogPostSummaryDTO,
+  formatBlogDate,
+  subscribeNewsletter,
+} from "@/lib/blogApi";
 import faqs from "@/data/faqs";
 import FAQSection from "@/components/sections/shared/FAQSection";
 
 type BlogArchiveProps = {
   heroLabel: string;
   heroTitle: string;
-  posts: BlogPost[];
-  activeCategory?: string;
+  posts: BlogPostSummaryDTO[];
+  categories: BlogCategoryDTO[];
+  activeCategorySlug?: string | null;
+  currentPage: number;
+  totalPages: number;
+  totalPosts: number;
+  initialSearch?: string;
 };
+
+const newsletterSchema = z.object({
+  email: z.string().trim().email("Please enter a valid email address"),
+});
 
 const BlogArchive = ({
   heroLabel,
   heroTitle,
   posts,
-  activeCategory = ALL_BLOGS_CATEGORY,
+  categories,
+  activeCategorySlug = null,
+  currentPage,
+  totalPages,
+  totalPosts,
+  initialSearch = "",
 }: BlogArchiveProps) => {
-  const [searchQuery, setSearchQuery] = useState("");
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [email, setEmail] = useState("");
+  const [isSubscribing, setIsSubscribing] = useState(false);
   const ref = useRef(null);
   const lottieRef = useRef<ClientLottieRef>(null);
   const [animationData, setAnimationData] = useState(null);
   const hasPlayedInitial = useRef(false);
   const hasLeftHero = useRef(false);
 
-  const filteredPosts = posts.filter((post) => {
-    const query = searchQuery.toLowerCase();
-    return (
-      post.title.toLowerCase().includes(query) ||
-      post.excerpt.toLowerCase().includes(query)
-    );
-  });
+  const baseArchivePath = activeCategorySlug
+    ? `/blog/category/${activeCategorySlug}`
+    : "/blog";
+
+  useEffect(() => {
+    setSearchQuery(initialSearch);
+  }, [initialSearch]);
+
+  useEffect(() => {
+    const trimmed = searchQuery.trim();
+    if (trimmed === initialSearch.trim()) return;
+
+    const timer = setTimeout(() => {
+      const sp = new URLSearchParams();
+      if (trimmed) sp.set("search", trimmed);
+      const query = sp.toString();
+      router.push(query ? `${baseArchivePath}?${query}` : baseArchivePath);
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [searchQuery, initialSearch, baseArchivePath, router]);
+
+  const buildPageHref = (page: number) => {
+    const sp = new URLSearchParams();
+    if (initialSearch.trim()) sp.set("search", initialSearch.trim());
+    if (page > 1) sp.set("page", String(page));
+    const query = sp.toString();
+    return query ? `${baseArchivePath}?${query}` : baseArchivePath;
+  };
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsed = newsletterSchema.safeParse({ email });
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0]?.message || "Please enter a valid email");
+      return;
+    }
+
+    setIsSubscribing(true);
+    try {
+      const result = await subscribeNewsletter(parsed.data.email, "blog-archive");
+      toast.success(result.message || "Subscribed successfully!");
+      setEmail("");
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Unable to subscribe right now. Please try again.",
+      );
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
 
   const Star18 = ({ className }: { className?: string }) => {
     const points = 18;
@@ -116,6 +181,15 @@ const BlogArchive = ({
 
     return () => observer.disconnect();
   }, []);
+
+  const categoryItems = [
+    { name: "All Blogs", slug: null as string | null, href: "/blog" },
+    ...categories.map((category) => ({
+      name: category.name,
+      slug: category.slug,
+      href: `/blog/category/${category.slug}`,
+    })),
+  ];
 
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-secondary">
@@ -197,18 +271,18 @@ const BlogArchive = ({
               viewport={{ once: true }}
               className="flex flex-wrap gap-3 justify-center"
             >
-              {blogCategories.map((category, index) => {
-                const isActive = category === activeCategory;
+              {categoryItems.map((category, index) => {
+                const isActive = category.slug === activeCategorySlug;
 
                 return (
                   <motion.div
-                    key={category}
+                    key={category.name}
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.05 }}
                   >
                     <Link
-                      href={getBlogCategoryUrl(category)}
+                      href={category.href}
                       className="block px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 font-bricolage"
                       style={{
                         backgroundColor: isActive
@@ -220,7 +294,7 @@ const BlogArchive = ({
                           : "1px solid rgba(226, 254, 165, 0.2)",
                       }}
                     >
-                      {category}
+                      {category.name}
                     </Link>
                   </motion.div>
                 );
@@ -233,7 +307,7 @@ const BlogArchive = ({
       <section className="px-4 bg-background py-[100px]">
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {filteredPosts.map((post, index) => (
+            {posts.map((post, index) => (
               <motion.article
                 key={post.id}
                 initial={{ opacity: 0, y: 30 }}
@@ -250,16 +324,14 @@ const BlogArchive = ({
                     <div className="relative aspect-[16/10] overflow-hidden shrink-0">
                       <img
                         loading="lazy"
-                        src={post.image}
-                        alt={post.title}
+                        src={post.imageUrl}
+                        alt={post.imageAlt || post.title}
                         title={post.title}
                         className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-70" />
-                      <span
-                        className="absolute top-4 left-4 text-xs font-semibold px-3 py-1.5 rounded-full font-bricolage z-10 bg-primary text-primary-foreground"
-                      >
-                        {post.category}
+                      <span className="absolute top-4 left-4 text-xs font-semibold px-3 py-1.5 rounded-full font-bricolage z-10 bg-primary text-primary-foreground">
+                        {post.category.name}
                       </span>
                     </div>
                     <div className="p-6 flex flex-col flex-grow">
@@ -267,13 +339,11 @@ const BlogArchive = ({
                         className="flex items-center gap-3 text-sm mb-3 font-bricolage"
                         style={{ color: "rgba(248, 255, 232, 0.5)" }}
                       >
-                        <span>{post.date}</span>
+                        <span>{formatBlogDate(post.publishedAt)}</span>
                         <span>|</span>
                         <span>{post.readTime}</span>
                       </div>
-                      <h3
-                        className="text-xl font-dela mb-3 transition-colors uppercase group-hover:text-primary line-clamp-2 text-foreground"
-                      >
+                      <h3 className="text-xl font-dela mb-3 transition-colors uppercase group-hover:text-primary line-clamp-2 text-foreground">
                         {post.title}
                       </h3>
                       <p
@@ -293,7 +363,7 @@ const BlogArchive = ({
             ))}
           </div>
 
-          {filteredPosts.length === 0 && (
+          {posts.length === 0 && (
             <div className="text-center py-16">
               <p
                 className="text-lg font-bricolage"
@@ -303,10 +373,71 @@ const BlogArchive = ({
               </p>
             </div>
           )}
+
+          {totalPages > 1 && (
+            <nav
+              aria-label="Blog pagination"
+              className="mt-14 flex flex-wrap items-center justify-center gap-3 font-bricolage"
+            >
+              {currentPage > 1 ? (
+                <Link
+                  href={buildPageHref(currentPage - 1)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium border border-primary/25 text-foreground hover:border-primary/60 hover:text-primary transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                  Previous
+                </Link>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium border border-primary/10 text-foreground/35 cursor-not-allowed">
+                  <ChevronLeft className="w-4 h-4" />
+                  Previous
+                </span>
+              )}
+
+              <div className="flex items-center gap-2">
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
+                  const isCurrent = pageNum === currentPage;
+                  return (
+                    <Link
+                      key={pageNum}
+                      href={buildPageHref(pageNum)}
+                      aria-current={isCurrent ? "page" : undefined}
+                      className={`w-10 h-10 rounded-full inline-flex items-center justify-center text-sm font-semibold transition-colors ${
+                        isCurrent
+                          ? "bg-primary text-primary-foreground"
+                          : "border border-primary/20 text-foreground/80 hover:border-primary/60 hover:text-primary"
+                      }`}
+                    >
+                      {pageNum}
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {currentPage < totalPages ? (
+                <Link
+                  href={buildPageHref(currentPage + 1)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium border border-primary/25 text-foreground hover:border-primary/60 hover:text-primary transition-colors"
+                >
+                  Next
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium border border-primary/10 text-foreground/35 cursor-not-allowed">
+                  Next
+                  <ChevronRight className="w-4 h-4" />
+                </span>
+              )}
+
+              <span className="w-full text-center text-xs text-foreground/50 mt-2">
+                Page {currentPage} of {totalPages} ({totalPosts} articles)
+              </span>
+            </nav>
+          )}
         </div>
       </section>
 
-      {/* faqs  */}
+      {/* faqs */}
       <FAQSection faqs={faqs["Blog"]} />
       <section className="px-4 bg-forest-deep py-[100px]">
         <div className="max-w-3xl mx-auto text-center">
@@ -338,10 +469,12 @@ const BlogArchive = ({
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubscribe}
           >
             <Input
               type="email"
+              required
+              disabled={isSubscribing}
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -354,9 +487,10 @@ const BlogArchive = ({
             />
             <Button
               type="submit"
+              disabled={isSubscribing}
               className="px-8 py-6 rounded-xl font-semibold font-bricolage bg-primary text-primary-foreground"
             >
-              Subscribe
+              {isSubscribing ? "Subscribing..." : "Subscribe"}
             </Button>
           </motion.form>
         </div>
@@ -368,8 +502,3 @@ const BlogArchive = ({
 };
 
 export default BlogArchive;
-
-
-
-
-

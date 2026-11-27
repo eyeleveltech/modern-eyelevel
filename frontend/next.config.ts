@@ -184,6 +184,12 @@ const nextConfig: NextConfig = {
         destination: "/careers/django-devops-engineer",
         permanent: true,
       },
+      // Merged blog category redirect
+      {
+        source: "/blog/category/ai",
+        destination: "/blog/category/ai-marketing",
+        permanent: true,
+      },
     ];
   },
 };
