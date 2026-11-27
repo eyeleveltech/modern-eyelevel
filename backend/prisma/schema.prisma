@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PostStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+}
+
+model Author {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  role      String
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  posts     Post[]
+}
+
+model Category {
+  id             String   @id @default(cuid())
+  name           String   @unique
+  slug           String   @unique
+  seoTitle       String
+  seoDescription String
+  keywords       String[]
+  createdAt      DateTime @default(now())
+  posts          Post[]
+}
+
+model Post {
+  id             String     @id @default(cuid())
+  slug           String     @unique
+  title          String
+  excerpt        String
+  contentMarkdown String    @db.Text
+  imageUrl       String
+  imageAlt       String
+  readTime       String
+  status         PostStatus @default(DRAFT)
+  publishedAt    DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+  createdAt      DateTime   @default(now())
+  seoTitle       String
+  seoDescription String
+  keywords       String[]
+  tags           String[]
+  ctaHeading     String
+  ctaDescription String
+  ctaBtnText     String
+  ctaBtnLink     String
+  authorId       String
+  author         Author     @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  categoryId     String
+  category       Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([status, publishedAt])
+  @@index([categoryId, status, publishedAt])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  source    String   @default("blog-archive")
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,33 @@
+import "dotenv/config";
+import { z } from "zod";
+
+const envSchema = z.object({
+  PORT: z.coerce.number().int().positive().default(4000),
+  NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  DATABASE_URL: z
+    .string()
+    .min(1, "DATABASE_URL is required")
+    .default("postgresql://eyelevel:eyelevel_dev_password@localhost:5432/eyelevel_blog?schema=public"),
+  ADMIN_EMAIL: z.string().email().default("admin@theeyelevelstudio.com"),
+  ADMIN_PASSWORD: z.string().min(6).default("change-me-strong-password"),
+  ADMIN_NAME: z.string().min(1).default("Eyelevel Admin"),
+  JWT_SECRET: z
+    .string()
+    .min(16, "JWT_SECRET must be at least 16 characters")
+    .default("dev-only-jwt-secret-change-in-production"),
+  S3_ENDPOINT: z.string().optional().default(""),
+  S3_REGION: z.string().default("ap-south-1"),
+  S3_BUCKET: z.string().default("eyelevel-blog-assets"),
+  S3_ACCESS_KEY_ID: z.string().optional().default(""),
+  S3_SECRET_ACCESS_KEY: z.string().optional().default(""),
+  S3_PUBLIC_BASE_URL: z.string().optional().default(""),
+  S3_FORCE_PATH_STYLE: z
+    .string()
+    .optional()
+    .default("false")
+    .transform((v) => v === "true"),
+  FRONTEND_URL: z.string().default("http://localhost:3000"),
+  REVALIDATION_SECRET: z.string().optional().default(""),
+});
+
+export const env = envSchema.parse(process.env);
