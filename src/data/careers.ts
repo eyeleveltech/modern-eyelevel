@@ -33,7 +33,9 @@ export const titleToSlug = (title: string) =>
     .replace(/-+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-const rawOpenPositions = [
+type RawOpenPosition = Omit<OpenPosition, "slug"> & { slug?: string };
+
+const rawOpenPositions: RawOpenPosition[] = [
   {
     title: "Social Media Intern/Manager",
     department: "Digital Marketing",
@@ -41,6 +43,7 @@ const rawOpenPositions = [
     location: "Chennai, India",
     description:
       "Own the content calendar and client relationship for real brands.",
+    slug: "ai-content-copywriting-intern",
   },
   {
     title: "AI Creative Graphics Intern",
@@ -50,10 +53,10 @@ const rawOpenPositions = [
     description:
       "Design social media creatives, branding assets, and marketing visuals using AI-powered design workflows.",
   },
-] satisfies Array<Omit<OpenPosition, "slug">>;
+];
 
 const rawJobListings: Record<string, JobListing> = {
-  "social-media-intern-manager": {
+  "ai-content-copywriting-intern": {
     title: "Social Media Intern/Manager",
     department: "Digital Marketing",
     type: "Full-time · Internship · On-site",
@@ -160,7 +163,7 @@ We're not your agency. We're your extended marketing team — one studio, full s
 export const openPositions: OpenPosition[] = normalizeTextDeep(
   rawOpenPositions.map((position) => ({
     ...position,
-    slug: titleToSlug(position.title),
+    slug: position.slug ?? titleToSlug(position.title),
   })),
 );
 
