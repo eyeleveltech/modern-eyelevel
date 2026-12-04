@@ -28,19 +28,19 @@ export type JobListing = {
 export const titleToSlug = (title: string) =>
   title
     .toLowerCase()
-    .replace(/\s+/g, "-")
+    .replace(/[\s/]+/g, "-")
     .replace(/[^a-z0-9-]/g, "")
     .replace(/-+/g, "-")
     .replace(/^-+|-+$/g, "");
 
 const rawOpenPositions = [
   {
-    title: "AI Content & Copywriting Intern",
-    department: "Content & AI",
+    title: "Social Media Intern/Manager",
+    department: "Digital Marketing",
     type: "Full-time · Internship · On-site",
     location: "Chennai, India",
     description:
-      "Create high-performing AI-assisted content, blogs, social posts, ad copies, and marketing assets for real brands.",
+      "Own the content calendar and client relationship for real brands.",
   },
   {
     title: "AI Creative Graphics Intern",
@@ -53,8 +53,8 @@ const rawOpenPositions = [
 ] satisfies Array<Omit<OpenPosition, "slug">>;
 
 const rawJobListings: Record<string, JobListing> = {
-  "ai-content-copywriting-intern": {
-    title: "AI Content & Copywriting Intern",
+  "social-media-intern-manager": {
+    title: "Social Media Intern/Manager",
     department: "Digital Marketing",
     type: "Full-time · Internship · On-site",
     location: "Chennai, India",
