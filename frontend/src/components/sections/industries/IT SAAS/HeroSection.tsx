@@ -24,7 +24,7 @@ export const HeroSection = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="font-dela text-3xl md:text-5xl lg:text-6xl mb-8 leading-tight uppercase text-primary"
             >
-              <span className="block mb-4 md:mb-6">Your product solves a real problem</span>
+              <span className="block mb-4 md:mb-6">Your product solves a real problem</span>{" "}
               <span className="text-[#E2FEA5] block">Your <WavyUnderline>marketing </WavyUnderline>should too</span>
             </motion.h1>
             <div className="w-20 h-1 opacity-50 bg-primary my-8 rounded-full mx-auto"></div>

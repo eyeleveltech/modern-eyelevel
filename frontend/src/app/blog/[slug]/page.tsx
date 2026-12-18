@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogPostClient from "@/components/pages/BlogPostClient";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   fetchAllPublishedPosts,
@@ -10,11 +11,7 @@ import {
   resolveMediaUrl,
 } from "@/lib/blogApi";
 import { buildBlogPostingSchemaFromApi } from "@/lib/blogSchema";
-import {
-  breadcrumbSchema,
-  organizationSchema,
-  websiteSchema,
-} from "@/hooks/schemas";
+import { breadcrumbSchema, webPageSchema } from "@/hooks/schemas";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -79,10 +76,15 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
         schema={[
-          organizationSchema,
-          websiteSchema,
+          webPageSchema({
+            url: postUrl,
+            name: post.seoTitle || post.title,
+            description: post.seoDescription || post.excerpt,
+            mainEntity: { "@id": `${postUrl}#post` },
+          }),
           buildBlogPostingSchemaFromApi(post),
           breadcrumbSchema([
             { name: "Home", url: `${BASE_URL}/` },

@@ -38,7 +38,7 @@ const thankYouContent: Record<
     title: "Message Received!",
     subtitle: "Thank You for Reaching Out",
     description:
-      "Our team will get in touch with you shortly. We typically respond within 24-48 hours during business days.",
+      "Our team will get in touch with you shortly. We will review your inquiry and follow up based on your requirements.",
     icon: <Mail className="w-8 h-8" />,
     primaryAction: {
       label: "Explore Our Services",

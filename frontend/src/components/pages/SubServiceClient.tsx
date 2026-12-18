@@ -68,7 +68,7 @@ export default function SubServiceClient({ data }: { data: SubServiceData }) {
             </GreenButton>
           </motion.div>
 
-          <AnimatedHeroHeading words={animatedWords} />
+          <AnimatedHeroHeading as="h1" words={animatedWords} />
 
           <div className="w-20 h-1 opacity-50 bg-primary my-8 rounded-full mx-auto"></div>
 

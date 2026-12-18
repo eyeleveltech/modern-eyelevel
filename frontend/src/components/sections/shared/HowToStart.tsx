@@ -16,7 +16,7 @@ const steps = [
     icon: FileText,
     step: "02",
     title: "Get Your Plan",
-    description: "Receive a custom marketing proposal tailored to your business needs, timeline, and budget within 48 hours."
+    description: "Receive a custom marketing proposal tailored to your business needs, project scope, and schedule."
   },
   {
     icon: Rocket,
@@ -40,7 +40,7 @@ const HowToStart = () => {
             </h2>
             <p className="text-card-foreground/70 text-lg mb-8">
               Starting with LOUD is simple. Our streamlined onboarding process gets 
-              you from inquiry to active campaign in as little as one week.
+              you from discovery call to campaign launch on a schedule tailored to your scope.
             </p>
             <Button variant="dark" size="lg" className="group">
               Book Your Free Call

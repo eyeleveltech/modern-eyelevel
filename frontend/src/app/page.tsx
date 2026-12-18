@@ -12,15 +12,13 @@ import FAQSection from "@/components/sections/shared/FAQSection";
 import CTABand from "@/components/sections/home/CTABand";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   faqPageSchema,
   homePageSchema,
   homeServicesSchema,
-  organizationSchema,
-  websiteSchema,
   breadcrumbSchema,
-  localBusinessSchema,
 } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
 
@@ -43,14 +41,14 @@ export const metadata: Metadata = buildMetadata({
 export default function HomePage() {
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
         schema={[
-          organizationSchema,
-          localBusinessSchema,
-          websiteSchema,
           homePageSchema,
           homeServicesSchema,
-          faqPageSchema(faqs["Home"]),
+          faqPageSchema(faqs["Home"], {
+            url: "https://theeyelevelstudio.com/",
+          }),
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },
           ]),

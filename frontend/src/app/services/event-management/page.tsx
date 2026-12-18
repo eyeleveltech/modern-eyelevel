@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { eventManagementSchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  eventManagementSchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/services/EVENT MANAGEMENT/HeroSection";
 import { IncludesSection } from "@/components/sections/services/EVENT MANAGEMENT/IncludesSection";
 import { WhoIsItForSection } from "@/components/sections/services/EVENT MANAGEMENT/WhoIsItForSection";
@@ -30,8 +35,15 @@ export const metadata: Metadata = buildMetadata({
 export default function EventManagementPage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background overflow-clip">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/services/event-management",
+            name: "Event Management Agency | Events That Leave an Impression | Eyelevel",
+            description:
+              "End-to-end event planning, organizing, execution, and sponsorship management that reflects your brand at its best.",
+          }),
           eventManagementSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

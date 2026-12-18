@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { performanceMarketingSchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  performanceMarketingSchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/services/PERFORMANCE MARKETING/HeroSection";
 import { IncludesSection } from "@/components/sections/services/PERFORMANCE MARKETING/IncludesSection";
 import { WhoIsItForSection } from "@/components/sections/services/PERFORMANCE MARKETING/WhoIsItForSection";
@@ -30,8 +35,15 @@ export const metadata: Metadata = buildMetadata({
 export default function PerformanceMarketingPage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background overflow-clip">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/services/performance-marketing",
+            name: "Performance Marketing Agency Chennai | Eyelevel Growth Studio",
+            description:
+              "Meta and Google Ads built for revenue, not reach. Full-funnel campaigns with complete attribution from ad to close. No black-box reporting.",
+          }),
           performanceMarketingSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

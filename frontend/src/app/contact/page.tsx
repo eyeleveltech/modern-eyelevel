@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   contactPageSchema,
   faqPageSchema,
-  contactLocalBusinessSchema,
   breadcrumbSchema,
 } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
@@ -35,10 +35,10 @@ export const metadata: Metadata = buildMetadata({
 export default function ContactPage() {
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
         schema={[
           contactPageSchema,
-          contactLocalBusinessSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },
             { name: "Contact", url: "https://theeyelevelstudio.com/contact" },

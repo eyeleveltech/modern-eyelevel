@@ -1,4 +1,34 @@
 export const ORG_ID = "https://theeyelevelstudio.com/#organization";
+export const WEBSITE_ID = "https://theeyelevelstudio.com/#website";
+
+export type WebPageSchemaInput = {
+  url: string;
+  name: string;
+  description?: string;
+  type?: "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
+  id?: string;
+  mainEntity?: Record<string, unknown>;
+};
+
+export const webPageSchema = ({
+  url,
+  name,
+  description,
+  type = "WebPage",
+  id,
+  mainEntity,
+}: WebPageSchemaInput) => ({
+  "@context": "https://schema.org",
+  "@type": type,
+  "@id": id ?? `${url}#webpage`,
+  url,
+  name,
+  ...(description ? { description } : {}),
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORG_ID },
+  inLanguage: "en",
+  ...(mainEntity ? { mainEntity } : {}),
+});
 
 export const organizationSchema = {
   "@context": "https://schema.org",
@@ -41,7 +71,7 @@ export const organizationSchema = {
 export const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://theeyelevelstudio.com/#website",
+  "@id": WEBSITE_ID,
   url: "https://theeyelevelstudio.com/",
   name: "Eyelevel Growth Studio",
   publisher: { "@id": ORG_ID },
@@ -54,6 +84,11 @@ export const homePageSchema = {
   "@id": "https://theeyelevelstudio.com/#homepage",
   url: "https://theeyelevelstudio.com/",
   name: "Marketing & Growth Agency for Global Brands",
+  description:
+    "Eyelevel Growth Studio is a full-service AI-powered marketing agency in Chennai. Real Estate, Healthcare, IT/SaaS, Automotive, Manufacturing. Book a free 30-min diagnostic.",
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORG_ID },
+  inLanguage: "en",
 };
 
 export const homeServicesSchema = {
@@ -94,16 +129,27 @@ export const servicesListSchema = {
 export const industriesSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
+  "@id": "https://theeyelevelstudio.com/industries#webpage",
   name: "Industries We Serve",
+  description:
+    "Eyelevel serves SaaS companies, D2C brands, sports leagues, healthcare brands, and offshore clients. Specialised marketing for each vertical.",
   url: "https://theeyelevelstudio.com/industries",
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORG_ID },
+  inLanguage: "en",
 };
 
 export const contactPageSchema = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
+  "@id": "https://theeyelevelstudio.com/contact#webpage",
   name: "Contact Eyelevel Growth Studio",
   description: "Book a 30-minute diagnostic with Eyelevel Growth Studio.",
   url: "https://theeyelevelstudio.com/contact",
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORG_ID },
+  inLanguage: "en",
+  mainEntity: { "@id": ORG_ID },
 };
 
 export const contactLocalBusinessSchema = {
@@ -126,8 +172,14 @@ export const contactLocalBusinessSchema = {
 export const aboutPageSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
+  "@id": "https://theeyelevelstudio.com/about#webpage",
   url: "https://theeyelevelstudio.com/about",
   name: "About Eyelevel Growth Studio | Built From the Client Side",
+  description:
+    "Eyelevel is the extended marketing team built by a marketing head with 15 years client-side. Fractional CMO across India. Book a free 30-min diagnostic.",
+  isPartOf: { "@id": WEBSITE_ID },
+  publisher: { "@id": ORG_ID },
+  inLanguage: "en",
   mainEntity: {
     "@type": "Organization",
     name: "Eyelevel Growth Studio",
@@ -354,11 +406,7 @@ export const performanceMarketingSchema = {
   "@type": "Service",
   name: "Paid & Performance Marketing",
   description: "Meta and Google Ads built for revenue, not reach. Full-funnel campaigns with complete attribution from ad to close. No black-box reporting.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/performance-marketing",
 };
@@ -368,11 +416,7 @@ export const organicMarketingSchema = {
   "@type": "Service",
   name: "Organic Marketing",
   description: "Traditional SEO plus AEO (AI Overviews, featured snippets) and GEO (ChatGPT, Gemini, Perplexity). We optimise for where buyers find answers now.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/organic-marketing",
 };
@@ -382,11 +426,7 @@ export const socialMediaManagementSchema = {
   "@type": "Service",
   name: "Social Media Management",
   description: "Content that builds the audience your sales team actually needs. Strategy, calendars, creative, and posting — fully managed. Communities that convert.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/social-media-management",
 };
@@ -396,11 +436,7 @@ export const aiAndVideoProductionSchema = {
   "@type": "Service",
   name: "AI & Video Production",
   description: "AI handles production speed. Humans handle strategy and voice. Video, design, copy, and brand assets built with your brief, delivered with your tone.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/ai-and-video-production",
 };
@@ -410,11 +446,7 @@ export const websiteAndAppDevelopmentSchema = {
   "@type": "Service",
   name: "Web & App Development",
   description: "Fast, conversion-optimised websites built as sales tools, not brochures. Design, development, SEO, and copywriting from one studio. Chennai and India.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/website-and-app-development",
 };
@@ -424,11 +456,7 @@ export const eventManagementSchema = {
   "@type": "Service",
   name: "Event Management",
   description: "End-to-end event planning and sponsorship management. Memorable brand experiences that leave a lasting impact.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/event-management",
 };
@@ -438,11 +466,7 @@ export const realEstateIndustrySchema = {
   "@type": "Service",
   name: "Real Estate Marketing",
   description: "Performance marketing, SEO, and content for real estate developers. Qualified site visits and bookings — not cheap form fills. Chennai's real estate marketing specialists.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/industries/real-estate",
 };
@@ -452,11 +476,7 @@ export const itSaaSIndustrySchema = {
   "@type": "Service",
   name: "IT and SaaS Marketing",
   description: "Demand gen, LinkedIn brand, and content that produces pipeline for B2B software companies. Performance marketing and SEO for IT and SaaS across India.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/industries/it-saas",
 };
@@ -466,11 +486,7 @@ export const healthcareIndustrySchema = {
   "@type": "Service",
   name: "Healthcare Marketing",
   description: "Patient acquisition built on trust. SEO, social media, and performance marketing for specialty clinics and hospitals. Not product marketing — trust architecture.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/industries/healthcare",
 };
@@ -480,11 +496,7 @@ export const automotiveIndustrySchema = {
   "@type": "Service",
   name: "Automotive Marketing",
   description: "Performance marketing for dealerships and component makers. Showroom footfall, test-drive bookings, and OEM mandate compliance — one studio, full attribution.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/industries/automotive",
 };
@@ -494,11 +506,7 @@ export const manufacturingB2BIndustrySchema = {
   "@type": "Service",
   name: "Manufacturing and B2B Marketing",
   description: "LinkedIn, SEO, and content for Chennai and Coimbatore manufacturers. Your buyers moved online — we help them find you and choose you before the first call.",
-  provider: {
-    "@type": "Organization",
-    name: "Eyelevel Growth Studio",
-    url: "https://theeyelevelstudio.com",
-  },
+  provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/industries/manufacturing-b2b",
 };

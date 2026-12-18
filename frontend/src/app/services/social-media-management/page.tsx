@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { socialMediaManagementSchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  socialMediaManagementSchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/services/SOCIAL MEDIA MANAGEMENT/HeroSection";
 import { IncludesSection } from "@/components/sections/services/SOCIAL MEDIA MANAGEMENT/IncludesSection";
 import { WhoIsItForSection } from "@/components/sections/services/SOCIAL MEDIA MANAGEMENT/WhoIsItForSection";
@@ -30,8 +35,15 @@ export const metadata: Metadata = buildMetadata({
 export default function SocialMediaManagementPage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background overflow-clip">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/services/social-media-management",
+            name: "Social Media Marketing Agency Chennai | Eyelevel Growth Studio",
+            description:
+              "Content that builds the audience your sales team actually needs. Strategy, calendars, creative, and posting — fully managed. Communities that convert.",
+          }),
           socialMediaManagementSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

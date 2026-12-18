@@ -24,7 +24,7 @@ export const HeroSection = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="font-dela text-3xl md:text-5xl lg:text-6xl mb-8 leading-[0.95] uppercase text-primary"
           >
-            Real estate doesn't need more <WavyUnderline>leads</WavyUnderline>
+            Real estate doesn't need more <WavyUnderline>leads</WavyUnderline>{" "}
             <br />
             <span className="text-[#E2FEA5]">It needs the right ones</span>
           </motion.h1>

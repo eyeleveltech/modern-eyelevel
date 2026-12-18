@@ -179,7 +179,7 @@ export default function CareersClient() {
                   />
                 )}
               </span>
-            </span>
+            </span>{" "}
 
             <span className="relative inline-block">
               YOU
@@ -195,7 +195,7 @@ export default function CareersClient() {
                   />
                 )}
               </span>
-            </span>
+            </span>{" "}
             <span className="text-4xl md:text-6xl lg:text-7xl">
               CAREER <WavyUnderline>WITH US</WavyUnderline>
             </span>

@@ -56,7 +56,7 @@ const CTA = () => {
               </span>
             </h2>
             <p className="text-card-foreground/70 text-lg mb-8 max-w-2xl mx-auto">
-              Let us diagnose your marketing and build a plan for predictable growth. No cost, no obligation. Expect a response within 24 hours.
+              Let us diagnose your marketing and build a plan for predictable growth. No cost, no obligation. We will follow up after reviewing your request.
             </p>
             <AppointmentDialog>
               <Button size="lg" className="group rounded-full px-8 bg-forest text-primary hover:bg-forest-light relative">

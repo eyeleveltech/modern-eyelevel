@@ -33,7 +33,7 @@ const faqs = {
     {
       id: 7,
       question: "What is the minimum retainer?",
-      answer: "Our minimum retainer is Rs. 75,000 per month with a 6-month minimum commitment. This covers strategy, execution, and reporting with no account managers in between."
+      answer: "Engagement scope, pricing, and schedule depend on your project requirements. Tell us what you need and we'll share a tailored quote and schedule after a quick call."
     }
   ],
   "About Us": [
@@ -151,7 +151,7 @@ const faqs = {
       id: 8,
       question: "Does Eyelevel work with both large and small organizations?",
       answer:
-        "Yes. Eyelevel works with organizations across all sizes — from emerging sports leagues with no marketing budget to multi-specialty hospital chains with large ad budgets. Service packages are designed to scale: entry-level retainers start from Rs 25,000-75,000/month and grow to Rs 5 lakh+/month for full-service engagements. What matters is not organization size but commitment to growth and clarity on goals. We start with what is achievable, deliver results, then scale investment as ROI justifies it.",
+        "Yes. Eyelevel works with organizations across all sizes — from emerging sports leagues with no marketing budget to multi-specialty hospital chains with large ad budgets. Engagements are scoped flexibly based on your goals and deliverables, with pricing and schedule tailored to your project requirements. What matters is not organization size but commitment to growth and clarity on goals. We start with what is achievable, deliver results, then scale investment as ROI justifies it.",
     },
     {
       id: 9,
@@ -165,7 +165,7 @@ const faqs = {
       question:
         "How do I know which Eyelevel service package is right for my organization?",
       answer:
-        "Eyelevel offers a free 30-minute consultation where we analyze your current marketing, understand your goals, and recommend the most appropriate package. We do not pitch the most expensive option — we recommend what will deliver measurable results given your budget and timeline. After the consultation, we provide a written proposal within 5 business days. No pressure, no hidden fees, and no lock-in clauses. Book at hello@eyelevelstudio.in.",
+        "Eyelevel offers a free 30-minute consultation where we analyze your current marketing, understand your goals, and recommend the most appropriate package. We do not pitch the most expensive option — we recommend what will deliver measurable results given your budget and timeline. After the consultation, we share a tailored proposal with quote and schedule based on your project requirements. No pressure, no hidden fees, and no lock-in clauses. Book at hello@eyelevelstudio.in.",
     },
   ],
   Services: [
@@ -192,7 +192,7 @@ const faqs = {
       question:
         "What video production services does Eyelevel offer in Chennai?",
       answer:
-        "Eyelevel's video production services include: sports event coverage (match highlights, athlete stories, league anthems), patient testimonial videos, campus tour videos and faculty spotlights, brand films and promotional videos, product and service explainer videos, social media short-form content (Reels, Shorts, Stories), event highlight packages, YouTube channel content, and sponsorship showcase videos. Our production team uses professional-grade equipment and edits using Premiere Pro and After Effects. We deliver broadcast-quality content for budgets ranging from Rs 25,000 to Rs 5 lakh per project.",
+        "Eyelevel's video production services include: sports event coverage (match highlights, athlete stories, league anthems), patient testimonial videos, campus tour videos and faculty spotlights, brand films and promotional videos, product and service explainer videos, social media short-form content (Reels, Shorts, Stories), event highlight packages, YouTube channel content, and sponsorship showcase videos. Our production team uses professional-grade equipment and edits using Premiere Pro and After Effects. We produce broadcast-quality content scoped and quoted according to your project requirements.",
     },
     {
       id: 5,
@@ -229,7 +229,7 @@ const faqs = {
       id: 10,
       question: "How does Eyelevel price its marketing services?",
       answer:
-        "Eyelevel's pricing is based on scope, vertical, and engagement model. Monthly retainers start from Rs 25,000/month (entry-level digital presence) to Rs 5 lakh+/month (full-service growth partner). Project-based pricing is available for event production, video production, landing pages, and brand design. Performance marketing services include a management fee plus ad spend paid directly by client. Sponsorship deck creation is typically Rs 50,000 to Rs 2 lakh depending on complexity. Every proposal includes a clear breakdown of what is included and excluded. Contact us for a tailored proposal.",
+        "Eyelevel's pricing and delivery schedule depend on scope, deliverables, and project requirements. Both ongoing retainers and project-based engagements are available across video production, web development, SEO, social media, and performance marketing. Every proposal includes a clear breakdown of what is included — contact us for a tailored quote and schedule.",
     },
   ],
   Careers: [
@@ -382,7 +382,7 @@ const faqs = {
     {
       id: 4,
       question: "What is the minimum engagement?",
-      answer: "Our retainers start at Rs. 75,000 per month with a 6-month minimum. Project-based engagements are considered case by case. We will discuss what fits your situation on the call."
+      answer: "Engagement pricing and schedule depend on your project requirements. Both ongoing retainers and project-based engagements are tailored after discussing what fits your situation on the call."
     }
   ],
   "Sports Marketing": [
@@ -427,7 +427,7 @@ const faqs = {
       id: 7,
       question: "How much does sports marketing cost with Eyelevel?",
       answer:
-        "Eyelevel's sports marketing packages: Association Starter (Rs 1-2.5 lakh/ month) for state associations building basic digital presence, Fan Engine (Rs 1.5-4 lakh/month) for leagues focused on fan growth and engagement, Sponsorship Amplifier (Rs 2-5 lakh/month) for leagues prioritizing sponsor acquisition, Season Command (Rs 5-15 lakh/month) for full-service seasonal campaigns with event production integrated, and Athlete Brand Builder (Rs 1-3 lakh/month) for individual athlete personal brand development. One-time projects are priced separately based on scope.",
+        "Eyelevel offers tailored sports marketing retainers and project engagements spanning association digital presence, fan growth, sponsorship strategy, season-long campaigns, event production, and athlete branding. Pricing and delivery schedules depend on your league, event scale, and project requirements.",
     },
     {
       id: 8,

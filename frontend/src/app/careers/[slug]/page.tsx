@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import JobDetailsClient from "@/components/pages/JobDetailsClient";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import { jobListings } from "@/data/careers";
+import { breadcrumbSchema, webPageSchema } from "@/hooks/schemas";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -57,10 +59,20 @@ export default async function JobDetailsPage({ params }: PageProps) {
 
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
-        url={jobUrl}
-        title={`${job.title} | Careers at Eyelevel Growth Studio`}
-        description={job.shortDescription}
+        schema={[
+          webPageSchema({
+            url: jobUrl,
+            name: `${job.title} | Careers at Eyelevel Growth Studio`,
+            description: job.shortDescription,
+          }),
+          breadcrumbSchema([
+            { name: "Home", url: "https://theeyelevelstudio.com/" },
+            { name: "Careers", url: "https://theeyelevelstudio.com/careers" },
+            { name: job.title, url: jobUrl },
+          ]),
+        ]}
       />
       <JobDetailsClient job={job} />
     </>

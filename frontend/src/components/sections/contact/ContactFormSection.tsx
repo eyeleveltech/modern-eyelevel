@@ -72,7 +72,7 @@ const ContactFormSection = () => {
       setIsSubmitted(true);
       toast({
         title: "Message sent!",
-        description: "We'll get back to you within 24 hours.",
+        description: "We'll get back to you after reviewing your message.",
       });
       reset();
     } catch {
@@ -169,7 +169,7 @@ const ContactFormSection = () => {
                   <p
                     className="mb-6 font-bricolage text-white/70"
                   >
-                    We will be in touch within one business day.
+                    We will review your message and be in touch shortly.
                   </p>
                   <Button
                     onClick={() => setIsSubmitted(false)}
@@ -275,7 +275,7 @@ const ContactFormSection = () => {
                   <div className="flex items-start justify-center gap-2 sm:gap-3 mt-4 text-white/60 font-bricolage text-xs sm:text-sm text-center">
                     <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-primary mt-0.5 sm:mt-0" />
                     <p>
-                      We respond within one business day. If it is urgent, <br className="hidden xl:block" /> call <span className="whitespace-nowrap text-white/80">+91 97890 99499</span> directly.
+                      We review every inquiry promptly. If it is urgent, <br className="hidden xl:block" /> call <span className="whitespace-nowrap text-white/80">+91 97890 99499</span> directly.
                     </p>
                   </div>
                 </form>

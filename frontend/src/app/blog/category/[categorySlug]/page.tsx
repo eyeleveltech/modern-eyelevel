@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import BlogArchive from "@/components/sections/blog/BlogArchive";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   fetchCategories,
@@ -109,6 +110,7 @@ export default async function BlogCategoryPage({
 
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd schema={schemas} />
       <BlogArchive
         heroLabel={category.name}

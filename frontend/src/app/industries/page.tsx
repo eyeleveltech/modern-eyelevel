@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import IndustriesClient from "@/components/pages/IndustriesClient";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   faqPageSchema,
   industriesSchema,
-  organizationSchema,
-  websiteSchema,
   breadcrumbSchema,
 } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
@@ -30,10 +29,9 @@ export const metadata: Metadata = buildMetadata({
 export default function IndustriesPage() {
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
         schema={[
-          organizationSchema,
-          websiteSchema,
           industriesSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

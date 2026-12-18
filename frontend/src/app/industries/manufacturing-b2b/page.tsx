@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   manufacturingB2BIndustrySchema,
   breadcrumbSchema,
+  webPageSchema,
 } from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/industries/MANUFACTURING B2B/HeroSection";
 import { TheProblemSection } from "@/components/sections/industries/MANUFACTURING B2B/TheProblemSection";
@@ -34,8 +36,15 @@ export const metadata: Metadata = buildMetadata({
 export default function ManufacturingB2BPage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background selection:bg-brand-lime selection:text-black">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/industries/manufacturing-b2b",
+            name: "Manufacturing Marketing Agency Chennai | B2B Marketing | Eyelevel Growth Studio",
+            description:
+              "LinkedIn, SEO, and content for Chennai and Coimbatore manufacturers. Your buyers moved online — we help them find you and choose you before the first call.",
+          }),
           manufacturingB2BIndustrySchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

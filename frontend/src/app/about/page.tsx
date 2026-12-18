@@ -3,12 +3,13 @@ import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import FAQSection from "@/components/sections/shared/FAQSection";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import faqs from "@/data/faqs";
 import {
   aboutPageSchema,
+  breadcrumbSchema,
   faqPageSchema,
-  organizationSchema,
 } from "@/hooks/schemas";
 import AboutHero from "@/components/sections/about/AboutHero";
 import WhyEyeLevelExists from "@/components/sections/about/aboutWhyEyeLevelExists";
@@ -36,10 +37,14 @@ export const metadata: Metadata = buildMetadata({
 export default function AboutPage() {
   return (
     <div className="min-h-screen overflow-hidden bg-secondary">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
-          organizationSchema,
           aboutPageSchema,
+          breadcrumbSchema([
+            { name: "Home", url: "https://theeyelevelstudio.com/" },
+            { name: "About", url: "https://theeyelevelstudio.com/about" },
+          ]),
           faqPageSchema(faqs["About Us"], {
             url: "https://theeyelevelstudio.com/about",
           }),

@@ -3,7 +3,7 @@ import {
   type BlogPostSummaryDTO,
   resolveMediaUrl,
 } from "@/lib/blogApi";
-import { ORG_ID } from "@/hooks/schemas";
+import { ORG_ID, webPageSchema } from "@/hooks/schemas";
 
 const BASE_URL = "https://theeyelevelstudio.com";
 
@@ -14,6 +14,13 @@ export function buildBlogArchiveSchemasFromApi(params: {
   posts: BlogPostSummaryDTO[];
 }) {
   return [
+    webPageSchema({
+      url: params.archiveUrl,
+      name: params.name,
+      description: params.description,
+      type: "CollectionPage",
+      mainEntity: { "@id": `${params.archiveUrl}#blog` },
+    }),
     {
       "@context": "https://schema.org",
       "@type": "Blog",
@@ -48,7 +55,8 @@ export function buildBlogPostingSchemaFromApi(post: BlogPostDetailDTO) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "@id": `${postUrl}#post`,
-    headline: post.seoTitle || post.title,
+    url: postUrl,
+    headline: post.title || post.seoTitle,
     description: post.seoDescription || post.excerpt,
     datePublished: post.publishedAt.split("T")[0],
     dateModified: post.updatedAt.split("T")[0],
@@ -61,7 +69,7 @@ export function buildBlogPostingSchemaFromApi(post: BlogPostDetailDTO) {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": postUrl,
+      "@id": `${postUrl}#webpage`,
     },
     image: resolvedImage ? [resolvedImage] : undefined,
     articleSection: post.category.name,

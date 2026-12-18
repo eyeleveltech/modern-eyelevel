@@ -57,6 +57,7 @@ export const HeroSection = () => {
           </motion.div>
 
           <AnimatedHeroHeading
+            as="h1"
             words={[
               "AI", "HANDLES", "PRODUCTION", "SPEED.", "HUMANS", "HANDLE",
               <WavyUnderline key="wavy">STRATEGY AND VOICE</WavyUnderline>

@@ -56,6 +56,7 @@ export const HeroSection = () => {
           </motion.div>
 
           <AnimatedHeroHeading
+            as="h1"
             words={[
               "A",
               "WEBSITE",

@@ -27,7 +27,7 @@ const WhatsAppButton = () => {
       transition={{ delay: 0.3, duration: 0.4 }}
       whileHover={{ scale: 1.15 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed left-6 bottom-8 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl cursor-pointer"
+      className="eyelevel-global-whatsapp fixed left-6 bottom-8 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl cursor-pointer"
       style={{
         backgroundColor: "#25D366",
         boxShadow: "0 4px 12px rgba(37, 211, 102, 0.6)",

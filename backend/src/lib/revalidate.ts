@@ -5,6 +5,7 @@ export interface RevalidatePayload {
   categorySlug?: string;
   previousSlug?: string;
   previousCategorySlug?: string;
+  notifyIndexNow?: boolean;
 }
 
 export async function triggerFrontendRevalidation(

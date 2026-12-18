@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { organicMarketingSchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  organicMarketingSchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/services/ORGANIC MARKETING/HeroSection";
 import { IncludesSection } from "@/components/sections/services/ORGANIC MARKETING/IncludesSection";
 import { WhoIsItForSection } from "@/components/sections/services/ORGANIC MARKETING/WhoIsItForSection";
@@ -31,8 +36,15 @@ export const metadata: Metadata = buildMetadata({
 export default function OrganicMarketingPage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background overflow-clip">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/services/organic-marketing",
+            name: "Organic Marketing Agency | SEO, AEO & GEO | Eyelevel Growth Studio",
+            description:
+              "We optimize your digital presence so customers discover you naturally — on search engines, AI platforms, and maps. No ads needed.",
+          }),
           organicMarketingSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

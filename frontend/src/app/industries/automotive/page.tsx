@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { automotiveIndustrySchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  automotiveIndustrySchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/industries/AUTOMOTIVE/HeroSection";
 import { TheProblemSection } from "@/components/sections/industries/AUTOMOTIVE/TheProblemSection";
 import { WhatWeDoSection } from "@/components/sections/industries/AUTOMOTIVE/WhatWeDoSection";
@@ -31,8 +36,15 @@ export const metadata: Metadata = buildMetadata({
 export default function AutomotivePage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background selection:bg-brand-lime selection:text-black">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/industries/automotive",
+            name: "Automotive Marketing Agency Chennai | Dealership Marketing | Eyelevel Growth Studio",
+            description:
+              "Performance marketing for dealerships and component makers. Showroom footfall, test-drive bookings, and OEM mandate compliance — one studio, full attribution.",
+          }),
           automotiveIndustrySchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

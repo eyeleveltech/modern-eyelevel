@@ -1,3 +1,5 @@
+import { ORG_ID, WEBSITE_ID } from "@/hooks/schemas";
+
 type JsonLdData = Record<string, unknown>;
 
 interface JsonLdProps {
@@ -17,8 +19,11 @@ export function JsonLd({ schema, url, title, description }: JsonLdProps) {
           url,
           name: title,
           description,
+          isPartOf: {
+            "@id": WEBSITE_ID,
+          },
           publisher: {
-            "@id": "https://theeyelevelstudio.com/#organization",
+            "@id": ORG_ID,
           },
           inLanguage: "en",
         }

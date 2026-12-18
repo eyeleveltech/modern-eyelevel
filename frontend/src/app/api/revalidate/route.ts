@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
+import { submitIndexNowUrls } from "@/lib/indexnow";
 
 export async function POST(request: NextRequest) {
   const expectedSecret = process.env.REVALIDATION_SECRET;
@@ -14,6 +15,8 @@ export async function POST(request: NextRequest) {
     categorySlug?: string;
     previousSlug?: string;
     previousCategorySlug?: string;
+    notifyIndexNow?: boolean;
+    urls?: string[];
   };
 
   const paths = new Set<string>(["/blog", "/sitemap.xml"]);
@@ -35,8 +38,40 @@ export async function POST(request: NextRequest) {
     revalidatePath(path);
   }
 
+  const candidateIndexNowUrls: string[] = [];
+  if (body.notifyIndexNow) {
+    candidateIndexNowUrls.push("/blog");
+    if (body.slug) candidateIndexNowUrls.push(`/blog/${body.slug}`);
+    if (body.previousSlug) {
+      candidateIndexNowUrls.push(`/blog/${body.previousSlug}`);
+    }
+    if (body.categorySlug) {
+      candidateIndexNowUrls.push(`/blog/category/${body.categorySlug}`);
+    }
+    if (body.previousCategorySlug) {
+      candidateIndexNowUrls.push(`/blog/category/${body.previousCategorySlug}`);
+    }
+  }
+  if (Array.isArray(body.urls)) {
+    for (const url of body.urls) {
+      if (typeof url === "string") {
+        candidateIndexNowUrls.push(url);
+      }
+    }
+  }
+
+  const indexNow =
+    candidateIndexNowUrls.length > 0
+      ? await submitIndexNowUrls(candidateIndexNowUrls)
+      : { submitted: false, count: 0, urls: [] };
+
   return NextResponse.json({
     revalidated: true,
     paths: Array.from(paths),
+    indexNow: {
+      submitted: indexNow.submitted,
+      count: indexNow.count,
+      reason: indexNow.reason,
+    },
   });
 }

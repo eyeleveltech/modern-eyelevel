@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TermsClient from "@/components/pages/TermsClient";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -21,6 +22,7 @@ export const metadata: Metadata = buildMetadata({
 export default function TermsPage() {
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
         url="https://theeyelevelstudio.com/terms-and-condition"
         title="Terms & Conditions | Eyelevel Growth Studio"

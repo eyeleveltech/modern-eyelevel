@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PrivacyClient from "@/components/pages/PrivacyClient";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -20,6 +21,7 @@ export const metadata: Metadata = buildMetadata({
 export default function PrivacyPage() {
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
         url="https://theeyelevelstudio.com/privacy-policy"
         title="Privacy Policy | Eyelevel Growth Studio"

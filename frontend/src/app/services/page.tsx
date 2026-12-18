@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   faqPageSchema,
-  organizationSchema,
   servicesListSchema,
-  websiteSchema,
   breadcrumbSchema,
+  webPageSchema,
 } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
 import FAQSection from "@/components/sections/shared/FAQSection";
@@ -36,10 +36,16 @@ export const metadata: Metadata = buildMetadata({
 export default function ServicesPage() {
   return (
     <div className="min-h-screen bg-forest-deep">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
-          organizationSchema,
-          websiteSchema,
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/services",
+            name: "Digital Marketing Services Chennai | Eyelevel Growth Studio",
+            description:
+              "Performance marketing, SEO, social media, content, LinkedIn B2B, CRO, brand identity, and website development — one studio, zero handoffs. Chennai's AI-powered growth team.",
+            type: "CollectionPage",
+          }),
           servicesListSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

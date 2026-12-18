@@ -111,7 +111,7 @@ const ContactDirectDetails = () => {
             </div>
             <div className="flex flex-col justify-center">
               <p className="text-sm md:text-base font-bricolage text-white font-medium mb-0.5">
-                We respond to all enquiries within one business day.
+                We review and respond to every enquiry promptly.
               </p>
               <p className="text-xs md:text-sm font-bricolage text-white/50">
                 Discovery calls are scheduled Monday to Friday, 10am to 6pm IST.

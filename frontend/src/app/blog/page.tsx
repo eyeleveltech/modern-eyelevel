@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BlogArchive from "@/components/sections/blog/BlogArchive";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import {
   fetchCategories,
@@ -8,7 +9,7 @@ import {
   resolveMediaUrl,
 } from "@/lib/blogApi";
 import { buildBlogArchiveSchemasFromApi } from "@/lib/blogSchema";
-import { blogPageSchema, breadcrumbSchema, faqPageSchema } from "@/hooks/schemas";
+import { breadcrumbSchema, faqPageSchema } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
 
 export const revalidate = 3600;
@@ -74,7 +75,6 @@ export default async function BlogPage({ searchParams }: PageProps) {
   ]);
 
   const schemas = [
-    blogPageSchema,
     ...archiveSchemas,
     breadcrumbs,
     faqPageSchema(faqs["Blog"], { url: BLOG_SEO.url }),
@@ -82,6 +82,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
 
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd schema={schemas} />
       <BlogArchive
         heroLabel={BLOG_SEO.heroLabel}

@@ -150,6 +150,7 @@ router.post("/posts", async (req, res, next) => {
     await triggerFrontendRevalidation({
       slug: created.slug,
       categorySlug: created.category.slug,
+      notifyIndexNow: created.status === "PUBLISHED",
     });
 
     res.status(201).json({ post: created });
@@ -237,6 +238,8 @@ router.put("/posts/:id", async (req, res, next) => {
         existing.category.slug !== updated.category.slug
           ? existing.category.slug
           : undefined,
+      notifyIndexNow:
+        updated.status === "PUBLISHED" || existing.status === "PUBLISHED",
     });
 
     res.json({ post: updated });
@@ -262,6 +265,7 @@ router.delete("/posts/:id", async (req, res, next) => {
     await triggerFrontendRevalidation({
       slug: existing.slug,
       categorySlug: existing.category.slug,
+      notifyIndexNow: existing.status === "PUBLISHED",
     });
 
     res.json({ success: true });
@@ -303,7 +307,10 @@ router.post("/categories", async (req, res, next) => {
       },
     });
 
-    await triggerFrontendRevalidation({ categorySlug: created.slug });
+    await triggerFrontendRevalidation({
+      categorySlug: created.slug,
+      notifyIndexNow: true,
+    });
 
     res.status(201).json({ category: created });
   } catch (error) {
@@ -331,7 +338,10 @@ router.delete("/categories/:id", async (req, res, next) => {
     }
 
     await prisma.category.delete({ where: { id: category.id } });
-    await triggerFrontendRevalidation({ categorySlug: category.slug });
+    await triggerFrontendRevalidation({
+      categorySlug: category.slug,
+      notifyIndexNow: true,
+    });
 
     res.json({ success: true });
   } catch (error) {

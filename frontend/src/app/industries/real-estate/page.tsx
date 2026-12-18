@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { realEstateIndustrySchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  realEstateIndustrySchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/industries/REAL ESTATE/HeroSection";
 import { TheProblemSection } from "@/components/sections/industries/REAL ESTATE/TheProblemSection";
 import { WhatWeDoSection } from "@/components/sections/industries/REAL ESTATE/WhatWeDoSection";
@@ -29,8 +34,15 @@ export const metadata: Metadata = buildMetadata({
 export default function RealEstatePage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background selection:bg-brand-lime selection:text-black">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/industries/real-estate",
+            name: "Real Estate Marketing Agency Chennai | Eyelevel Growth Studio",
+            description:
+              "Performance marketing, SEO, and content for real estate developers. Qualified site visits and bookings — not cheap form fills. Chennai's real estate marketing specialists.",
+          }),
           realEstateIndustrySchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

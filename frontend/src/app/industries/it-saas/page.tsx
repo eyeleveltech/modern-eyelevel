@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { itSaaSIndustrySchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  itSaaSIndustrySchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/industries/IT SAAS/HeroSection";
 import { TheProblemSection } from "@/components/sections/industries/IT SAAS/TheProblemSection";
 import { WhatWeDoSection } from "@/components/sections/industries/IT SAAS/WhatWeDoSection";
@@ -30,8 +35,15 @@ export const metadata: Metadata = buildMetadata({
 export default function ITSaaSPage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background selection:bg-brand-lime selection:text-black">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/industries/it-saas",
+            name: "IT & SaaS Marketing Agency India | Eyelevel Growth Studio",
+            description:
+              "Demand gen, LinkedIn brand, and content that produces pipeline for B2B software companies. Performance marketing and SEO for IT and SaaS across India.",
+          }),
           itSaaSIndustrySchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },

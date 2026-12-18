@@ -60,7 +60,7 @@ const AppointmentDialog = ({ children }: AppointmentDialogProps) => {
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
 
-    toast.success("Appointment request submitted! We'll get back to you within 24 hours.");
+    toast.success("Appointment request submitted! We'll follow up after reviewing your request.");
     setOpen(false);
     setFormData({
       name: "",

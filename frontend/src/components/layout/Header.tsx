@@ -65,9 +65,10 @@ const SocialIcons = {
 };
 interface HeaderProps {
   compact?: boolean;
+  hideMenu?: boolean;
 }
 
-const Header = ({ compact = false }: HeaderProps) => {
+const Header = ({ compact = false, hideMenu = false }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -141,7 +142,7 @@ const Header = ({ compact = false }: HeaderProps) => {
     <>
       {/* Invisible Fullscreen Backdrop to catch outside clicks reliably on iOS/Mobile */}
       <AnimatePresence>
-        {isMenuOpen && (
+        {isMenuOpen && !hideMenu && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -213,14 +214,16 @@ const Header = ({ compact = false }: HeaderProps) => {
             )}
 
             {compact ? (
-              <div className="hidden md:flex relative items-center">
-                <button
-                  onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="w-12 h-12 md:w-14 md:h-14 rounded-2xl relative transition-transform hover:scale-105 bg-card border-3 border-brand-black text-brand-black flex items-center justify-center"
-                >
-                  {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-                </button>
-              </div>
+              !hideMenu && (
+                <div className="hidden md:flex relative items-center">
+                  <button
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    className="w-12 h-12 md:w-14 md:h-14 rounded-2xl relative transition-transform hover:scale-105 bg-card border-3 border-brand-black text-brand-black flex items-center justify-center"
+                  >
+                    {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                  </button>
+                </div>
+              )
             ) : (
               <div className="hidden md:flex items-center rounded-full relative font-bricolage z-50">
                 <Link href="/booking">
@@ -232,31 +235,35 @@ const Header = ({ compact = false }: HeaderProps) => {
                   </Button>
                 </Link>
 
-                <button
-                  onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center ml-2 transition-transform hover:scale-105 border border-brand-black bg-brand-black text-white"
-                >
-                  {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
-                </button>
+                {!hideMenu && (
+                  <button
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    className="lg:hidden w-10 h-10 rounded-full flex items-center justify-center ml-2 transition-transform hover:scale-105 border border-brand-black bg-brand-black text-white"
+                  >
+                    {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
+                  </button>
+                )}
               </div>
             )}
 
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden border border-brand-black bg-brand-black text-white w-8 h-8 flex items-center justify-center rounded-full transition-colors z-50"
-            >
-              {isMenuOpen ? (
-                <X className="size-4" />
-              ) : (
-                <Menu className="size-4" />
-              )}
-            </button>
+            {!hideMenu && (
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="md:hidden border border-brand-black bg-brand-black text-white w-8 h-8 flex items-center justify-center rounded-full transition-colors z-50"
+              >
+                {isMenuOpen ? (
+                  <X className="size-4" />
+                ) : (
+                  <Menu className="size-4" />
+                )}
+              </button>
+            )}
           </div>
         </nav>
 
         {/* Expandable fullscreen navigation menu */}
         <AnimatePresence>
-          {isMenuOpen && (
+          {isMenuOpen && !hideMenu && (
             <motion.div
               initial={{
                 height: 0,
@@ -345,7 +352,7 @@ const Header = ({ compact = false }: HeaderProps) => {
                 duration: 0.4,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="fixed right-6 bottom-8 z-50 flex flex-col gap-3"
+              className="eyelevel-back-to-top fixed right-6 bottom-8 z-50 flex flex-col gap-3"
             >
               {/* Menu Button */}
               {/* <motion.button

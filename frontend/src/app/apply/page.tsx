@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import ApplyClient from "@/components/pages/ApplyClient";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -21,6 +22,7 @@ export const metadata: Metadata = buildMetadata({
 export default function ApplyPage() {
   return (
     <>
+      <SiteEntitySchema />
       <JsonLd
         url="https://theeyelevelstudio.com/apply"
         title="Apply for Careers | Eyelevel Growth Studio"

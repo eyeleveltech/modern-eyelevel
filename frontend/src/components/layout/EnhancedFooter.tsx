@@ -89,7 +89,7 @@ const trustElements = [
   {
     icon: Clock,
     title: "Speed",
-    description: "We reply in 24 hours. Growth doesn't wait.",
+    description: "Prompt response after reviewing your request.",
   },
   {
     icon: Shield,
@@ -180,6 +180,7 @@ interface EnhancedFooterProps {
   showCTA?: boolean;
   accentColor?: string;
   mascotBgClass?: string;
+  hideDirectoryLinks?: boolean;
 }
 const FOOTER_LEAD_WEBHOOK_URL =
   "https://automate.eyelevelstudio.in/webhook/fa30713f-f07b-4f1a-a560-d9409df62413";
@@ -188,6 +189,7 @@ const EnhancedFooter = ({
   showCTA,
   accentColor = "#E2FEA5",
   mascotBgClass = "bg-forest-green",
+  hideDirectoryLinks = false,
 }: EnhancedFooterProps) => {
   const { toast } = useToast();
   const [formData, setFormData] = useState({
@@ -295,7 +297,7 @@ const EnhancedFooter = ({
       toast({
         title: "Request Submitted!",
         description:
-          "We'll get back to you within 24 hours with the brutal truth.",
+          "We'll review your request and follow up shortly.",
       });
       setFormData({
         name: "",
@@ -690,7 +692,8 @@ const EnhancedFooter = ({
       <div className="bg-background py-12 px-4 border-t border-white/5">
         <div className="max-w-5xl mx-auto">
           {/* Links Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12">
+          {!hideDirectoryLinks && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mb-12">
             {footerLinks.map((section, index) => (
               <motion.div
                 key={index}
@@ -755,7 +758,8 @@ const EnhancedFooter = ({
                 <p className="font-dela text-xl text-primary uppercase">Fire your ad agency.</p>
               </div>
             </motion.div>
-          </div>
+            </div>
+          )}
 
           {/* Bottom Bar */}
           <div className="flex flex-col md:flex-row items-center relative justify-between gap-4 pt-8 border-t border-white/10">

@@ -2,8 +2,13 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
+import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
-import { aiAndVideoProductionSchema, breadcrumbSchema } from "@/hooks/schemas";
+import {
+  aiAndVideoProductionSchema,
+  breadcrumbSchema,
+  webPageSchema,
+} from "@/hooks/schemas";
 import { HeroSection } from "@/components/sections/services/AI AND VIDEO PRODUCTION/HeroSection";
 import { IncludesSection } from "@/components/sections/services/AI AND VIDEO PRODUCTION/IncludesSection";
 import { WhoIsItForSection } from "@/components/sections/services/AI AND VIDEO PRODUCTION/WhoIsItForSection";
@@ -30,8 +35,15 @@ export const metadata: Metadata = buildMetadata({
 export default function AiAndVideoProductionPage() {
   return (
     <div className="min-h-[65vh] lg:min-h-[95vh] bg-background overflow-clip">
+      <SiteEntitySchema />
       <JsonLd
         schema={[
+          webPageSchema({
+            url: "https://theeyelevelstudio.com/services/ai-and-video-production",
+            name: "AI & Video Production | TVCs, Reels & Motion Graphics | Eyelevel",
+            description:
+              "From cinematic TVCs to AI-assisted motion graphics, we produce video content that commands attention and drives action for screens big and small.",
+          }),
           aiAndVideoProductionSchema,
           breadcrumbSchema([
             { name: "Home", url: "https://theeyelevelstudio.com/" },
