@@ -9,6 +9,18 @@ import {
   signAdminToken,
 } from "../middleware/auth.js";
 
+function canManageRecruitment(email: string): boolean {
+  const raw = env.RECRUITMENT_ADMIN_EMAILS.trim();
+  if (!raw) return true;
+  const allowed = new Set(
+    raw
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean),
+  );
+  return allowed.has(email.toLowerCase());
+}
+
 const router = Router();
 
 const loginSchema = z.object({
@@ -59,6 +71,7 @@ router.post("/login", async (req, res, next) => {
         id: admin.id,
         email: admin.email,
         name: admin.name,
+        canManageRecruitment: canManageRecruitment(admin.email),
       },
     });
   } catch (error) {
@@ -77,7 +90,14 @@ router.post("/logout", (_req, res) => {
 });
 
 router.get("/me", requireAdmin, (req, res) => {
-  res.json({ user: req.admin });
+  res.json({
+    user: {
+      ...req.admin,
+      canManageRecruitment: req.admin
+        ? canManageRecruitment(req.admin.email)
+        : false,
+    },
+  });
 });
 
 export default router;

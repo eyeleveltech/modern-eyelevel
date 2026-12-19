@@ -4,23 +4,32 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Briefcase,
   FileText,
   FolderOpen,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   Mail,
   PenSquare,
+  Users,
   ExternalLink,
   Loader2,
 } from "lucide-react";
 import { toast } from "sonner";
 import { AdminUserDTO, fetchCurrentAdmin, logoutAdmin } from "@/lib/blogApi";
 
-const NAV_ITEMS = [
+const BLOG_NAV_ITEMS = [
   { href: "/admin", label: "Posts", icon: FileText, exact: true },
   { href: "/admin/posts/new", label: "New Post", icon: PenSquare, exact: true },
   { href: "/admin/categories", label: "Categories", icon: FolderOpen, exact: false },
   { href: "/admin/subscribers", label: "Subscribers", icon: Mail, exact: false },
+];
+
+const CAREERS_NAV_ITEMS = [
+  { href: "/admin/jobs", label: "Jobs", icon: Briefcase, exact: false },
+  { href: "/admin/applications", label: "Applications", icon: Users, exact: false },
+  { href: "/admin/recruitment/api-keys", label: "API Keys", icon: KeyRound, exact: false },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
@@ -112,28 +121,62 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <nav className="p-3 space-y-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const isActive = item.exact
-                ? pathname === item.href
-                : pathname.startsWith(item.href);
+          <nav className="p-3 space-y-5">
+            <div className="space-y-1">
+              <p className="px-3.5 text-[11px] font-semibold uppercase tracking-wider text-[#F8FFE8]/40">
+                Blog
+              </p>
+              {BLOG_NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isActive = item.exact
+                  ? pathname === item.href
+                  : pathname.startsWith(item.href);
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-[#E2FEA5] text-[#173229]"
-                      : "text-[#F8FFE8]/80 hover:bg-[#253e35] hover:text-[#F8FFE8]"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            })}
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-[#E2FEA5] text-[#173229]"
+                        : "text-[#F8FFE8]/80 hover:bg-[#253e35] hover:text-[#F8FFE8]"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            {admin.canManageRecruitment !== false && (
+              <div className="space-y-1">
+                <p className="px-3.5 text-[11px] font-semibold uppercase tracking-wider text-[#F8FFE8]/40">
+                  Careers
+                </p>
+                {CAREERS_NAV_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = item.exact
+                    ? pathname === item.href
+                    : pathname.startsWith(item.href);
+
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-[#E2FEA5] text-[#173229]"
+                          : "text-[#F8FFE8]/80 hover:bg-[#253e35] hover:text-[#F8FFE8]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
           </nav>
         </div>
 

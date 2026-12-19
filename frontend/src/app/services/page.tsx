@@ -18,9 +18,9 @@ import HowItConnects from "@/components/sections/services/HowItConnects";
 import ServicesCTA from "@/components/sections/services/ServicesCTA";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Digital Marketing Services Chennai | Eyelevel Growth Studio",
+  title: "Marketing, AI Video & Tech Services | EyeLevel Studio",
   description:
-    "Performance marketing, SEO, social media, content, LinkedIn B2B, CRO, brand identity, and website development — one studio, zero handoffs. Chennai's AI-powered growth team.",
+    "All 11 EyeLevel services in one place: ads, ChatGPT ads, social media, SEO and AI search, events, AI video, websites, apps, games, AI agents and CRM.",
   keywords: [
     "digital marketing services Chennai",
     "marketing agency services Chennai",
@@ -41,9 +41,9 @@ export default function ServicesPage() {
         schema={[
           webPageSchema({
             url: "https://theeyelevelstudio.com/services",
-            name: "Digital Marketing Services Chennai | Eyelevel Growth Studio",
+            name: "Marketing, AI Video & Tech Services | EyeLevel Studio",
             description:
-              "Performance marketing, SEO, social media, content, LinkedIn B2B, CRO, brand identity, and website development — one studio, zero handoffs. Chennai's AI-powered growth team.",
+              "All 11 EyeLevel services in one place: ads, ChatGPT ads, social media, SEO and AI search, events, AI video, websites, apps, games, AI agents and CRM.",
             type: "CollectionPage",
           }),
           servicesListSchema,

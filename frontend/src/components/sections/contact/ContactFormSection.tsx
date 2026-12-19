@@ -13,6 +13,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { ArrowRight, CheckCircle, Calendar, Mail, Send, ShieldCheck, Underline } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { sanitizePhoneInput, validatePhoneNumber } from "@/lib/phoneValidation";
 
 const contactSchema = z.object({
   name: z
@@ -28,8 +29,12 @@ const contactSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, "Phone number is required")
-    .max(20, "Phone number must be less than 20 characters"),
+    .superRefine((value, ctx) => {
+      const error = validatePhoneNumber(value);
+      if (error) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: error });
+      }
+    }),
   message: z
     .string()
     .trim()
@@ -48,6 +53,7 @@ const ContactFormSection = () => {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
     reset,
   } = useForm<ContactFormData>({
@@ -230,7 +236,26 @@ const ContactFormSection = () => {
                     <Input
                       id="phone"
                       type="tel"
-                      {...register("phone")}
+                      inputMode="tel"
+                      autoComplete="tel"
+                      {...register("phone", {
+                        onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+                          const sanitized = sanitizePhoneInput(e.target.value);
+                          if (sanitized !== e.target.value) {
+                            e.target.value = sanitized;
+                            setValue("phone", sanitized, { shouldValidate: true });
+                          }
+                        },
+                      })}
+                      onPaste={(e: React.ClipboardEvent<HTMLInputElement>) => {
+                        e.preventDefault();
+                        const pasted = e.clipboardData.getData("text");
+                        const sanitized = sanitizePhoneInput(pasted);
+                        setValue("phone", sanitized, {
+                          shouldValidate: true,
+                          shouldDirty: true,
+                        });
+                      }}
                       placeholder="+91 98765 43210"
                       className="mt-2 rounded-xl font-bricolage placeholder:text-white/30 border-white/10 text-white bg-white/5 h-12 focus-visible:ring-primary"
                     />

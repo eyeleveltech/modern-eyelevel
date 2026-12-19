@@ -30,14 +30,14 @@ export const WhoIsItForSection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-8"
           >
-            WHO IT IS <WavyUnderline>FOR</WavyUnderline>
+            What does an event management company do?
           </motion.h2>
 
           <motion.p
             {...scrollAnimProps}
             className="text-lg font-bricolage text-foreground max-w-3xl mx-auto text-center leading-relaxed"
           >
-            Businesses that have grown faster than their brand. Companies where the website, the deck, and the business card all look like three different companies made them. New businesses that want to enter a market with a brand that commands respect on day one.
+            An event management company plans your event, makes the bookings and runs everything on the day, leaving you free to host your guests. That usually covers the venue, vendors, stage, sound, branding, staff, guest flow and a back-up plan if something goes wrong.
           </motion.p>
         </div>
       </section>

@@ -24,6 +24,30 @@ export const attributionSchema = z.object({
 
 export type LeadAttributionData = z.infer<typeof attributionSchema>;
 
+export const SERVICE_NEED_OPTIONS: Record<string, readonly string[]> = {
+  "web-development": [
+    "Shopify store",
+    "Next.js or React website",
+    "WordPress website",
+    "Redesign of my current site",
+    "Not sure yet",
+  ],
+  "app-development": [
+    "Android app",
+    "iOS app",
+    "Both",
+    "App for my website or Shopify store",
+    "Not sure yet",
+  ],
+  "game-development": [
+    "Mobile game",
+    "Browser (HTML5) game",
+    "Branded game for a campaign",
+    "Game art or porting",
+    "Not sure yet",
+  ],
+};
+
 export function createServiceLeadSchema(options: {
   requireBudget?: boolean;
 }) {
@@ -58,6 +82,12 @@ export function createServiceLeadSchema(options: {
         .max(120, "Budget selection is too long")
         .optional()
         .default(""),
+      needSelection: z
+        .string()
+        .trim()
+        .max(120, "Selection is too long")
+        .optional()
+        .default(""),
       message: z
         .string()
         .trim()
@@ -79,6 +109,17 @@ export function createServiceLeadSchema(options: {
           path: ["budgetRange"],
           message: "Please select a budget range",
         });
+      }
+
+      if (data.needSelection.trim()) {
+        const allowedOptions = SERVICE_NEED_OPTIONS[data.serviceSlug];
+        if (allowedOptions && !allowedOptions.includes(data.needSelection.trim())) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ["needSelection"],
+            message: "Please select a valid option",
+          });
+        }
       }
     });
 }

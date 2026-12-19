@@ -109,6 +109,7 @@ export async function POST(request: NextRequest) {
     company: data.company,
     budgetRange: data.budgetRange || null,
     budgetOptional: data.budgetOptional,
+    needSelection: data.needSelection || null,
     message: data.message,
     serviceSlug: data.serviceSlug,
     leadSource: data.leadSource,

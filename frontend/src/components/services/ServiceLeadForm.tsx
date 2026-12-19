@@ -32,6 +32,7 @@ interface ServiceLeadFormProps {
   serviceSlug: string;
   config: ServiceFormConfig;
   heading?: string;
+  showNeedQuestion?: boolean;
 }
 
 function generateEventId(): string {
@@ -49,6 +50,7 @@ export function ServiceLeadForm({
   serviceSlug,
   config,
   heading = "Request Your Scope & Timeline",
+  showNeedQuestion = false,
 }: ServiceLeadFormProps) {
   const router = useRouter();
   const { toast } = useToast();
@@ -80,6 +82,7 @@ export function ServiceLeadForm({
       email: "",
       company: "",
       budgetRange: "",
+      needSelection: "",
       message: "",
       serviceSlug,
       leadSource: config.leadSource,
@@ -279,6 +282,49 @@ export function ServiceLeadForm({
           )}
         </div>
       </div>
+
+      {showNeedQuestion &&
+        config.needQuestion &&
+        config.needQuestion.options.length > 0 && (
+          <div>
+            <Label
+              htmlFor={`${idPrefix}-lead-need`}
+              className="text-xs font-medium text-white/90 sm:text-sm"
+            >
+              {config.needQuestion.label}{" "}
+              <span className="text-white/50">(Optional)</span>
+            </Label>
+            <Controller
+              name="needSelection"
+              control={control}
+              render={({ field }) => (
+                <Select
+                  value={field.value || ""}
+                  onValueChange={field.onChange}
+                >
+                  <SelectTrigger
+                    id={`${idPrefix}-lead-need`}
+                    className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white focus:ring-primary"
+                  >
+                    <SelectValue placeholder="Select an option" />
+                  </SelectTrigger>
+                  <SelectContent className="border-primary/20 bg-forest-deep text-foreground">
+                    {config.needQuestion!.options.map((option) => (
+                      <SelectItem key={option} value={option}>
+                        {option}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+            {errors.needSelection && (
+              <p className="mt-1 text-xs text-red-400">
+                {errors.needSelection.message}
+              </p>
+            )}
+          </div>
+        )}
 
       <div>
         <Label

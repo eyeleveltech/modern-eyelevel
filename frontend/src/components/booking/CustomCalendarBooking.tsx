@@ -22,6 +22,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { bookCalendarMeeting } from "@/services/bookingService";
+import { sanitizePhoneInput, validatePhoneNumber } from "@/lib/phoneValidation";
 
 // Configuration
 const DISABLE_WEEKENDS = true;
@@ -95,7 +96,8 @@ export default function CustomCalendarBooking() {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const nextValue = name === "phone" ? sanitizePhoneInput(value) : value;
+    setFormData((prev) => ({ ...prev, [name]: nextValue }));
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
@@ -114,8 +116,9 @@ export default function CustomCalendarBooking() {
       newErrors.email = "Please enter a valid email address.";
     }
 
-    if (!formData.phone.trim()) {
-      newErrors.phone = "Phone number is required.";
+    const phoneError = validatePhoneNumber(formData.phone, "Phone number is required.");
+    if (phoneError) {
+      newErrors.phone = phoneError;
     }
 
     setErrors(newErrors);
@@ -495,11 +498,23 @@ export default function CustomCalendarBooking() {
                     </label>
                     <input
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       id="phone"
                       name="phone"
                       disabled={isBooking}
                       value={formData.phone}
                       onChange={handleInputChange}
+                      onPaste={(e) => {
+                        e.preventDefault();
+                        const sanitized = sanitizePhoneInput(
+                          e.clipboardData.getData("text")
+                        );
+                        setFormData((prev) => ({ ...prev, phone: sanitized }));
+                        if (errors.phone) {
+                          setErrors((prev) => ({ ...prev, phone: undefined }));
+                        }
+                      }}
                       placeholder="+91 98765 43210"
                       className="w-full border rounded-xl px-4 py-3 font-bricolage text-sm focus:outline-none transition-all disabled:opacity-60"
                       style={{

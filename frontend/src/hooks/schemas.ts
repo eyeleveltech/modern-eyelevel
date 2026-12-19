@@ -307,6 +307,48 @@ export const faqPageSchema = (
   };
 };
 
+export const jobPostingSchema = (job: {
+  title: string;
+  description: string;
+  url: string;
+  datePosted?: string | null;
+  validThrough?: string | null;
+  employmentType?: string | null;
+  location?: string | null;
+  workMode?: string | null;
+}) => {
+  const isRemote = /remote/i.test(job.workMode || "");
+  return {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "@id": `${job.url}#jobposting`,
+    title: job.title,
+    description: job.description,
+    url: job.url,
+    hiringOrganization: {
+      "@id": ORG_ID,
+      "@type": "Organization",
+      name: "Eyelevel Growth Studio",
+      sameAs: "https://theeyelevelstudio.com",
+    },
+    ...(job.datePosted ? { datePosted: job.datePosted } : {}),
+    ...(job.validThrough ? { validThrough: job.validThrough } : {}),
+    ...(job.employmentType ? { employmentType: job.employmentType } : {}),
+    ...(isRemote ? { jobLocationType: "TELECOMMUTE" } : {}),
+    ...(job.location
+      ? {
+          jobLocation: {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: job.location,
+            },
+          },
+        }
+      : {}),
+  };
+};
+
 // Local Business Schema - for local SEO (Chennai-based)
 export const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -405,7 +447,7 @@ export const performanceMarketingSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Paid & Performance Marketing",
-  description: "Meta and Google Ads built for revenue, not reach. Full-funnel campaigns with complete attribution from ad to close. No black-box reporting.",
+  description: "EyeLevel runs Google, Meta and LinkedIn ads for brands in India, the UAE and the US. Flat monthly fee, tracking set up first, leads traced to sales.",
   provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/performance-marketing",
@@ -425,7 +467,7 @@ export const socialMediaManagementSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Social Media Management",
-  description: "Content that builds the audience your sales team actually needs. Strategy, calendars, creative, and posting — fully managed. Communities that convert.",
+  description: "Strategy, shoots, reels, posting, replies and reports. EyeLevel runs social media for brands in India, the UAE and the US. You approve, we do the rest.",
   provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/social-media-management",
@@ -455,7 +497,7 @@ export const eventManagementSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: "Event Management",
-  description: "End-to-end event planning and sponsorship management. Memorable brand experiences that leave a lasting impact.",
+  description: "Sports leagues, corporate events, launches and summits, planned and run by one team in Chennai. Sponsors, branding and content too. Ask for a quote.",
   provider: { "@id": ORG_ID },
   areaServed: "India",
   url: "https://theeyelevelstudio.com/services/event-management",

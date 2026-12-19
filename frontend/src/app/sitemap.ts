@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { fetchAllPublishedPosts, fetchCategories } from "@/lib/blogApi";
 import { careerDetailRoutes } from "@/data/careers";
 import { subServicesData } from "@/data/subServices";
+import {
+  fetchPublicJobsServer,
+  isRecruitmentEnabledServer,
+} from "@/lib/recruitmentApi";
 
 export const revalidate = 3600;
 
@@ -40,10 +44,17 @@ function priorityFor(route: string): number {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, categories] = await Promise.all([
+  const [posts, categories, jobsResult] = await Promise.all([
     fetchAllPublishedPosts(),
     fetchCategories(),
+    isRecruitmentEnabledServer()
+      ? fetchPublicJobsServer({ limit: 100 })
+      : Promise.resolve(null),
   ]);
+
+  const careerRoutes = jobsResult?.ok
+    ? jobsResult.data.items.map((job) => `/careers/${job.slug}`)
+    : careerDetailRoutes;
 
   const serviceSubRoutes = Object.values(subServicesData).map(
     (item) => `/services/${item.categorySlug}/${item.id}`,
@@ -62,7 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const staticAndOtherRoutes = Array.from(
-    new Set([...staticRoutes, ...serviceSubRoutes, ...careerDetailRoutes]),
+    new Set([...staticRoutes, ...serviceSubRoutes, ...careerRoutes]),
   )
     .sort()
     .map((route) => ({

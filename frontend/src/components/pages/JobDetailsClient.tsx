@@ -16,12 +16,25 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { JobListing } from "@/data/careers";
+import type { JobCustomSection } from "@/lib/recruitmentApi";
 
-export default function JobDetailsClient({ job }: { job: JobListing }) {
+export type JobDetailView = JobListing & {
+  slug?: string;
+  acceptingApplications?: boolean;
+  qualifications?: string[];
+  customSections?: JobCustomSection[] | null;
+};
+
+export default function JobDetailsClient({ job }: { job: JobDetailView }) {
   const router = useRouter();
+  const isAccepting = job.acceptingApplications !== false;
 
   const handleApply = () => {
-    router.push(`/apply?position=${encodeURIComponent(job.title)}`);
+    if (!isAccepting) return;
+    const params = new URLSearchParams();
+    if (job.slug) params.set("job", job.slug);
+    params.set("position", job.title);
+    router.push(`/apply?${params.toString()}`);
   };
 
   const handleShare = async () => {
@@ -104,10 +117,16 @@ export default function JobDetailsClient({ job }: { job: JobListing }) {
             transition={{ delay: 0.1 }}
             className="flex flex-wrap gap-4 mb-12"
           >
-            <Button size="lg" className="rounded-full" onClick={handleApply}>
-              Apply Now
-              <ArrowRight className="ml-2 w-5 h-5 " />
-            </Button>
+            {isAccepting ? (
+              <Button size="lg" className="rounded-full" onClick={handleApply}>
+                Apply Now
+                <ArrowRight className="ml-2 w-5 h-5 " />
+              </Button>
+            ) : (
+              <div className="rounded-full border border-red-400/40 bg-red-500/15 px-6 py-3 text-sm font-semibold text-red-200 font-bricolage">
+                Applications Closed
+              </div>
+            )}
             <Button
               variant="outline"
               size="lg"
@@ -132,6 +151,7 @@ export default function JobDetailsClient({ job }: { job: JobListing }) {
             transition={{ delay: 0.2 }}
             className="space-y-8"
           >
+            {job.aboutCompany && (
             <div
               className="rounded-2xl p-6 md:p-8"
               style={{
@@ -149,7 +169,9 @@ export default function JobDetailsClient({ job }: { job: JobListing }) {
                 {job.aboutCompany}
               </p>
             </div>
+            )}
 
+            {job.responsibilities.length > 0 && (
             <div
               className="rounded-2xl p-6 md:p-8"
               style={{
@@ -173,8 +195,9 @@ export default function JobDetailsClient({ job }: { job: JobListing }) {
                 ))}
               </ul>
             </div>
+            )}
 
-            {job.whatYouGet && (
+            {job.whatYouGet && job.whatYouGet.length > 0 && (
               <div
                 className="rounded-2xl p-6 md:p-8"
                 style={{
@@ -200,6 +223,7 @@ export default function JobDetailsClient({ job }: { job: JobListing }) {
               </div>
             )}
 
+            {job.requirements.length > 0 && (
             <div
               className="rounded-2xl p-6 md:p-8"
               style={{
@@ -223,7 +247,35 @@ export default function JobDetailsClient({ job }: { job: JobListing }) {
                 ))}
               </ul>
             </div>
+            )}
 
+            {job.qualifications && job.qualifications.length > 0 && (
+              <div
+                className="rounded-2xl p-6 md:p-8"
+                style={{
+                  backgroundColor: "#173229",
+                  border: "1px solid rgba(226, 254, 165, 0.1)",
+                }}
+              >
+                <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+                  Qualifications
+                </h2>
+                <ul className="space-y-3">
+                  {job.qualifications.map((item, index) => (
+                    <li
+                      key={index}
+                      className="flex items-start gap-3 font-bricolage"
+                      style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                    >
+                      <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {job.qualities.length > 0 && (
             <div
               className="rounded-2xl p-6 md:p-8"
               style={{
@@ -247,6 +299,35 @@ export default function JobDetailsClient({ job }: { job: JobListing }) {
                 ))}
               </ul>
             </div>
+            )}
+
+            {job.customSections &&
+              job.customSections.map((section) => (
+                <div
+                  key={section.id}
+                  className="rounded-2xl p-6 md:p-8"
+                  style={{
+                    backgroundColor: "#173229",
+                    border: "1px solid rgba(226, 254, 165, 0.1)",
+                  }}
+                >
+                  <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+                    {section.heading}
+                  </h2>
+                  <ul className="space-y-3">
+                    {section.items.map((item, index) => (
+                      <li
+                        key={index}
+                        className="flex items-start gap-3 font-bricolage"
+                        style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                      >
+                        <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
 
             <div
               className="rounded-2xl p-6 md:p-8"

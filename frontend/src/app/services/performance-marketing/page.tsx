@@ -7,8 +7,11 @@ import { buildMetadata } from "@/lib/seo";
 import {
   performanceMarketingSchema,
   breadcrumbSchema,
+  faqPageSchema,
   webPageSchema,
 } from "@/hooks/schemas";
+import faqs from "@/data/faqs";
+import FAQSection from "@/components/sections/shared/FAQSection";
 import { HeroSection } from "@/components/sections/services/PERFORMANCE MARKETING/HeroSection";
 import { IncludesSection } from "@/components/sections/services/PERFORMANCE MARKETING/IncludesSection";
 import { WhoIsItForSection } from "@/components/sections/services/PERFORMANCE MARKETING/WhoIsItForSection";
@@ -17,9 +20,9 @@ import { IndustriesSection } from "@/components/sections/services/PERFORMANCE MA
 import { CTASection } from "@/components/sections/services/PERFORMANCE MARKETING/CTASection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Performance Marketing Agency Chennai | Eyelevel Growth Studio",
+  title: "Performance Marketing Agency in Chennai | EyeLevel",
   description:
-    "Meta and Google Ads built for revenue, not reach. Full-funnel campaigns with complete attribution from ad to close. No black-box reporting.",
+    "EyeLevel runs Google, Meta and LinkedIn ads for brands in India, the UAE and the US. Flat monthly fee, tracking set up first, leads traced to sales.",
   keywords: [
     "performance marketing agency Chennai",
     "Meta Ads agency Chennai",
@@ -40,9 +43,9 @@ export default function PerformanceMarketingPage() {
         schema={[
           webPageSchema({
             url: "https://theeyelevelstudio.com/services/performance-marketing",
-            name: "Performance Marketing Agency Chennai | Eyelevel Growth Studio",
+            name: "Performance Marketing Agency in Chennai | EyeLevel",
             description:
-              "Meta and Google Ads built for revenue, not reach. Full-funnel campaigns with complete attribution from ad to close. No black-box reporting.",
+              "EyeLevel runs Google, Meta and LinkedIn ads for brands in India, the UAE and the US. Flat monthly fee, tracking set up first, leads traced to sales.",
           }),
           performanceMarketingSchema,
           breadcrumbSchema([
@@ -53,6 +56,9 @@ export default function PerformanceMarketingPage() {
               url: "https://theeyelevelstudio.com/services/performance-marketing",
             },
           ]),
+          faqPageSchema(faqs["Performance Marketing"], {
+            url: "https://theeyelevelstudio.com/services/performance-marketing",
+          }),
         ]}
       />
       <Header />
@@ -61,6 +67,7 @@ export default function PerformanceMarketingPage() {
       <WhoIsItForSection />
       <QuoteSection />
       <IndustriesSection />
+      <FAQSection faqs={faqs["Performance Marketing"]} bgClass="bg-background" />
       <CTASection />
       <EnhancedFooter mascotBgClass="bg-background" showCTA={false} />
     </div>

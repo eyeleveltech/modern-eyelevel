@@ -5,7 +5,7 @@ import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Privacy Policy | Eyelevel Growth Studio",
+  title: "Privacy Policy | EyeLevel Growth Studio",
   description:
     "Privacy policy for Eyelevel Growth Studio. Learn how we collect, use, and protect your personal information when you use our website and services.",
   keywords: [
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
       <SiteEntitySchema />
       <JsonLd
         url="https://theeyelevelstudio.com/privacy-policy"
-        title="Privacy Policy | Eyelevel Growth Studio"
+        title="Privacy Policy | EyeLevel Growth Studio"
         description="Privacy policy for Eyelevel Growth Studio. Learn how we collect, use, and protect your personal information when you use our website and services."
       />
       <PrivacyClient />

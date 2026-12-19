@@ -19,15 +19,15 @@ export default function BookingClient() {
           className="text-center mb-8 sm:mb-10 md:mb-12"
         >
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-dela mb-3 sm:mb-4 uppercase leading-relaxed text-primary break-words break-keep">
-            Book Your <WavyUnderline>Free</WavyUnderline> Consultation
+            Book a <WavyUnderline>free</WavyUnderline> 30-minute call
           </h1>
 
           <p
             className="text-sm sm:text-base md:text-lg font-bricolage max-w-md sm:max-w-xl mx-auto leading-relaxed"
             style={{ color: "rgba(248, 255, 232, 0.7)" }}
           >
-            Select a date and fill in your details, and let&apos;s discuss how we can
-            grow your business.
+            Pick a slot that works for you. We&apos;ll ask about your business, tell you
+            what we see, and say honestly whether we&apos;re the right fit. No pitch deck.
           </p>
         </motion.div>
 

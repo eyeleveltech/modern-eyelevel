@@ -142,12 +142,12 @@ const AboutHero = () => {
                     className="text-base md:text-lg max-w-2xl mx-auto font-bricolage"
                     style={{ color: "rgba(248, 255, 232, 0.7)" }}
                 >
-                    Eyelevel was not built by an agency chasing clients. It was built by a marketing head who spent 15 years hiring agencies, and knowing exactly what they failed to deliver.
+                    EyeLevel Growth Studio is a digital marketing and technology agency in Chennai, India, founded by Mohammad Jameel and Akmal Rahman. Akmal spent 15 years as a client-side marketing head, hiring and firing agencies. EyeLevel runs ads, social media, AI video, SEO and events, and builds websites, apps and AI agents for brands in India and abroad.
                 </motion.p>
                 <div className="flex items-center rounded-full relative font-bricolage z-1000 mt-8 justify-center gap-4">
                     <Link href="/booking">
                         <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full">
-                            Book a free 30-min diagnostic
+                            Book a free 30-minute call
                         </Button>
                     </Link>
                 </div>

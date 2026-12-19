@@ -4,6 +4,7 @@ import ApplyClient from "@/components/pages/ApplyClient";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
+import { isRecruitmentEnabledServer } from "@/lib/recruitmentApi";
 
 export const metadata: Metadata = buildMetadata({
   title: "Apply for Careers | Eyelevel Growth Studio",
@@ -20,6 +21,8 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function ApplyPage() {
+  const recruitmentEnabled = isRecruitmentEnabledServer();
+
   return (
     <>
       <SiteEntitySchema />
@@ -29,7 +32,7 @@ export default function ApplyPage() {
         description="Submit your application to join Eyelevel Growth Studio team."
       />
       <Suspense fallback={<div className="min-h-screen bg-secondary" />}>
-        <ApplyClient />
+        <ApplyClient recruitmentEnabled={recruitmentEnabled} />
       </Suspense>
     </>
   );

@@ -19,9 +19,9 @@ import Numbers from "@/components/sections/about/aboutNumbers";
 import JoinUs from "@/components/sections/about/aboutJoinUs";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Eyelevel Growth Studio | Built From the Client Side",
+  title: "About EyeLevel Growth Studio | Chennai Marketing Agency",
   description:
-    "Eyelevel is the extended marketing team built by a marketing head with 15 years client-side. Fractional CMO across India. Book a free 30-min diagnostic.",
+    "EyeLevel Growth Studio is a Chennai marketing and tech agency started by a marketing head who spent 15 years as the client. Meet the founders and team.",
   keywords: [
     "fractional CMO India",
     "extended marketing team",

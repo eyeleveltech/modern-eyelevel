@@ -37,7 +37,7 @@ export const CTASection = () => {
             {...scrollAnimProps}
             className="font-bricolage text-foreground text-lg mb-10"
           >
-            30 minutes. No pitch deck. We will tell you what we see.
+            A free 30-minute call. We look at your last 30 posts before we talk.
           </motion.p>
 
           <motion.div
@@ -48,7 +48,7 @@ export const CTASection = () => {
               href="/booking"
               className="inline-flex items-start justify-start gap-2 group px-5 sm:px-10 py-4 bg-primary text-secondary font-bricolage font-medium text-sm md:text-lg rounded-full hover:bg-primary/90 transition-colors w-full sm:w-auto"
             >
-              Book a free 30-min diagnostic
+              Book a free 30-minute call
             </a>
             <a
               href="/services"

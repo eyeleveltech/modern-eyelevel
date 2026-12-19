@@ -15,11 +15,30 @@ export async function POST(request: NextRequest) {
     categorySlug?: string;
     previousSlug?: string;
     previousCategorySlug?: string;
+    jobSlug?: string;
+    previousJobSlug?: string;
     notifyIndexNow?: boolean;
     urls?: string[];
   };
 
-  const paths = new Set<string>(["/blog", "/sitemap.xml"]);
+  const isJobRevalidation = Boolean(body.jobSlug || body.previousJobSlug);
+  const paths = new Set<string>(["/sitemap.xml"]);
+
+  if (isJobRevalidation) {
+    paths.add("/careers");
+    if (body.jobSlug) paths.add(`/careers/${body.jobSlug}`);
+    if (body.previousJobSlug) paths.add(`/careers/${body.previousJobSlug}`);
+  }
+
+  if (
+    !isJobRevalidation ||
+    body.slug ||
+    body.previousSlug ||
+    body.categorySlug ||
+    body.previousCategorySlug
+  ) {
+    paths.add("/blog");
+  }
 
   if (body.slug) {
     paths.add(`/blog/${body.slug}`);
@@ -40,7 +59,22 @@ export async function POST(request: NextRequest) {
 
   const candidateIndexNowUrls: string[] = [];
   if (body.notifyIndexNow) {
-    candidateIndexNowUrls.push("/blog");
+    if (isJobRevalidation) {
+      candidateIndexNowUrls.push("/careers");
+      if (body.jobSlug) candidateIndexNowUrls.push(`/careers/${body.jobSlug}`);
+      if (body.previousJobSlug) {
+        candidateIndexNowUrls.push(`/careers/${body.previousJobSlug}`);
+      }
+    }
+    if (
+      !isJobRevalidation ||
+      body.slug ||
+      body.previousSlug ||
+      body.categorySlug ||
+      body.previousCategorySlug
+    ) {
+      candidateIndexNowUrls.push("/blog");
+    }
     if (body.slug) candidateIndexNowUrls.push(`/blog/${body.slug}`);
     if (body.previousSlug) {
       candidateIndexNowUrls.push(`/blog/${body.previousSlug}`);

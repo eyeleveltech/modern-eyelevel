@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/utils/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Thank You | Eyelevel Growth Studio",
+  title: "Thanks, we've got your message | EyeLevel Studio",
   description: "Your submission has been received by Eyelevel Growth Studio.",
   keywords: [
     "thank you page",
@@ -23,7 +23,7 @@ export default function ThankYouPage() {
     <>
       <JsonLd
         url="https://theeyelevelstudio.com/thank-you"
-        title="Thank You | Eyelevel Growth Studio"
+        title="Thanks, we've got your message | EyeLevel Studio"
         description="Your submission has been received by Eyelevel Growth Studio."
       />
       <Suspense fallback={<div className="min-h-screen bg-secondary" />}>

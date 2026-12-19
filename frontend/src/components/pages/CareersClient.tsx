@@ -18,7 +18,7 @@ import WavyUnderline from "@/components/shared/WavyUnderline";
 import GreenButton from "@/components/shared/GreenButton";
 import { useEffect, useRef, useState } from "react";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
-import { openPositions } from "@/data/careers";
+import { openPositions, type OpenPosition } from "@/data/careers";
 import faqs from "@/data/faqs";
 import FAQSection from "@/components/sections/shared/FAQSection";
 
@@ -69,7 +69,14 @@ const Star18 = ({ className }: { className?: string }) => {
   );
 };
 
-export default function CareersClient() {
+export default function CareersClient({
+  positions,
+  loadError = false,
+}: {
+  positions?: OpenPosition[];
+  loadError?: boolean;
+}) {
+  const activePositions = positions ?? openPositions;
   const lottieRef1 = useRef<ClientLottieRef>(null);
   const lottieRef2 = useRef<ClientLottieRef>(null);
 
@@ -310,9 +317,28 @@ export default function CareersClient() {
             }}
           >
             <div className="space-y-4">
-              {openPositions.map((position, index) => (
+              {loadError ? (
+                <div className="rounded-2xl border-2 border-[#0a0a0a] bg-white/70 p-8 text-center font-bricolage text-[#173229]">
+                  <p className="font-semibold mb-1">
+                    Open positions are temporarily unavailable.
+                  </p>
+                  <p className="text-sm opacity-75">
+                    Please refresh in a moment or send us a general application below.
+                  </p>
+                </div>
+              ) : activePositions.length === 0 ? (
+                <div className="rounded-2xl border-2 border-[#0a0a0a] bg-white/70 p-8 text-center font-bricolage text-[#173229]">
+                  <p className="font-semibold mb-1">
+                    No open positions right now.
+                  </p>
+                  <p className="text-sm opacity-75">
+                    We&apos;re always glad to hear from great talent — send your resume below.
+                  </p>
+                </div>
+              ) : (
+              activePositions.map((position, index) => (
                 <motion.div
-                  key={position.title}
+                  key={position.slug || position.title}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
@@ -377,7 +403,8 @@ export default function CareersClient() {
                     </div>
                   </div>
                 </motion.div>
-              ))}
+              ))
+              )}
             </div>
           </motion.div>
         </div>

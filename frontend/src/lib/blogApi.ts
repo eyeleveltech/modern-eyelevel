@@ -63,6 +63,7 @@ export interface AdminUserDTO {
   id: string;
   email: string;
   name: string;
+  canManageRecruitment?: boolean;
 }
 
 export interface NewsletterSubscriberDTO {

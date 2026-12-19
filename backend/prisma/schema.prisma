@@ -13,12 +13,27 @@ enum PostStatus {
   PUBLISHED
 }
 
+enum JobStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum ApplicationStatus {
+  NEW
+  REVIEWING
+  SHORTLISTED
+  HIRED
+  REJECTED
+}
+
 model AdminUser {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String
-  name         String
-  createdAt    DateTime @default(now())
+  id                 String              @id @default(cuid())
+  email              String              @unique
+  passwordHash       String
+  name               String
+  createdAt          DateTime            @default(now())
+  recruitmentApiKeys RecruitmentApiKey[]
 }
 
 model Author {
@@ -76,4 +91,95 @@ model NewsletterSubscriber {
   email     String   @unique
   source    String   @default("blog-archive")
   createdAt DateTime @default(now())
+}
+
+model Job {
+  id                    String        @id @default(cuid())
+  title                 String
+  slug                  String        @unique
+  department            String?
+  employmentType        String?
+  workMode              String?
+  location              String?
+  experience            String?
+  shortDescription      String?
+  aboutCompany          String?       @db.Text
+  responsibilities      String[]      @default([])
+  requirements          String[]      @default([])
+  qualifications        String[]      @default([])
+  qualities             String[]      @default([])
+  whatYouGet            String[]      @default([])
+  benefits              String[]      @default([])
+  customSections        Json?
+  applicationFormConfig Json?
+  status                JobStatus     @default(DRAFT)
+  applicationDeadline   DateTime?
+  publishedAt           DateTime?
+  needsReview           Boolean       @default(false)
+  reviewNotes           String?       @db.Text
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  applications          Application[]
+
+  @@index([status, publishedAt])
+}
+
+model Application {
+  id                   String            @id @default(cuid())
+  referenceCode        String            @unique
+  jobId                String?
+  job                  Job?              @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  jobTitleSnapshot     String
+  isGeneralApplication Boolean           @default(false)
+  firstName            String?
+  lastName             String?
+  email                String?
+  phone                String?
+  address              Json?
+  education            Json?
+  experience           Json?
+  isFresher            Boolean?
+  currentSalary        String?
+  expectedSalary       String?
+  currentJobTitle      String?
+  noticePeriod         String?
+  socialLinks          Json?
+  linkedIn             String?
+  referral             Json?
+  customAnswers        Json?
+  formConfigSnapshot   Json?
+  resumeObjectKey      String?
+  resumeOriginalName   String?
+  resumeMimeType       String?
+  resumeSizeBytes      Int?
+  status               ApplicationStatus @default(NEW)
+  idempotencyKey       String?           @unique
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  @@index([jobId])
+  @@index([status])
+  @@index([createdAt, id])
+  @@index([updatedAt, id])
+  @@index([email])
+  @@index([phone])
+}
+
+model RecruitmentApiKey {
+  id            String     @id @default(cuid())
+  name          String
+  keyPrefix     String
+  keyHash       String     @unique
+  permissions   String[]   @default(["applications:read"])
+  allowedJobIds String[]   @default([])
+  expiresAt     DateTime?
+  revokedAt     DateTime?
+  lastUsedAt    DateTime?
+  createdById   String?
+  createdBy     AdminUser? @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@index([keyPrefix])
+  @@index([revokedAt, expiresAt])
 }

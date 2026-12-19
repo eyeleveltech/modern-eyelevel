@@ -35,10 +35,10 @@ const thankYouContent: Record<
     secondaryAction: { label: "Back to Home", path: "/" },
   },
   contact: {
-    title: "Message Received!",
+    title: "Thanks. We've got your message.",
     subtitle: "Thank You for Reaching Out",
     description:
-      "Our team will get in touch with you shortly. We will review your inquiry and follow up based on your requirements.",
+      "Someone from EyeLevel will read it and get back to you by phone or email. If it's urgent, call or WhatsApp us on +91 97890 99499.",
     icon: <Mail className="w-8 h-8" />,
     primaryAction: {
       label: "Explore Our Services",

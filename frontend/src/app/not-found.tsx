@@ -39,15 +39,14 @@ export default function NotFound() {
           </motion.h1>
 
           <h2 className="mb-4 text-3xl md:text-4xl font-dela text-foreground">
-            Page Not Found
+            This page doesn&apos;t exist.
           </h2>
 
           <p
             className="mb-8 text-lg font-bricolage"
             style={{ color: "rgba(248, 255, 232, 0.7)" }}
           >
-            Oops! The page you're looking for seems to have wandered off. Let's
-            get you back on track.
+            It may have moved when we rebuilt the site.
           </p>
 
           <Link href="/">

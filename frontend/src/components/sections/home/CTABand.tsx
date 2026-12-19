@@ -26,7 +26,7 @@ const CTABand = () => {
           transition={{ delay: 0.1 }}
           className="text-white/80 font-bricolage text-lg md:text-xl mb-8 max-w-2xl mx-auto"
         >
-          30 minutes. No pitch deck. We will tell you what we see.
+          30 minutes. No pitch deck. We'll tell you what we see in your marketing. If we're not the right team for you, we'll say so upfront.
         </motion.p>
 
         <motion.div
@@ -42,7 +42,7 @@ const CTABand = () => {
             className="group px-5 sm:px-10 py-4 mt-5 text-sm md:text-lg w-full sm:w-auto"
           >
             <Link href="/booking">
-              Book a free 30-min diagnostic
+              Book a free 30-minute call
               <ArrowRight className="ml-3 w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
             </Link>
           </Button>

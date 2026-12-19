@@ -5,6 +5,8 @@ export interface RevalidatePayload {
   categorySlug?: string;
   previousSlug?: string;
   previousCategorySlug?: string;
+  jobSlug?: string;
+  previousJobSlug?: string;
   notifyIndexNow?: boolean;
 }
 

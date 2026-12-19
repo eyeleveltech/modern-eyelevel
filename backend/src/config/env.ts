@@ -21,6 +21,9 @@ const envSchema = z.object({
   S3_ACCESS_KEY_ID: z.string().optional().default(""),
   S3_SECRET_ACCESS_KEY: z.string().optional().default(""),
   S3_PUBLIC_BASE_URL: z.string().optional().default(""),
+  RESUME_STORAGE_DRIVER: z.enum(["local", "s3"]).optional(),
+  RESUME_LOCAL_STORAGE_PATH: z.string().optional().default(""),
+  S3_RESUMES_BUCKET: z.string().optional().default(""),
   S3_FORCE_PATH_STYLE: z
     .string()
     .optional()
@@ -28,6 +31,7 @@ const envSchema = z.object({
     .transform((v) => v === "true"),
   FRONTEND_URL: z.string().default("http://localhost:3000"),
   REVALIDATION_SECRET: z.string().optional().default(""),
+  RECRUITMENT_ADMIN_EMAILS: z.string().optional().default(""),
 });
 
 export const env = envSchema.parse(process.env);

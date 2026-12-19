@@ -76,7 +76,7 @@ export const HeroSection = () => {
             transition={{ delay: 1 }}
             className="font-bricolage text-lg max-w-3xl mx-auto mb-10 leading-relaxed text-foreground"
           >
-            Curated offline events and meetups for B2B tech and marketing founders. We handle all logistics, marketing, and sales — so you can focus on building connections.
+            EyeLevel Growth Studio is an event management company based in Chennai. We plan and run sports leagues, corporate events, product launches and conferences. We handle the marketing too, from finding sponsors and designing event branding to running ticket and registration campaigns, managing photo and video crews, and creating content after the event.
           </motion.p>
 
           <motion.div
@@ -87,7 +87,7 @@ export const HeroSection = () => {
           >
             <Link href="/booking">
               <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full group overflow-hidden relative">
-                <span className="relative z-10">Book a free 30-min diagnostic</span>
+                <span className="relative z-10">Plan my event</span>
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
               </Button>
             </Link>

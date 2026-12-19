@@ -28,28 +28,28 @@ const processSteps = [
     number: "1",
     title: "We Stare",
     description:
-      "Most agencies blink; we don't. We find the leaks in your funnel that others miss."
+      "We study your ads, website, social pages and sales data to find where you're losing leads."
   },
   {
     animationKey: "scatt" as AnimationKey,
     number: "2",
     title: "We Plan",
     description:
-      "You don't need options; you need a decision. We chart the straightest route to profit."
+      "One plan with the channels, the budget split and the numbers we'll be judged on. You approve it before we spend anything."
   },
   {
     animationKey: "blocks" as AnimationKey,
     number: "3",
     title: "We Execute",
     description:
-      "Strategy without tactics is just an illusion. We build the systems that print results.",
+      "We shoot, design, build and launch. The people who made the plan are the people doing the work.",
   },
   {
     animationKey: "gun" as AnimationKey,
     number: "4",
     title: "We Enforce",
     description:
-      "We act as your Growth Enforcer. We kill wasteful ads and scale the winners."
+      "We stop what isn't working and spend more on what is. Every month, we show you the numbers."
   },
 ];
 const ProcessSection = () => {

@@ -2,13 +2,13 @@ const faqs = {
   Home: [
     {
       id: 1,
-      question: "What does Eyelevel Growth Studio do?",
-      answer: "Eyelevel Growth Studio is a full-service AI-powered marketing agency in Chennai. We run strategy, performance marketing, SEO, content, and creative as one connected system across Real Estate, Healthcare, IT/SaaS, Automotive, and Manufacturing."
+      question: "What does EyeLevel Growth Studio do?",
+      answer: "EyeLevel Growth Studio is a Chennai digital marketing and technology agency. We run Google, Meta, LinkedIn and ChatGPT ads, manage social media, make AI videos, handle SEO for Google and AI search, run events, and build websites, apps, games, AI agents and custom software. One team plans and does the work, so nothing gets lost between vendors."
     },
     {
       id: 2,
-      question: "Which industries does Eyelevel work with?",
-      answer: "Eyelevel works across five industries: Real Estate, IT/SaaS, Healthcare, Automotive, and Manufacturing/B2B. Our founder has 15 years of hands-on client-side experience across all five."
+      question: "Which industries does EyeLevel work with?",
+      answer: "EyeLevel works with businesses in any industry. We've worked with a hospital, a women's wellness brand, a drone light show company in the UAE and a pickleball league, among others. The industry matters less to us than whether you sell something people search for and want leads or sales you can actually measure."
     },
     {
       id: 3,
@@ -17,23 +17,23 @@ const faqs = {
     },
     {
       id: 4,
-      question: "Is Eyelevel an AI-powered marketing agency?",
-      answer: "Yes. Eyelevel uses AI for production speed, campaign intelligence, and SEO — but human practitioners lead every strategy and judgment call. AI accelerates; people decide."
+      question: "Does EyeLevel use AI in its work?",
+      answer: "Yes. At EyeLevel, we use AI to produce videos, draft content, do research and put reports together faster. Our team still makes every strategy decision, checks every claim and approves everything before it goes live. We also build AI agents for clients, for jobs like answering leads on WhatsApp."
     },
     {
       id: 5,
-      question: "What is AI-Era SEO and why does it matter?",
-      answer: "AI-Era SEO covers traditional SEO plus AEO (Answer Engine Optimization for AI Overviews and featured snippets) and GEO (Generative Engine Optimization for ChatGPT, Gemini, and Perplexity citations). Buyers now get answers before they click."
+      question: "What are SEO, AEO and GEO?",
+      answer: "SEO gets your pages ranking on Google and Bing. AEO (answer engine optimisation) gets your answers into featured snippets and Google's AI Overviews. GEO (generative engine optimisation) gets your brand named in ChatGPT, Gemini and Perplexity answers. EyeLevel handles all three as one piece of work, because most of the fixes overlap."
     },
     {
       id: 6,
-      question: "Where is Eyelevel based and which cities do you serve?",
-      answer: "Eyelevel is based in Chennai, Tamil Nadu. We serve clients across Chennai, Coimbatore, Bengaluru, and other Indian cities, as well as international clients remotely."
+      question: "Is EyeLevel only for businesses in Chennai?",
+      answer: "No. EyeLevel is based in Chennai and works with brands across India and abroad, including clients in the UAE. Most work happens over calls, WhatsApp and shared dashboards. If you're in Chennai, we're happy to meet at our office or yours."
     },
     {
       id: 7,
-      question: "What is the minimum retainer?",
-      answer: "Engagement scope, pricing, and schedule depend on your project requirements. Tell us what you need and we'll share a tailored quote and schedule after a quick call."
+      question: "How much does EyeLevel charge?",
+      answer: "EyeLevel quotes each client on what they need: which services, how many channels, how much content and whether there's a build involved. EyeLevel doesn't publish fixed packages because two clients rarely need the same thing. Tell us what you need and we'll share the quote and schedule after a quick call."
     }
   ],
   "About Us": [
@@ -76,16 +76,16 @@ const faqs = {
     },
     {
       id: 7,
-      question: "Does Eyelevel take projects outside Tamil Nadu?",
+      question: "Does EyeLevel take projects outside Tamil Nadu?",
       answer:
-        "Yes. Eyelevel serves clients across India. Digital marketing services — performance marketing, SEO, social media management, content strategy — are geography-independent and managed remotely. Event production services are available across South India (Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Kerala) and select pan-India locations for larger productions. Current clients are in Chennai, Bangalore, Hyderabad, and multiple Tamil Nadu cities.",
+        "Yes. EyeLevel works with brands across India and abroad, including the UAE. We run most of the work through calls, WhatsApp and shared dashboards. For shoots or events, we can work on location, and we'll talk through the logistics on the first call.",
     },
     {
       id: 8,
       question:
-        "How is Eyelevel different from larger generic digital marketing agencies in Chennai?",
+        "How is EyeLevel different from other digital marketing agencies in Chennai?",
       answer:
-        "Most digital marketing agencies in Chennai claim to serve every industry — restaurants, hospitals, IT companies, real estate. Eyelevel made a deliberate choice to serve only three: sports, healthcare, and education. This vertical focus means no learning curve at your expense, instant understanding of your industry's unique challenges, access to proven frameworks already tested in your vertical, and a team that speaks your language from Day 1. We are not the biggest agency in Chennai — we are the most specialized for these three industries.",
+        "EyeLevel was built by someone who spent 15 years as the client. The people who plan your marketing also do the work, so there are no account managers passing messages along. We also cover ads, content, AI video, SEO and tech builds in one team, so you don't manage five vendors.",
     },
     {
       id: 9,
@@ -96,9 +96,9 @@ const faqs = {
     {
       id: 10,
       question:
-        "Does Eyelevel work with startups or only established organizations?",
+        "Does EyeLevel work with startups?",
       answer:
-        "Eyelevel works with organizations at all growth stages. In sports, we have helped emerging leagues with zero marketing presence build their first brand identity and sponsorship deck. In healthcare, we have worked with new clinics building patient acquisition systems from scratch. In education, we have supported new coaching institutes building their first digital presence. Our services are designed to scale with you — starting with a foundation package and growing as results justify greater investment.",
+        "Yes. EyeLevel works with both startups and established brands, in any industry. If you're an early-stage company, we usually start with one or two channels that can bring in leads quickly. Once the numbers make sense, we add more. Tell us where your business stands and we'll tell you what we'd do first.",
     },
   ],
   Industries: [
@@ -171,9 +171,9 @@ const faqs = {
   Services: [
     {
       id: 1,
-      question: "What marketing services does Eyelevel provide in Chennai?",
+      question: "What services does EyeLevel offer?",
       answer:
-        "Eyelevel provides full-stack marketing services including: Performance Marketing (Google Ads, Meta Ads, YouTube Ads), SEO and local search optimization, social media management (Instagram, LinkedIn, YouTube, Facebook), event production (end-to-end for sports events, institutional events, launches), video production (sports documentaries, patient testimonials, campus tours, promotional content), landing-page design and conversion optimization, brand identity and graphic design, sponsorship strategy and deck creation, content marketing, and marketing analytics and reporting. All services are available as standalone projects or integrated monthly retainers.",
+        "EyeLevel Growth Studio offers 11 services: performance marketing, ChatGPT ads, social media management, SEO/AEO/GEO, event management, AI video production, web development, app development, game development, AI agent development, and custom software and CRM. You can take one or combine several under one team.",
     },
     {
       id: 2,
@@ -227,18 +227,18 @@ const faqs = {
     },
     {
       id: 10,
-      question: "How does Eyelevel price its marketing services?",
+      question: "How do I get a quote from EyeLevel?",
       answer:
-        "Eyelevel's pricing and delivery schedule depend on scope, deliverables, and project requirements. Both ongoing retainers and project-based engagements are available across video production, web development, SEO, social media, and performance marketing. Every proposal includes a clear breakdown of what is included — contact us for a tailored quote and schedule.",
+        "Fill in the form on any service page or book a free 30-minute call with EyeLevel. We'll talk about your goals, budget range and what you've already tried. After the call, we send a written scope and quote. We share pricing and the schedule with you directly, not on the website.",
     },
   ],
   Careers: [
     {
       id: 1,
       question:
-        "What digital marketing positions is Eyelevel currently hiring for?",
+        "What jobs is EyeLevel hiring for?",
       answer:
-        "Eyelevel is actively hiring for: Creative Strategy Lead (to develop campaign concepts across sports, healthcare, and education verticals), Strategic Content Curator (to manage content calendars, copywriting, and social media), Head of Creative & Strategy (to lead the creative department and client-facing strategy), Performance Marketing Specialist (Google Ads and Meta Ads management), Videographer and Video Editor (sports event coverage and brand films), and Graphic Designer (sports graphics, healthcare and education creative assets). All positions are based in Chennai.",
+        "EyeLevel Growth Studio hires for marketing, content, video, design and development roles in Chennai, both full-time and internships. The open roles are listed on the careers page. If nothing fits, you can send a general application and EyeLevel will keep it on file.",
     },
     {
       id: 2,
@@ -249,9 +249,9 @@ const faqs = {
     {
       id: 3,
       question:
-        "What skills and experience does Eyelevel look for in candidates?",
+        "What does EyeLevel look for in candidates?",
       answer:
-        "Eyelevel looks for: specialized skills (deep expertise in at least one area — Google Ads, video editing, graphic design, content strategy), industry passion (genuine interest in sports, healthcare, or education), results orientation (comfort with performance data and outcomes-based thinking), communication skills (clear, professional client-facing communication), and proactivity (you bring ideas, you do not wait to be told what to do). Experience range: 1-7 years depending on role. Fresh graduates are considered for junior roles if they demonstrate strong skills and the right mindset.",
+        "EyeLevel looks for people who can show their work, take feedback well and see a task through to the end. Skills in ads, video editing, design, writing or coding help. Being comfortable with AI tools helps too. We're more interested in what you've made than where you studied.",
     },
     {
       id: 4,
@@ -273,15 +273,15 @@ const faqs = {
     },
     {
       id: 7,
-      question: "How do I apply for a job at Eyelevel?",
+      question: "How do I apply for a job at EyeLevel?",
       answer:
-        "To apply at Eyelevel: (1) Visit our Careers page and review current openings. (2) Send your CV and portfolio (if applicable) to hello@eyelevelstudio.in with the job title in the subject line. (3) If there is a fit, we will respond within 5 business days to schedule a 30-minute intro call. (4) For creative and technical roles, a short skills test or portfolio review follows. (5) Final interview with Akmal or the hiring manager. (6) Offer extended within 3-5 business days of final interview. No ghosting. Clear timelines. Respectful process regardless of outcome.",
+        "Choose a role on the EyeLevel careers page and click Apply, or send a general application. Include your CV and links to two or three pieces of work you've done. We review every application and get in touch with the people we'd like to speak with.",
     },
     {
       id: 8,
-      question: "Does Eyelevel hire interns or entry-level candidates?",
+      question: "Does EyeLevel hire interns and freshers?",
       answer:
-        "Yes. Eyelevel offers internship opportunities and entry-level positions for motivated candidates with strong foundational skills. Internships are typically 3-6 months, paid, and project-based. Interns work on real campaigns — not admin tasks. Strong interns have been converted to full-time roles. Entry-level requirements: demonstrated portfolio (college projects, freelance work, or personal projects), strong communication skills, eagerness to learn, and genuine interest in at least one of our three verticals.",
+        "Yes. EyeLevel hires interns and people who are just starting their careers. Our interns work on live client accounts, so we'd like to see something you've already made. It could be a personal project, something from college or even your own Instagram page.",
     },
     {
       id: 9,
@@ -366,23 +366,23 @@ const faqs = {
   Contact: [
     {
       id: 1,
-      question: "Is the diagnostic call free?",
-      answer: "Yes. The 30-minute diagnostic is free. There is no pitch, no proposal, and no follow-up pressure. It is a straight conversation about your marketing."
+      question: "Is the first call with EyeLevel free?",
+      answer: "Yes. The first 30-minute call with EyeLevel Growth Studio is free and there's no obligation. We use it to understand your business and tell you what we see. If we're not the right fit, we'll say so on the call."
     },
     {
       id: 2,
       question: "What should I prepare before the call?",
-      answer: "Nothing specific. It helps to have a rough sense of your current marketing setup — which channels you are active on, what your current budget looks like, and what outcomes you are not seeing. We will ask the right questions on the call."
+      answer: "Know what you sell, who buys from you, what marketing you're doing now and which number you'd like to move. That could be leads, sales or store visits. Access to your ad accounts or analytics helps, but EyeLevel doesn't need it for the first call."
     },
     {
       id: 3,
       question: "Do you work with businesses outside Chennai?",
-      answer: "Yes. Most of our client work is remote. We work with companies across India. Discovery calls and account management happen over video. For Chennai-based clients, in-person meetings are available by appointment."
+      answer: "Yes. EyeLevel works with businesses across India and overseas, including the UAE. You don't have to be in Chennai to work with us. Most of our work happens over calls, WhatsApp and shared dashboards. If you're in Chennai, you're welcome to meet us at the office."
     },
     {
       id: 4,
-      question: "What is the minimum engagement?",
-      answer: "Engagement pricing and schedule depend on your project requirements. Both ongoing retainers and project-based engagements are tailored after discussing what fits your situation on the call."
+      question: "Is there a minimum engagement?",
+      answer: "EyeLevel doesn't publish a minimum engagement. A one-off video and a full marketing team are very different jobs. On the call, we'll tell you what we'd recommend for your goal. After that, we share the quote and schedule in writing."
     }
   ],
   "Sports Marketing": [
@@ -590,6 +590,156 @@ const faqs = {
       question: "How does Eyelevel approach Google Ads for college admissions?",
       answer:
         "Eyelevel's Google Ads strategy for college admissions involves: Keyword research — identifying high-intent search terms students use ('engineering admission Chennai 2026', 'best BCA college Tamil Nadu', 'MBBS admission process India'). Campaign structure — separate campaigns for each program (CSE, ECE, Civil, Mechanical) to maximize relevance. Ad copy — featuring differentiators (placement rate, facilities, faculty credentials, ranking). Landing pages — dedicated pages per program with fast lead capture forms. Bidding strategy — focus on conversion optimization (lead form submissions) not just clicks. We typically achieve 40-60% lower cost-per-inquiry than industry benchmark within 60 days of campaign launch.",
+    },
+  ],
+  "Performance Marketing": [
+    {
+      id: 1,
+      question: "How much does a performance marketing agency charge in India?",
+      answer:
+        "EyeLevel quotes each account on its own scope: how many platforms you advertise on, how much creative you need each month and whether landing pages are part of the job. We charge a flat monthly fee instead of a percentage of your ad spend, and you pay Google, Meta or LinkedIn directly. Book a free 30-minute call and we'll send a quote for your account.",
+    },
+    {
+      id: 2,
+      question: "What is the minimum ad budget to start?",
+      answer:
+        "There's no single minimum that fits every business. It comes down to your market, the platform and what a lead is worth to you. On the first call, EyeLevel will suggest a budget that gives your business a fair test, and tell you if yours is too small.",
+    },
+    {
+      id: 3,
+      question: "How soon will I see results from Google or Meta ads?",
+      answer:
+        "Google Search ads usually bring leads sooner, because they reach people who are already searching for what you sell. Meta ads need a testing period before the cost per lead settles. EyeLevel reviews results every week and shares a realistic plan for your account after the first call.",
+    },
+    {
+      id: 4,
+      question: "Google Ads or Meta ads: which is better for my business?",
+      answer:
+        "Google Ads works better when people already search for what you sell, like a hospital, a lawyer or a product name. Meta ads work better when you need to create demand with strong visuals, like a new D2C brand. Many EyeLevel clients run both: Google catches the demand that exists, Meta creates more.",
+    },
+    {
+      id: 5,
+      question: "Do you run LinkedIn ads for B2B lead generation?",
+      answer:
+        "Yes. EyeLevel runs LinkedIn Lead Gen Form ads, Thought Leader Ads from a founder's profile and Conversation Ads, targeted by job title, company size and industry. Clicks cost more than on Meta, so LinkedIn suits businesses where one customer is worth a lot, such as SaaS, IT services and enterprise sales.",
+    },
+    {
+      id: 6,
+      question: "Will I own my ad accounts and data?",
+      answer:
+        "Yes. Your Google Ads, Meta Business Manager and LinkedIn Campaign Manager accounts stay in your name, and EyeLevel works on them through partner access. If you stop working with us, the accounts, pixels, audiences and data stay with you.",
+    },
+    {
+      id: 7,
+      question: "Do you make the ad creatives too?",
+      answer:
+        "Yes. EyeLevel shoots and edits reels and makes static ads and carousels in-house. We also make AI video ads when a shoot isn't practical. Having our own creative team means we can test new ads every week without waiting on another agency.",
+    },
+    {
+      id: 8,
+      question: "Do you work with clients outside Chennai?",
+      answer:
+        "Yes. EyeLevel is based in Chennai and runs campaigns for brands across India, the UAE and the US. Most of the work happens over calls, shared dashboards and WhatsApp.",
+    },
+  ],
+  "Social Media Management": [
+    {
+      id: 1,
+      question: "What does a social media management agency do?",
+      answer:
+        "A social media management agency takes care of your brand's accounts end to end: strategy, content calendars, shoots, design, captions, posting, replies to comments and DMs, and monthly reporting. EyeLevel does all of it with an in-house team in Chennai, so one team owns the results instead of three freelancers.",
+    },
+    {
+      id: 2,
+      question: "How much does social media management cost in India?",
+      answer:
+        "EyeLevel quotes each brand after a free 30-minute call and a look at your accounts. The quote comes down to how many platforms you want managed, how many posts and reels you need, how many shoot days a month, and whether community management and influencer work are included. Paid boosts are separate and paid directly to the platform.",
+    },
+    {
+      id: 3,
+      question: "How many posts a month does my brand need?",
+      answer:
+        "Three to five posts a week on your main platform works well for most brands, with at least half as reels or short videos. There's no point posting more if the quality drops. EyeLevel sets the number at the strategy stage, based on your audience and how much good content we can make for you.",
+    },
+    {
+      id: 4,
+      question: "Do you shoot the content or do we send it?",
+      answer:
+        "We shoot it. EyeLevel has its own camera crew and editors, and we plan shoots so a single day covers a large batch of posts. If you already have photos or videos, we'll use those too. When a shoot isn't practical, we make AI video.",
+    },
+    {
+      id: 5,
+      question: "Will you reply to comments and DMs?",
+      answer:
+        "Yes. EyeLevel replies to comments and DMs during working hours as part of community management. We agree how to respond with you at the start. Any sales enquiry or complaint goes to your team with the full conversation.",
+    },
+    {
+      id: 6,
+      question: "Can you manage LinkedIn for our founder?",
+      answer:
+        "Yes. A founder's LinkedIn profile often reaches more buyers than the company page. EyeLevel sits down with the founder, turns those conversations into posts that sound like them, and handles posting and replies. The founder approves every post before it goes out.",
+    },
+    {
+      id: 7,
+      question: "When does social media start bringing enquiries?",
+      answer:
+        "Organic social takes time. We start by getting the strategy right and building a bank of content, and enquiries grow as your audience does. Boosting your best posts can bring enquiries sooner. EyeLevel reviews results with you every month and gives you a realistic plan after the first call.",
+    },
+    {
+      id: 8,
+      question: "Do you also run ads on our posts?",
+      answer:
+        "Yes. EyeLevel's performance marketing team can run your best posts as Meta and LinkedIn ads, with tracking set up so you can see what each boost brings in. Ad spend is paid directly to the platform, separately from the management fee.",
+    },
+  ],
+  "Event Management": [
+    {
+      id: 1,
+      question: "What does an event management company do?",
+      answer:
+        "An event management company plans, books and runs your event. It takes care of the concept, budget, venue, vendors, branding, staffing and the schedule on the day. EyeLevel also handles the marketing, from pitching to sponsors and running ticket campaigns to producing photos, videos and recap content after the event.",
+    },
+    {
+      id: 2,
+      question: "How much does event management cost?",
+      answer:
+        "The cost of event management depends on the type of event, the guest count, the venue, the production you want and whether you need sponsorship or promotion. Every event is different, so EyeLevel quotes per event after a short call. Share your event type, guest count and city, and we'll send you a quote.",
+    },
+    {
+      id: 3,
+      question: "When should I start planning an event?",
+      answer:
+        "Start planning as soon as you're discussing the date and venue. Larger events with sponsors, travel or a public audience need more preparation than an internal meet. On the first call, EyeLevel will tell you what's possible for your date and what needs to be locked first.",
+    },
+    {
+      id: 4,
+      question: "How do you get sponsors for an event?",
+      answer:
+        "You get sponsors by showing brands who will attend your event and what they'll get in return. EyeLevel creates sponsorship tiers, prepares a deck with audience and reach details, and pitches to brands that fit. We also share a report after the event, so sponsors have a reason to come back next time.",
+    },
+    {
+      id: 5,
+      question: "What is the difference between an event planner and an event management company?",
+      answer:
+        "An event planner usually looks after the ideas, budget and bookings. An event management company also has its own team to run the event on the day and deal with any problems that come up. EyeLevel does both, and takes care of the marketing and content too.",
+    },
+    {
+      id: 6,
+      question: "Do you manage sports leagues and tournaments?",
+      answer:
+        "Yes. We take on tournaments, corporate sports days and full-season leagues, including league branding, sponsors, venue operations, live production and fan content.",
+    },
+    {
+      id: 7,
+      question: "Can you promote the event and sell tickets or registrations?",
+      answer:
+        "Yes. EyeLevel runs paid campaigns on Meta, Google and LinkedIn, sets up your registration or ticket page, and posts on social media in the lead-up. We cover the event live on the day, then turn the footage into a highlight reel and recap posts.",
+    },
+    {
+      id: 8,
+      question: "Do you only do events in Chennai?",
+      answer:
+        "No. EyeLevel is based in Chennai, but we work with clients across India. When we run events outside Chennai, our core team travels and works with trusted local vendors.",
     },
   ],
 };

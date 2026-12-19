@@ -150,7 +150,7 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="font-bricolage text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto mb-14 leading-relaxed text-foreground"
           >
-            Not an agency you manage. Your extended marketing team. Built to grow you, not to bill you.
+            Not an agency you manage. Your extended marketing team.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -165,7 +165,7 @@ const Hero = () => {
                 size="lg"
                 className="group px-5 sm:px-10 py-4 mt-5 text-sm md:text-lg w-full sm:w-auto"
               >
-                Book a free 30-min diagnostic
+                Book a free 30-minute call
                 <ArrowRight className="ml-3 w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
               </Button>
             </Link>

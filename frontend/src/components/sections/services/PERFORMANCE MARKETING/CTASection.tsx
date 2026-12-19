@@ -29,7 +29,7 @@ export const CTASection = () => {
           {...scrollAnimProps}
           className="font-bricolage text-foreground text-lg mb-10"
         >
-          30 minutes. No pitch deck. We will tell you what we see.
+          30 minutes, no pitch deck. If ads aren&apos;t the right move for you yet, we&apos;ll say so.
         </motion.p>
 
         <motion.div
@@ -38,7 +38,7 @@ export const CTASection = () => {
         >
           <Link href="/booking">
             <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full">
-              Book a free 30-min diagnostic
+              Book a free 30-minute call
             </Button>
           </Link>
           <a

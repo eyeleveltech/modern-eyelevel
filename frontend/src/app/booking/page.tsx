@@ -10,9 +10,9 @@ import {
 } from "@/hooks/schemas";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Book a Marketing Consultation | Eyelevel Growth Studio",
+  title: "Book a Free 30-Minute Call | EyeLevel Studio",
   description:
-    "Schedule a consultation with our marketing experts to unlock growth through strategy, performance marketing, AI, and branding.",
+    "Pick a time for a free 30-minute call with EyeLevel Growth Studio. We'll look at your marketing, tell you what we see, and say if we're a fit.",
   keywords: [
     "book marketing consultation",
     "growth strategy consultation",
@@ -32,9 +32,9 @@ export default function BookingPage() {
         schema={[
           webPageSchema({
             url: "https://theeyelevelstudio.com/booking",
-            name: "Book a Marketing Consultation | Eyelevel Growth Studio",
+            name: "Book a Free 30-Minute Call | EyeLevel Studio",
             description:
-              "Schedule a consultation with our marketing experts to unlock growth through strategy, performance marketing, AI, and branding.",
+              "Pick a time for a free 30-minute call with EyeLevel Growth Studio. We'll look at your marketing, tell you what we see, and say if we're a fit.",
           }),
           bookingPageSchema,
           breadcrumbSchema([

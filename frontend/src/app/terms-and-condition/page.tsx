@@ -5,7 +5,7 @@ import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Terms & Conditions | Eyelevel Growth Studio",
+  title: "Terms and Conditions | EyeLevel Growth Studio",
   description:
     "Learn how Eyelevel Growth Studio collects, uses, and protects your personal data across our website and services.",
   keywords: [
@@ -25,7 +25,7 @@ export default function TermsPage() {
       <SiteEntitySchema />
       <JsonLd
         url="https://theeyelevelstudio.com/terms-and-condition"
-        title="Terms & Conditions | Eyelevel Growth Studio"
+        title="Terms and Conditions | EyeLevel Growth Studio"
         description="Learn how Eyelevel Growth Studio collects, uses, and protects your personal data across our website and services."
       />
       <TermsClient />

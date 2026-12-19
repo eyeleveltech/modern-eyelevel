@@ -6,10 +6,14 @@ import helmet from "helmet";
 import multer from "multer";
 import { env } from "./config/env.js";
 import adminRoutes from "./routes/admin.js";
+import adminRecruitmentRoutes from "./routes/adminRecruitment.js";
+import applicationsRoutes from "./routes/applications.js";
 import authRoutes from "./routes/auth.js";
 import categoriesRoutes from "./routes/categories.js";
+import jobsRoutes from "./routes/jobs.js";
 import newsletterRoutes from "./routes/newsletter.js";
 import postsRoutes from "./routes/posts.js";
+import recruitmentV1Routes from "./routes/recruitmentV1.js";
 
 const app = express();
 
@@ -31,7 +35,11 @@ app.use("/api/auth", authRoutes);
 app.use("/api/posts", postsRoutes);
 app.use("/api/categories", categoriesRoutes);
 app.use("/api/newsletter", newsletterRoutes);
+app.use("/api/jobs", jobsRoutes);
+app.use("/api/applications", applicationsRoutes);
+app.use("/api/v1/applications", recruitmentV1Routes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/admin", adminRecruitmentRoutes);
 
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   if (err instanceof multer.MulterError) {
@@ -51,7 +59,10 @@ app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   const message =
     err instanceof Error ? err.message : "Internal server error";
   const statusCode =
-    message.includes("Only PNG, JPG, and WebP") ? 400 : 500;
+    message.includes("Only PNG, JPG, and WebP") ||
+    message.includes("Only PDF, DOC, DOCX, RTF, and ODT")
+      ? 400
+      : 500;
 
   console.error("Unhandled API Error:", err);
   res.status(statusCode).json({ error: message });

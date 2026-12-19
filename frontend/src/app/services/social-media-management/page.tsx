@@ -7,8 +7,11 @@ import { buildMetadata } from "@/lib/seo";
 import {
   socialMediaManagementSchema,
   breadcrumbSchema,
+  faqPageSchema,
   webPageSchema,
 } from "@/hooks/schemas";
+import faqs from "@/data/faqs";
+import FAQSection from "@/components/sections/shared/FAQSection";
 import { HeroSection } from "@/components/sections/services/SOCIAL MEDIA MANAGEMENT/HeroSection";
 import { IncludesSection } from "@/components/sections/services/SOCIAL MEDIA MANAGEMENT/IncludesSection";
 import { WhoIsItForSection } from "@/components/sections/services/SOCIAL MEDIA MANAGEMENT/WhoIsItForSection";
@@ -17,9 +20,9 @@ import { IndustriesSection } from "@/components/sections/services/SOCIAL MEDIA M
 import { CTASection } from "@/components/sections/services/SOCIAL MEDIA MANAGEMENT/CTASection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Social Media Marketing Agency Chennai | Eyelevel Growth Studio",
+  title: "Social Media Management Agency in Chennai | EyeLevel",
   description:
-    "Content that builds the audience your sales team actually needs. Strategy, calendars, creative, and posting — fully managed. Communities that convert.",
+    "Strategy, shoots, reels, posting, replies and reports. EyeLevel runs social media for brands in India, the UAE and the US. You approve, we do the rest.",
   keywords: [
     "social media marketing agency Chennai",
     "social media management Chennai",
@@ -40,9 +43,9 @@ export default function SocialMediaManagementPage() {
         schema={[
           webPageSchema({
             url: "https://theeyelevelstudio.com/services/social-media-management",
-            name: "Social Media Marketing Agency Chennai | Eyelevel Growth Studio",
+            name: "Social Media Management Agency in Chennai | EyeLevel",
             description:
-              "Content that builds the audience your sales team actually needs. Strategy, calendars, creative, and posting — fully managed. Communities that convert.",
+              "Strategy, shoots, reels, posting, replies and reports. EyeLevel runs social media for brands in India, the UAE and the US. You approve, we do the rest.",
           }),
           socialMediaManagementSchema,
           breadcrumbSchema([
@@ -53,6 +56,9 @@ export default function SocialMediaManagementPage() {
               url: "https://theeyelevelstudio.com/services/social-media-management",
             },
           ]),
+          faqPageSchema(faqs["Social Media Management"], {
+            url: "https://theeyelevelstudio.com/services/social-media-management",
+          }),
         ]}
       />
       <Header />
@@ -61,6 +67,7 @@ export default function SocialMediaManagementPage() {
       <WhoIsItForSection />
       <QuoteSection />
       <IndustriesSection />
+      <FAQSection faqs={faqs["Social Media Management"]} bgClass="bg-background" />
       <CTASection />
       <EnhancedFooter mascotBgClass="bg-background" showCTA={false} />
     </div>

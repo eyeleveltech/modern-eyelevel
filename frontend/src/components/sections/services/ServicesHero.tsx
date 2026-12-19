@@ -150,13 +150,13 @@ const ServicesHero = () => {
           className="text-lg md:text-xl lg:text-2xl max-w-3xl mx-auto font-bricolage leading-relaxed"
           style={{ color: "rgba(248, 255, 232, 0.7)" }}
         >
-          Most companies run 3 to 5 vendors for what we do inside one studio. Strategy, performance, content, SEO, and creatives - all connected, all accountable to the same outcome.
+          EyeLevel Growth Studio offers 11 services in three groups: marketing, AI and video, and technology. You can hire us for one, like Meta ads or a Shopify store, or combine several that work together. Our Chennai team plans and does the work for every service.
         </motion.p>
       </div>
       <div className="flex items-center rounded-full relative font-bricolage z-1000 mt-8 justify-start gap-4">
         <Link href="/booking">
           <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full">
-            Book a free 30-min diagnostic
+            Book a free 30-minute call
           </Button>
         </Link>
       </div>

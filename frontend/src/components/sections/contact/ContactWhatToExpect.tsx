@@ -21,17 +21,17 @@ const ContactWhatToExpect = () => {
             {
               num: "01",
               title: "We ask about your business, not your brief",
-              body: "We want to understand what you are trying to grow, what has been tried, and what the board cares about. Not your industry category. Your actual situation."
+              body: "What you're trying to grow, what you've tried so far and what matters to your boss or board."
             },
             {
               num: "02",
               title: "We tell you what we see",
-              body: "Based on what you share, we will give you a straight read on where the gaps are. If something obvious is broken, we will say so. This is not a soft intro call."
+              body: "A straight read on where the gaps are. If something obvious is broken, we'll say so. This isn't a soft intro call."
             },
             {
               num: "03",
-              title: "We talk about fit honestly",
-              body: "We are not the right studio for every company. If we are not the right fit, we will say that too. If there is a clear match, we outline what working together could look like."
+              title: "We talk about fit, honestly",
+              body: "We're not the right studio for every business. If we're a good fit, we'll explain how we could work together and follow up with a written plan and quote."
             }
           ].map((card, i) => (
             <motion.div

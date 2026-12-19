@@ -148,12 +148,18 @@ export interface ServiceOptionalSection {
   items: ServiceOptionalSectionItem[];
 }
 
+export interface ServiceFormQuestion {
+  label: string;
+  options: readonly string[];
+}
+
 export interface ServiceFormConfig {
   budgetOptional: boolean;
   budgetOptions?: string[];
   messagePlaceholder: string;
   submitLabel: string;
   leadSource: string;
+  needQuestion?: ServiceFormQuestion;
 }
 
 export interface ServiceFinalCtaContent {

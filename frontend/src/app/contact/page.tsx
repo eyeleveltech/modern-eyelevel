@@ -17,9 +17,9 @@ import ContactWhatToExpect from "@/components/sections/contact/ContactWhatToExpe
 import ContactDirectDetails from "@/components/sections/contact/ContactDirectDetails";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact Eyelevel Growth Studio | Book a Free Marketing Diagnostic",
+  title: "Contact EyeLevel Growth Studio | Chennai, India",
   description:
-    "Book a 30-minute diagnostic with Eyelevel Growth Studio. No pitch deck. A direct conversation about what is and is not working in your marketing.",
+    "Call +91 97890 99499, email us or send a message to EyeLevel Growth Studio in Chennai. Or book a free 30-minute call about your marketing or build.",
   keywords: [
     "digital marketing agency contact Chennai",
     "book marketing diagnostic India",

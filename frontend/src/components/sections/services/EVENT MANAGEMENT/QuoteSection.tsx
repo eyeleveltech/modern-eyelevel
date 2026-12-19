@@ -42,7 +42,7 @@ export const QuoteSection = () => {
           <div className="md:w-3/4 relative z-10">
             <span className="text-4xl md:text-5xl text-primary/40 font-dela leading-none block mb-4">“</span>
             <p className="font-bricolage text-xl md:text-2xl lg:text-[28px] text-white/90 leading-relaxed font-light">
-              "A BRAND THAT COMMUNICATES WHAT YOU DO TO A STRANGER IN UNDER TEN SECONDS."
+              Most event companies focus on what happens at the venue. Most marketing agencies have never run an event on the ground. EyeLevel does both.
             </p>
           </div>
         </motion.div>

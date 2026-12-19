@@ -70,7 +70,7 @@ export const HeroSection = () => {
             transition={{ delay: 1.1 }}
             className="font-bricolage text-lg max-w-3xl mx-auto mb-10 leading-relaxed text-foreground"
           >
-            Strategy, calendars, creative, and posting - fully managed. Communities that convert, not just follower counts.
+            EyeLevel Growth Studio is a social media management agency in Chennai. We handle the whole process for brands in India, the UAE and the US: strategy, content calendars, shoots and reels, design, posting, replies, influencer tie-ups and monthly reporting. You approve the calendar. We handle the rest. Book a free 30-minute call to get started.
           </motion.p>
 
           <motion.div
@@ -81,7 +81,7 @@ export const HeroSection = () => {
           >
             <Link href="/booking">
               <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full group overflow-hidden relative">
-                <span className="relative z-10">Book a free 30-min diagnostic</span>
+                <span className="relative z-10">Get a free social media audit</span>
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
               </Button>
             </Link>

@@ -4,16 +4,23 @@ import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import faqs from "@/data/faqs";
+import type { OpenPosition } from "@/data/careers";
+import {
+  fetchPublicJobsServer,
+  isRecruitmentEnabledServer,
+} from "@/lib/recruitmentApi";
 import {
   breadcrumbSchema,
   faqPageSchema,
   webPageSchema,
 } from "@/hooks/schemas";
 
+export const revalidate = 60;
+
 export const metadata: Metadata = buildMetadata({
-  title: "Digital Marketing Jobs in Chennai | Eyelevel Careers",
+  title: "Careers at EyeLevel Growth Studio | Jobs in Chennai",
   description:
-    "Eyelevel is hiring digital marketing specialists, videographers & designers in Chennai. Work with Sports, Healthcare & Education sectors. Apply now.",
+    "Marketing, video and tech jobs and internships at EyeLevel Growth Studio in Chennai. Work on real client brands, not practice projects. See open roles.",
   keywords: [
     "marketing agency jobs Chennai",
     "creative agency hiring Chennai",
@@ -25,7 +32,27 @@ export const metadata: Metadata = buildMetadata({
   url: "https://theeyelevelstudio.com/careers",
 });
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  let dynamicPositions: OpenPosition[] | undefined;
+  let loadError = false;
+
+  if (isRecruitmentEnabledServer()) {
+    const result = await fetchPublicJobsServer({ limit: 100 });
+    if (result.ok) {
+      dynamicPositions = result.data.items.map((job) => ({
+        title: job.title,
+        department: job.department || "General",
+        type: [job.employmentType, job.workMode].filter(Boolean).join(" · "),
+        location: job.location || "",
+        description: job.shortDescription || "",
+        slug: job.slug,
+      }));
+    } else {
+      dynamicPositions = [];
+      loadError = true;
+    }
+  }
+
   return (
     <>
       <SiteEntitySchema />
@@ -47,7 +74,7 @@ export default function CareersPage() {
           }),
         ]}
       />
-      <CareersClient />
+      <CareersClient positions={dynamicPositions} loadError={loadError} />
     </>
   );
 }
