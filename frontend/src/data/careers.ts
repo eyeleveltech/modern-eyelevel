@@ -28,33 +28,28 @@ export type JobListing = {
 export const titleToSlug = (title: string) =>
   title
     .toLowerCase()
-    .replace(/\s+/g, "-")
+    .replace(/[\s/]+/g, "-")
     .replace(/[^a-z0-9-]/g, "")
     .replace(/-+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-const rawOpenPositions = [
+type RawOpenPosition = Omit<OpenPosition, "slug"> & { slug?: string };
+
+const rawOpenPositions: RawOpenPosition[] = [
   {
-    title: "AI Content & Copywriting Intern",
-    department: "Content & AI",
+    title: "Social Media Intern/Manager",
+    department: "Digital Marketing",
     type: "Full-time · Internship · On-site",
     location: "Chennai, India",
     description:
-      "Create high-performing AI-assisted content, blogs, social posts, ad copies, and marketing assets for real brands.",
+      "Own the content calendar and client relationship for real brands.",
+    slug: "ai-content-copywriting-intern",
   },
-  {
-    title: "AI Creative Graphics Intern",
-    department: "Creative Design",
-    type: "Full-time · Internship · On-site",
-    location: "Chennai, India",
-    description:
-      "Design social media creatives, branding assets, and marketing visuals using AI-powered design workflows.",
-  },
-] satisfies Array<Omit<OpenPosition, "slug">>;
+];
 
 const rawJobListings: Record<string, JobListing> = {
   "ai-content-copywriting-intern": {
-    title: "AI Content & Copywriting Intern",
+    title: "Social Media Intern/Manager",
     department: "Digital Marketing",
     type: "Full-time · Internship · On-site",
     location: "Chennai, India",
@@ -102,65 +97,13 @@ We're not your agency. We're your extended marketing team.`,
       "Room to grow creatively and professionally",
     ],
   },
-  "ai-creative-graphics-intern": {
-    title: "AI Creative Graphics Intern",
-    department: "Creative Design",
-    type: "Full-time · Internship · On-site",
-    location: "Chennai, India",
-    datePosted: "29/07/2026",
-    experience: "Freshers / 0–1 years",
-
-    shortDescription:
-      "Design modern graphics using AI-powered creative tools for real marketing campaigns.",
-
-    aboutCompany: `EyeLevel Growth Studio empowers brands through creativity, strategy, and AI. Our designers combine artistic thinking with cutting-edge AI tools to deliver exceptional creative work.`,
-
-    responsibilities: [
-      "Design social media posts and ad creatives.",
-      "Create branding assets and marketing materials.",
-      "Use AI image generation tools responsibly.",
-      "Collaborate with content writers and video editors.",
-      "Maintain design consistency across campaigns.",
-      "Prepare assets for multiple digital platforms.",
-      "Explore new AI design workflows.",
-    ],
-
-    requirements: [
-      "Intermediate knowledge of Illustrator, Photoshop, and Canva.",
-      "Interest in AI-powered design.",
-      "Creative portfolio is preferred.",
-      "Basic typography and color knowledge.",
-    ],
-
-    qualities: [
-      "Creative thinker.",
-      "Attention to detail.",
-      "Open to feedback.",
-      "Team player.",
-      "Eagerness to learn.",
-    ],
-
-    whatYouGet: [
-      "Real-world design experience.",
-      "Exposure to AI design tools.",
-      "Mentorship from experienced creatives.",
-      "Opportunity for long-term growth.",
-    ],
-
-    benefits: [
-      "Creative freedom.",
-      "Continuous learning.",
-      "Work on diverse brands.",
-      "Supportive team culture.",
-    ],
-  },
 };
 
 // Positions are shown in the order they are listed in rawOpenPositions.
 export const openPositions: OpenPosition[] = normalizeTextDeep(
   rawOpenPositions.map((position) => ({
     ...position,
-    slug: titleToSlug(position.title),
+    slug: position.slug ?? titleToSlug(position.title),
   })),
 );
 
