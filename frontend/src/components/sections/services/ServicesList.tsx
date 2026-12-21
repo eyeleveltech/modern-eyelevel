@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ServiceGallery from "@/components/sections/services/ServiceGallery";
 
-import influencerCelebrityImg from "@/assets/pages/services/influencer-celebrity.webp";
+import influencerCelebrityImg from "@/assets/pages/services/showcase/social-reels.webp";
 import photoGallery1 from "@/assets/pages/services/photo-gallery-1.webp";
 import photoGallery2 from "@/assets/pages/services/photo-gallery-2.webp";
 import photoGallery3 from "@/assets/pages/services/photo-gallery-3.webp";
@@ -22,7 +22,7 @@ import social_2 from "@/assets/pages/services/social-media.webp";
 import perf_mark_01 from "@/assets/pages/services/performance-marketing-1.webp";
 import perf_mark_02 from "@/assets/pages/services/performance-marketing-2.webp";
 import perf_mark_03 from "@/assets/pages/services/performance-marketing-3.webp";
-import celebrityEvent from "@/assets/pages/services/celebrity.webp";
+import celebrityEvent from "@/assets/pages/services/showcase/social-feed.webp";
 import meeting from "@/assets/pages/services/meeting.webp";
 import crm from "@/assets/pages/services/crm.webp";
 import web_1 from "@/assets/pages/services/web-design-1.webp";
