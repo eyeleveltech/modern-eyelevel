@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import Header from "@/components/layout/Header";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import CustomCalendarBooking from "@/components/booking/CustomCalendarBooking";
@@ -45,6 +46,21 @@ export default function BookingClient() {
             <CustomCalendarBooking />
           </ErrorBoundary>
         </motion.div>
+
+        <p
+          className="mt-8 text-center text-sm sm:text-base font-bricolage"
+          style={{ color: "rgba(248, 255, 232, 0.7)" }}
+        >
+          Can&apos;t find a time? Call{" "}
+          <a href="tel:+919789099499" className="text-primary underline underline-offset-4">
+            +91 97890 99499
+          </a>{" "}
+          or{" "}
+          <Link href="/contact" className="text-primary underline underline-offset-4">
+            send us a message
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

@@ -135,7 +135,11 @@ const BlogPostClient = ({
             >
               <span className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                {formatBlogDate(post.publishedAt)}
+                Published {formatBlogDate(post.publishedAt)}
+                {post.updatedAt &&
+                  formatBlogDate(post.updatedAt) !==
+                    formatBlogDate(post.publishedAt) &&
+                  ` · Last updated ${formatBlogDate(post.updatedAt)}`}
               </span>
               <span className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
@@ -143,7 +147,8 @@ const BlogPostClient = ({
               </span>
               <span className="flex items-center gap-2">
                 <User className="w-4 h-4" />
-                {post.author.name}
+                By {post.author.name}
+                {post.author.role && `, ${post.author.role}`}
               </span>
             </motion.div>
           </div>

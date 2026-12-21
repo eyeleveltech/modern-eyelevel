@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -30,7 +29,7 @@ export const IncludesSection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-12"
           >
-            WHAT IT <WavyUnderline>INCLUDES</WavyUnderline>
+            What you get <WavyUnderline>each month</WavyUnderline>
           </motion.h2>
         </div>
 
@@ -42,13 +41,16 @@ export const IncludesSection = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <Calendar className="w-10 h-10 text-primary mb-6 transition-colors duration-300 group-hover:text-primary" />
-            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">STRATEGY & MANAGEMENT</h3>
+            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">STRATEGY &amp; CALENDAR</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link href="/services/social-media-management/social-media-strategy" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Social Media Strategy</Link>
+                <span>A strategy document at the start covering your audience, content pillars, tone of voice and a review of three competitors</span>
               </li>
               <li>
-                <Link href="/services/social-media-management/social-media-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Social Media Management</Link>
+                <span>A monthly content calendar for you to approve before the month starts</span>
+              </li>
+              <li>
+                <span>A monthly report and a review call</span>
               </li>
             </ul>
           </motion.div>
@@ -61,13 +63,13 @@ export const IncludesSection = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <Users className="w-10 h-10 text-primary mb-6 transition-colors duration-300 group-hover:text-primary" />
-            <h3 className="font-dela text-xl md:text-2xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">CONTENT & DESIGN</h3>
+            <h3 className="font-dela text-xl md:text-2xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">COMMUNITY</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link href="/services/social-media-management/content-creation" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Content Creation</Link>
+                <span>Posting and scheduling across the platforms you&rsquo;ve chosen</span>
               </li>
               <li>
-                <Link href="/services/social-media-management/designing-and-creative-services" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Designing & Creative Services</Link>
+                <span>Replies to comments and DMs during working hours, with an agreed process for passing sales enquiries to your team</span>
               </li>
             </ul>
           </motion.div>
@@ -83,10 +85,7 @@ export const IncludesSection = () => {
             <h3 className="font-dela text-xl md:text-2xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">PARTNERSHIPS</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link href="/services/social-media-management/influencer-marketing" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Influencer Marketing</Link>
-              </li>
-              <li>
-                <Link href="/services/social-media-management/celebrity-and-brand-partnerships" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Celebrity & Brand Partnerships</Link>
+                <span>Influencer and celebrity collaborations when a campaign needs more reach</span>
               </li>
             </ul>
           </motion.div>
@@ -99,16 +98,16 @@ export const IncludesSection = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <Edit3 className="w-10 h-10 text-primary mb-6 transition-colors duration-300 group-hover:text-primary" />
-            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">PRODUCTION & STUDIO</h3>
+            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">CONTENT &amp; SHOOTS</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link href="/services/social-media-management/photography-and-camera-crew" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Photography & Camera Crew</Link>
+                <span>Posts, reels and stories every month, in the mix agreed in your plan</span>
               </li>
               <li>
-                <Link href="/services/social-media-management/videography" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Videography</Link>
+                <span>On-site shoot days with our camera crew, or AI video when a shoot isn&rsquo;t practical</span>
               </li>
               <li>
-                <Link href="/services/social-media-management/podcast-studio-setup" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Podcast Studio Setup</Link>
+                <span>Captions, hashtags and alt text for each platform</span>
               </li>
             </ul>
           </motion.div>

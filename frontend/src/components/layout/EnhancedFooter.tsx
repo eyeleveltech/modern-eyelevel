@@ -26,32 +26,24 @@ import eyelevelLogoColor from "@/assets/branding/eyelevel-logo-color-new.png";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import GreenButton from "@/components/shared/GreenButton";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
+import { servicesInGroup, type CatalogService } from "@/data/serviceCatalog";
+
+const toLink = (s: CatalogService) => ({ label: s.name, href: s.href });
 
 const footerLinks = [
   {
-    title: "Services",
-    links: [
-      { label: "Social Media Management", href: "/services/social-media-management" },
-      { label: "Paid & Performance Marketing", href: "/services/performance-marketing" },
-      { label: "AI & Video Production", href: "/services/ai-and-video-production" },
-      { label: "Web & App Development", href: "/services/website-and-app-development" },
-      { label: "Organic Marketing", href: "/services/organic-marketing" },
-      { label: "Event Management", href: "/services/event-management" },
-    ],
+    title: "Marketing",
+    links: servicesInGroup("Marketing").map(toLink),
   },
   {
-    title: "Industries",
-    links: [
-      { label: "Real Estate", href: "/industries/real-estate" },
-      { label: "IT/SaaS", href: "/industries/it-saas" },
-      { label: "Healthcare", href: "/industries/healthcare" },
-      { label: "Automotive", href: "/industries/automotive" },
-      { label: "Manufacturing / B2B", href: "/industries/manufacturing-b2b" },
-    ],
+    title: "AI, video and tech",
+    links: [...servicesInGroup("AI and video"), ...servicesInGroup("Technology")].map(toLink),
   },
   {
     title: "Company",
     links: [
+      { label: "All services", href: "/services" },
+      { label: "Work", href: "/case-studies" },
       { label: "About", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Blog", href: "/blog" },
@@ -641,7 +633,7 @@ const EnhancedFooter = ({
                   {/* Form Footer */}
                   <p className="text-white/30 text-xs text-center mt-6 font-bricolage">
                     By submitting, you agree to receive communications from
-                    Eyelevel. We respect your privacy.
+                    EyeLevel. We respect your privacy.
                   </p>
                 </form>
               </motion.div>
@@ -733,7 +725,11 @@ const EnhancedFooter = ({
               <ul className="space-y-2 mb-6">
                 <li><a href="mailto:hello@eyelevelstudio.in" className="text-white/50 hover:text-primary transition-colors duration-300 text-sm font-bricolage">hello@eyelevelstudio.in</a></li>
                 <li><a href="tel:+919789099499" className="text-white/50 hover:text-primary transition-colors duration-300 text-sm font-bricolage">+91 97890 99499</a></li>
-                <li className="text-white/50 text-sm font-bricolage">Chennai, Tamil Nadu, India</li>
+                <li className="text-white/50 text-sm font-bricolage">
+                  <address className="not-italic">
+                    43, 2nd Cross Street, 2nd Main Road, Navarathna Garden, Ekkatuthangal, Chennai, Tamil Nadu 600032
+                  </address>
+                </li>
               </ul>
 
               <h3 className="text-white font-semibold font-bricolage mb-4 text-sm">
@@ -767,18 +763,23 @@ const EnhancedFooter = ({
               <img
                 loading="lazy"
                 src={eyelevelLogoColor}
-                alt="Eyelevel"
-                title="Eyelevel"
+                alt="EyeLevel Growth Studio"
+                title="EyeLevel Growth Studio"
                 className="h-8 w-auto mb-1"
               />
               <span className="text-white/50 text-xs font-bricolage tracking-wide">Built by a marketing head, for marketing heads. Chennai's full-service AI-powered growth studio.</span>
             </div>
-            <p className="text-white/40 text-xs md:text-sm font-bricolage">
-              (c) 2026, Eyelevel Growth Studio. All Rights Reserved.
-            </p>
+            <div className="flex flex-col items-center md:items-start gap-1">
+              <p className="text-white/40 text-xs md:text-sm font-bricolage">
+                © 2026 EyeLevel Growth Studio. All rights reserved.
+              </p>
+              <p className="text-white/40 text-xs font-bricolage">
+                Last updated: December 2026
+              </p>
+            </div>
             <div className="flex gap-6">
               <Link
-                href="/terms-and-condition"
+                href="/terms"
                 className="text-white/40 hover:text-primary transition-colors text-sm font-bricolage"
               >
                 Terms & Conditions

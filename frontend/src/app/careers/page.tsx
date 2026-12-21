@@ -60,9 +60,9 @@ export default async function CareersPage() {
         schema={[
           webPageSchema({
             url: "https://theeyelevelstudio.com/careers",
-            name: "Digital Marketing Jobs in Chennai | Eyelevel Careers",
+            name: "Careers at EyeLevel Growth Studio | Jobs in Chennai",
             description:
-              "Eyelevel is hiring digital marketing specialists, videographers & designers in Chennai. Work with Sports, Healthcare & Education sectors. Apply now.",
+              "Marketing, video and tech jobs and internships at EyeLevel Growth Studio in Chennai. Work on real client brands, not practice projects. See open roles.",
             type: "CollectionPage",
           }),
           breadcrumbSchema([

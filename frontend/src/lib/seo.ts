@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 
 export type SeoInput = {
   title?: string;
+  /** Title for social shares (Open Graph / X). Defaults to title. */
+  socialTitle?: string;
   description?: string;
   keywords?: string[] | string;
   canonical?: string;
@@ -15,13 +17,14 @@ export type SeoInput = {
   noindex?: boolean;
 };
 
-const DEFAULT_TITLE = "Eyelevel Growth Studio - Digital Marketing & Creative Studio";
+const DEFAULT_TITLE = "EyeLevel Growth Studio - Digital Marketing & Creative Studio";
 const DEFAULT_DESCRIPTION =
   "Chennai-based growth studio for digital marketing, branding, events, photography and video production. Helping startups, luxury & tech brands scale globally.";
 const DEFAULT_IMAGE = "https://theeyelevelstudio.com/eyelevel_favicon_512_512.png";
 
 export function buildMetadata({
   title = DEFAULT_TITLE,
+  socialTitle,
   description = DEFAULT_DESCRIPTION,
   keywords,
   canonical,
@@ -29,7 +32,7 @@ export function buildMetadata({
   imageAlt,
   url,
   type = "website",
-  siteName = "Eyelevel Growth Studio",
+  siteName = "EyeLevel Growth Studio",
   twitterSite = "@Eyelevelstudio",
   twitterCreator,
   noindex = false,
@@ -48,7 +51,7 @@ export function buildMetadata({
       : { index: true, follow: true },
     alternates: canonicalHref ? { canonical: canonicalHref } : undefined,
     openGraph: {
-      title,
+      title: socialTitle || title,
       description,
       type,
       siteName,
@@ -64,7 +67,7 @@ export function buildMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle || title,
       description,
       site: twitterSite,
       ...(twitterCreator ? { creator: twitterCreator } : {}),

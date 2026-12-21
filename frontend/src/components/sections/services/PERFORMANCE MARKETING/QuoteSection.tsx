@@ -31,7 +31,7 @@ export const QuoteSection = () => {
             {/* Left Side: Eyebrow */}
             <div className="md:w-1/4 shrink-0 flex flex-col items-start relative z-10 pt-2">
               <h3 className="text-primary font-bricolage text-lg md:text-xl lg:text-xl tracking-[0.15em] uppercase font-semibold mb-4">
-                THE <WavyUnderline>OUTCOME </WavyUnderline>
+                FROM OUR <WavyUnderline>CO-FOUNDER</WavyUnderline>
               </h3>
             </div>
 
@@ -42,7 +42,10 @@ export const QuoteSection = () => {
             <div className="md:w-3/4 relative z-10">
               <span className="text-4xl md:text-5xl text-primary/40 font-dela leading-none block mb-4">“</span>
               <p className="font-bricolage text-xl md:text-2xl lg:text-[28px] text-white/90 leading-relaxed font-light">
-                "YOU KNOW EXACTLY WHAT EACH RUPEE SPENT PRODUCED. NO BLACK BOX. NO ACTIVITY REPORTS. A NUMBER YOU CAN DEFEND."
+                I spent 15 years on the client side, managing agencies across India, the US, the UK and the UAE. I&rsquo;ve sat through enough reports that talk about impressions and never mention sales. That&rsquo;s why our reports start with leads and revenue. And if a channel isn&rsquo;t worth the money, we&rsquo;ll tell you.
+              </p>
+              <p className="font-bricolage text-base md:text-lg text-primary mt-6">
+                Akmal Rahman, Co-Founder, EyeLevel Growth Studio
               </p>
             </div>
           </motion.div>

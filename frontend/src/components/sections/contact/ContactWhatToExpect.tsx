@@ -1,6 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 
 const ContactWhatToExpect = () => {
@@ -13,7 +16,7 @@ const ContactWhatToExpect = () => {
           viewport={{ once: true }}
           className="text-3xl md:text-4xl lg:text-5xl font-dela text-primary mb-16 text-center uppercase"
         >
-          What the <WavyUnderline>30 minutes </WavyUnderline> looks like
+          Prefer a call? Here&apos;s what the <WavyUnderline>30 minutes</WavyUnderline> looks like
         </motion.h2>
 
         <div className="grid lg:grid-cols-3 gap-8 md:gap-10">
@@ -69,6 +72,15 @@ const ContactWhatToExpect = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link href="/booking">
+            <Button className="group h-12 md:h-14 px-5 md:px-8 text-sm md:text-base font-semibold w-full sm:w-auto">
+              <span>Book a free 30-minute call</span>
+              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

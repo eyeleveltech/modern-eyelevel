@@ -6,6 +6,7 @@ import { Plus, Minus } from "lucide-react";
 import Link from "next/link";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import GreenButton from "@/components/shared/GreenButton";
+import { RichText } from "@/components/services/RichText";
 
 interface FAQ {
   question: string;
@@ -14,10 +15,13 @@ interface FAQ {
 interface FAQSectionProps {
   faqs: FAQ[];
   bgClass?: string;
+  /** Page-specific heading. Falls back to the shared one. */
+  heading?: string;
 }
 const FAQSection = ({
   faqs,
   bgClass = "bg-background",
+  heading,
 }: FAQSectionProps) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
@@ -40,7 +44,11 @@ const FAQSection = ({
           <GreenButton>Common questions</GreenButton>
 
           <h2 className="font-dela text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary mb-6 leading-tight uppercase">
-            Here’s what people <WavyUnderline> want to know</WavyUnderline>
+            {heading ?? (
+              <>
+                Here’s what people <WavyUnderline> want to know</WavyUnderline>
+              </>
+            )}
           </h2>
           <p className="font-bricolage text-lg">
             <span
@@ -171,7 +179,7 @@ const FAQSection = ({
                           <div className="absolute -left-6 top-0 bottom-0 w-px bg-gradient-to-b from-lime/50 via-lime/20 to-transparent hidden md:block" />
 
                           <p className="text-white/70 font-bricolage text-base md:text-lg leading-relaxed">
-                            {faq.answer}
+                            <RichText text={faq.answer} />
                           </p>
                         </motion.div>
                       </div>

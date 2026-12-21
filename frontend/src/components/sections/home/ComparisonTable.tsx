@@ -103,7 +103,7 @@ const ComparisonTable = () => {
                 {comp.name}
               </div>
             ))}
-            {/* Eyelevel Header - Highlighted */}
+            {/* EyeLevel Header - Highlighted */}
             <div
               className="p-6 text-center border-l border-[#d0e999]/30 relative bg-primary"
             >
@@ -113,7 +113,7 @@ const ComparisonTable = () => {
                 <Trophy className="w-4 h-8" />
               </div>
               <span className="font-dela text-forest-dark text-sm pt-5 block">
-                Eyelevel
+                EyeLevel
               </span>
             </div>
           </div>
@@ -142,7 +142,7 @@ const ComparisonTable = () => {
                   />
                 </div>
               ))}
-              {/* Eyelevel Column - Always Checked */}
+              {/* EyeLevel Column - Always Checked */}
               <div
                 className="p-5 flex items-center justify-center border-t border-l"
                 style={{
@@ -200,7 +200,7 @@ const ComparisonTable = () => {
 
         {/* Mobile Cards */}
         <div className="lg:hidden space-y-6">
-          {/* Eyelevel Card - Featured */}
+          {/* EyeLevel Card - Featured */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -214,7 +214,7 @@ const ComparisonTable = () => {
               </div>
             </div>
             <h3 className="font-dela text-xl text-forest-dark mb-4">
-              Your Extended Marketing Team (Eyelevel)
+              Your Extended Marketing Team (EyeLevel)
             </h3>
             <div className="grid grid-cols-2 gap-3">
               {criteria.map((criterion, i) => (

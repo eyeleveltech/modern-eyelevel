@@ -2,13 +2,13 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import type { ReactNode } from "react";
 import GreenButton from "@/components/shared/GreenButton";
 import {
   Link as LinkIcon,
   TrendingUp,
   Search,
-  Users,
+  Bot,
   Layout,
   Video,
   Calendar,
@@ -25,60 +25,125 @@ interface ServiceItem {
   mobileName: string;
 }
 
+// One node per need below, in the same order.
 const services: ServiceItem[] = [
   {
     num: "01",
-    name: "SOCIAL MEDIA MANAGEMENT",
-    icon: Users,
+    name: "PERFORMANCE MARKETING",
+    icon: TrendingUp,
     angle: -90,
     labelPos: "bottom",
-    mobileName: "Social Media"
+    mobileName: "Ads"
   },
   {
     num: "02",
-    name: "PAID & PERFORMANCE MARKETING",
-    icon: TrendingUp,
+    name: "AI VIDEO PRODUCTION",
+    icon: Video,
     angle: -30,
     labelPos: "bottom",
-    mobileName: "Paid Ads"
+    mobileName: "AI Video"
   },
   {
     num: "03",
-    name: "AI VIDEO PRODUCTION",
-    icon: Video,
+    name: "SEO, AEO AND GEO",
+    icon: Search,
     angle: 30,
     labelPos: "bottom",
-    mobileName: "Video Prod"
+    mobileName: "SEO"
   },
   {
     num: "04",
-    name: "WEB & APP DEVELOPMENT",
+    name: "WEB DEVELOPMENT",
     icon: Layout,
     angle: 90,
     labelPos: "bottom",
-    mobileName: "Web & App"
+    mobileName: "Web"
   },
   {
     num: "05",
-    name: "ORGANIC MARKETING",
-    icon: Search,
+    name: "AI AGENTS",
+    icon: Bot,
     angle: 150,
     labelPos: "bottom",
-    mobileName: "Organic"
+    mobileName: "AI Agents"
   },
   {
     num: "06",
-    name: "EVENTS",
+    name: "EVENT MANAGEMENT",
     icon: Calendar,
     angle: 210,
     labelPos: "bottom",
     mobileName: "Events"
-  }
+  },
+];
+
+const ServiceLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <Link
+    href={href}
+    className="text-primary underline underline-offset-4 decoration-primary/40 hover:decoration-primary"
+  >
+    {children}
+  </Link>
+);
+
+const needs: Array<{ need: string; advice: ReactNode }> = [
+  {
+    need: "We need more leads this quarter.",
+    advice: (
+      <>
+        Start with <ServiceLink href="/services/performance-marketing">performance marketing</ServiceLink>.
+        Add <ServiceLink href="/services/chatgpt-ads">ChatGPT ads</ServiceLink> if your buyers already research in ChatGPT.
+      </>
+    ),
+  },
+  {
+    need: "Our ads are fine but our content is weak.",
+    advice: (
+      <>
+        Start with <ServiceLink href="/services/ai-video-production">AI video production</ServiceLink> and{" "}
+        <ServiceLink href="/services/social-media-management">social media management</ServiceLink>.
+      </>
+    ),
+  },
+  {
+    need: "Nobody finds us on Google or in ChatGPT.",
+    advice: (
+      <>
+        Focus on <ServiceLink href="/services/seo-aeo-geo">SEO, AEO and GEO</ServiceLink>.
+      </>
+    ),
+  },
+  {
+    need: "Our website doesn\u2019t convert.",
+    advice: (
+      <>
+        Look at <ServiceLink href="/services/web-development">web development</ServiceLink>, usually
+        alongside <ServiceLink href="/services/performance-marketing">performance marketing</ServiceLink>.
+      </>
+    ),
+  },
+  {
+    need: "Our sales team can\u2019t keep up with enquiries.",
+    advice: (
+      <>
+        Use an <ServiceLink href="/services/ai-agent-development">AI agent</ServiceLink> to answer and
+        qualify leads, and a <ServiceLink href="/services/custom-software-development">CRM</ServiceLink> to track them.
+      </>
+    ),
+  },
+  {
+    need: "We have a launch or a league coming up.",
+    advice: (
+      <>
+        Start with <ServiceLink href="/services/event-management">event management</ServiceLink> and back it
+        with <ServiceLink href="/services/social-media-management">social media</ServiceLink>.
+      </>
+    ),
+  },
 ];
 
 const HowItConnects = () => {
   const radius = 38;
-  const dotRadius = 26;
 
   return (
     <section className="px-4 sm:px-10 md:px-20 relative bg-forest-green text-left z-10 py-[100px] overflow-hidden">
@@ -93,7 +158,7 @@ const HowItConnects = () => {
           transition={{ delay: 0.1 }}
           className="w-full flex justify-center"
         >
-          <GreenButton>HOW IT ALL CONNECTS</GreenButton>
+          <GreenButton>WHERE TO START</GreenButton>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -102,16 +167,22 @@ const HowItConnects = () => {
 
             {/* Heading */}
             <h2 className="font-dela text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-primary mb-6 uppercase tracking-tight leading-[1.1]">
-              These are not six separate <WavyUnderline>services</WavyUnderline><br />
+              Which service <WavyUnderline>do you need?</WavyUnderline>
             </h2>
             {/* Subtle Divider */}
             <div className="w-12 h-px bg-white/10 mb-8 mx-auto lg:mx-0" />
 
             {/* Body text */}
             <p className="text-base sm:text-lg font-bricolage text-white/70 leading-relaxed mb-6 max-w-xl">
-              They are six parts of one growth system. Strategy informs creative. Creative feeds performance. Performance data shapes SEO. SEO feeds content. Content builds the brand. The brand closes the deal.<br /><br />
-              When one studio runs all of it, nothing gets lost in translation.
+              Start with the business problem you need to solve.
             </p>
+            <ul className="space-y-4 max-w-xl text-left">
+              {needs.map(({ need, advice }) => (
+                <li key={need} className="text-base sm:text-lg font-bricolage text-white/70 leading-relaxed">
+                  <strong className="text-white">&ldquo;{need}&rdquo;</strong> {advice}
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Right Column — Circular Diagram */}
@@ -145,23 +216,6 @@ const HowItConnects = () => {
               <div className="w-[52%] h-[52%] rounded-full border border-dashed border-white/5 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
               {/* Inner circle around center engine */}
               <div className="w-[32%] h-[32%] rounded-full border border-white/10 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
-
-              {/* Dots on Middle Concentric Ring */}
-              {/* {services.map((item, index) => {
-                const angleRad = (item.angle * Math.PI) / 180;
-                const left = 50 + dotRadius * Math.cos(angleRad);
-                const top = 50 + dotRadius * Math.sin(angleRad);
-                return (
-                  <div
-                    key={`dot-${index}`}
-                    className="w-1.5 h-1.5 bg-primary/40 rounded-full absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-                    style={{
-                      left: `${left}%`,
-                      top: `${top}%`,
-                    }}
-                  />
-                );
-              })}*/}
 
               {/* Center Engine Node */}
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30">
@@ -231,7 +285,7 @@ const HowItConnects = () => {
           </div>
         </div>
       </div>
-    </section >
+    </section>
   );
 };
 

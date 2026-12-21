@@ -22,9 +22,9 @@ export const metadata: Metadata = buildMetadata({
     "Call +91 97890 99499, email us or send a message to EyeLevel Growth Studio in Chennai. Or book a free 30-minute call about your marketing or build.",
   keywords: [
     "digital marketing agency contact Chennai",
-    "book marketing diagnostic India",
+    "book a marketing call India",
     "marketing agency Chennai contact",
-    "Eyelevel Growth Studio contact",
+    "EyeLevel Growth Studio contact",
     "hire marketing agency Chennai",
   ],
   image: "https://theeyelevelstudio.com/og/contact-1200x630.png",

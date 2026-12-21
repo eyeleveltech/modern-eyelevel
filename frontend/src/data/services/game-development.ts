@@ -129,6 +129,7 @@ export const gameDevelopmentContent: ServiceLandingContent = {
     heading: "What shapes your quote?",
     intro:
       "Every game is scoped on its own, so we don't publish rate cards. The quote comes down to the art style (2D or 3D), the number of levels, the platforms and features like multiplayer or in-app purchases.",
+    factorsInIntro: true,
     factors: [
       {
         title: "Art style",
@@ -147,6 +148,7 @@ export const gameDevelopmentContent: ServiceLandingContent = {
       "Tell us about the game and we'll send a fixed quote and a production plan.",
     ctaText: "Tell us what you need",
   },
+  faqHeading: "Game development FAQs",
   faqs: [
     {
       question: "How much does it cost to make a game with EyeLevel?",
@@ -180,7 +182,6 @@ export const gameDevelopmentContent: ServiceLandingContent = {
     },
   ],
   form: {
-    budgetOptional: true,
     messagePlaceholder: "Tell us about the game and who it's for...",
     submitLabel: "Tell us what you need",
     leadSource: "service-game-development",

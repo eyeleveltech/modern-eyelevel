@@ -109,7 +109,7 @@ const AboutHero = () => {
             </div>
 
             <div className="relative max-w-7xl mx-auto text-center z-10">
-                <GreenButton>About Eyelevel</GreenButton>
+                <GreenButton>Built from the client side</GreenButton>
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -123,12 +123,12 @@ const AboutHero = () => {
                             animationData={animationData}
                             autoPlay={false}
                             loop
-                            className="absolute -top-[16px] md:-top-[62px] lg:-top-[95px] w-[280px] sm:w-[450px] md:w-[520px] md:-right-[-120px] lg:w-[700px] pointer-events-none"
+                            className="absolute -top-[16px] md:-top-[62px] lg:-top-[95px] w-[280px] sm:w-[450px] md:w-[520px] md:-right-[-120px] lg:right-[250px] lg:w-[700px] pointer-events-none"
                         />
                     )}
 
                     <h1 className="text-3xl md:text-5xl lg:text-6xl font-dela uppercase mt-8 text-primary">
-                        BUILT FROM <WavyUnderline>THE CLIENT</WavyUnderline>
+                        About EyeLevel <WavyUnderline>Growth Studio</WavyUnderline>
                     </h1>
                     
                 </motion.div>

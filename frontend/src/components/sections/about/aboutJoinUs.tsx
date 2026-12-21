@@ -25,12 +25,12 @@ const JoinUs = () => {
             className="text-lg max-w-xl mx-auto mb-10 font-bricolage"
             style={{ color: "rgba(248, 255, 232, 0.7)" }}
           >
-            30 minutes. No pitch deck. We will tell you what we see.
+            30 minutes. No pitch deck. We'll tell you what we see.
           </p>
 
           <Link href="/booking">
             <Button className="group h-12 md:h-14 px-5 md:px-8 text-sm md:text-base font-semibold w-full sm:w-auto">
-              <span>Book a free 30-min diagnostic</span>
+              <span>Book a free 30-minute call</span>
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Button>
           </Link>

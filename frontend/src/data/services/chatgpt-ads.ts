@@ -1,3 +1,4 @@
+import { clientBrands } from "@/data/clientBrands";
 import type { ServiceLandingContent } from "@/types/serviceLanding";
 
 export const chatgptAdsContent: ServiceLandingContent = {
@@ -38,6 +39,15 @@ export const chatgptAdsContent: ServiceLandingContent = {
     ],
     ctaLabel: "Check if ChatGPT ads fit your business",
   },
+  clients: {
+    heading: "Brands we've worked with",
+    brands: [
+      clientBrands.rightHospitals,
+      clientBrands.herWill,
+      clientBrands.vertx,
+      clientBrands.tnpa,
+    ],
+  },
   optionalSections: [
     {
       id: "what-is-a-chatgpt-ad",
@@ -45,6 +55,10 @@ export const chatgptAdsContent: ServiceLandingContent = {
       heading: "What is a ChatGPT ad?",
       intro:
         "A ChatGPT ad is a sponsored card that shows below ChatGPT's answer when your business fits what the person just asked. It carries your brand name, logo, a headline, a short description, images and one link. It's labelled as sponsored and sits apart from the answer.",
+      itemsIntro: "A few things worth knowing:",
+      outro: [
+        "Sources: OpenAI's [ChatGPT Ads FAQ for advertisers](https://help.openai.com/en/articles/20001220-chatgpt-ads-faq-for-advertisers) and [ad policies](https://openai.com/policies/ad-policies/).",
+      ],
       layout: "checklist",
       items: [
         {
@@ -80,6 +94,10 @@ export const chatgptAdsContent: ServiceLandingContent = {
       heading: "Can my business advertise on ChatGPT?",
       intro:
         "Most businesses can, but not all. OpenAI's ad policies block some categories outright and restrict others outside the US.",
+      outro: [
+        "If ChatGPT ads aren't open to your category, we'll say so on the first call. Usually the better move is to get your brand named in ChatGPT's answers through our [AI search (GEO) work](/services/seo-aeo-geo), which isn't an ad and has no category block.",
+        "Source: [OpenAI ad policies](https://openai.com/policies/ad-policies/), updated 9 December 2026.",
+      ],
       layout: "grid",
       items: [
         {
@@ -107,7 +125,7 @@ export const chatgptAdsContent: ServiceLandingContent = {
       {
         title: "Eligibility and policy check",
         description:
-          "We read your category against OpenAI's ad policies before anything else. Some categories are blocked outside the US.",
+          "We read your category against OpenAI's ad policies before anything else. Some categories are blocked outside the US (more on that below).",
         icon: "shield",
       },
       {
@@ -199,6 +217,7 @@ export const chatgptAdsContent: ServiceLandingContent = {
     heading: "What shapes your quote",
     intro:
       "ChatGPT ads run on an auction, so there's no fixed rate card. What you pay depends on your category, how many brands are bidding for the same kind of questions, and how well your ad matches what the person asked.",
+    factorsInIntro: true,
     factors: [
       {
         title: "Category eligibility",
@@ -217,6 +236,7 @@ export const chatgptAdsContent: ServiceLandingContent = {
       "We'd rather understand your business before quoting. Tell us what you sell and who you want to reach, and we'll come back with a plan that covers ad spend, our fee and what the test should prove.",
     ctaText: "Check if ChatGPT ads fit your business",
   },
+  faqHeading: "ChatGPT ads FAQ",
   faqs: [
     {
       question: "What is a ChatGPT ads agency?",
@@ -255,7 +275,6 @@ export const chatgptAdsContent: ServiceLandingContent = {
     },
   ],
   form: {
-    budgetOptional: false,
     messagePlaceholder: "Tell us what you sell and who buys it...",
     submitLabel: "Check if ChatGPT ads fit your business",
     leadSource: "service-chatgpt-ads",

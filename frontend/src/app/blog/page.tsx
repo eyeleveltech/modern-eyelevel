@@ -9,28 +9,27 @@ import {
   resolveMediaUrl,
 } from "@/lib/blogApi";
 import { buildBlogArchiveSchemasFromApi } from "@/lib/blogSchema";
-import { breadcrumbSchema, faqPageSchema } from "@/hooks/schemas";
-import faqs from "@/data/faqs";
+import { breadcrumbSchema } from "@/hooks/schemas";
 
 export const revalidate = 3600;
 
 const BASE_URL = "https://theeyelevelstudio.com";
 
 const BLOG_SEO = {
-  title: "Sports, Healthcare & Education Marketing Blog | Eyelevel",
+  title: "Marketing and Tech Blog | EyeLevel Growth Studio",
   description:
-    "Eyelevel's marketing blog: sports sponsorship, healthcare patient discovery, education admission marketing & growth strategy insights. Subscription free.",
+    "Articles from EyeLevel Growth Studio on AI search and SEO, ads, social media, AI video, websites, apps, AI agents, events and growth strategy.",
   keywords: [
-    "sports marketing blog India",
-    "healthcare marketing insights",
-    "education marketing tips",
+    "marketing blog India",
+    "AI search and SEO articles",
+    "performance marketing articles",
     "digital marketing strategy articles",
     "growth marketing resources",
   ],
   canonical: `${BASE_URL}/blog`,
   url: `${BASE_URL}/blog`,
   heroLabel: "Blog",
-  heroTitle: "Your Go-To Source: Blog Highlights & More",
+  heroTitle: "The EyeLevel Blog",
 };
 
 type PageProps = {
@@ -77,7 +76,6 @@ export default async function BlogPage({ searchParams }: PageProps) {
   const schemas = [
     ...archiveSchemas,
     breadcrumbs,
-    faqPageSchema(faqs["Blog"], { url: BLOG_SEO.url }),
   ];
 
   return (

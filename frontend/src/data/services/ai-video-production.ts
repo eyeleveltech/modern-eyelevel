@@ -1,3 +1,4 @@
+import { clientBrands } from "@/data/clientBrands";
 import type { ServiceLandingContent } from "@/types/serviceLanding";
 
 export const aiVideoProductionContent: ServiceLandingContent = {
@@ -38,6 +39,20 @@ export const aiVideoProductionContent: ServiceLandingContent = {
       "We run ads too, so we write scripts with sales in mind",
     ],
     ctaLabel: "Get a quote for your video",
+    secondaryLink: { label: "Watch our work", href: "/case-studies" },
+  },
+  clients: {
+    heading: "Brands we've made work for",
+    brands: [
+      clientBrands.rightHospitals,
+      clientBrands.herWill,
+      clientBrands.vertx,
+      clientBrands.pickabuuu,
+    ],
+  },
+  mobileBar: {
+    whatsappMessage: "Hi, I'd like a quote for an AI video",
+    ctaLabel: "Get a quote",
   },
   optionalSections: [
     {
@@ -46,6 +61,7 @@ export const aiVideoProductionContent: ServiceLandingContent = {
       heading: "What is AI video production?",
       intro:
         "AI video production uses generative AI tools to create ads and brand films without cameras, sets or film crews. We generate the characters, locations and product shots, animate them, add voiceovers and edit everything into a finished video. AI creates the visuals. Our team makes the creative decisions. At EyeLevel, a strategist writes the script, a director plans each shot and an editor puts the film together. The finished video should sound like your brand, not like a demo of an AI tool.",
+      itemsIntro: "What changes for you:",
       layout: "checklist",
       items: [
         {
@@ -60,6 +76,46 @@ export const aiVideoProductionContent: ServiceLandingContent = {
           title: "Test more hooks",
           description:
             "Test five or ten versions of a hook for much less than organising five or ten shoots",
+        },
+      ],
+    },
+    {
+      id: "included-in-every-ai-video",
+      placement: "after-deliverables",
+      heading: "What's included in every AI video project",
+      layout: "checklist",
+      items: [
+        {
+          description:
+            "A script written for the platform your video will run on",
+        },
+        {
+          description:
+            "A frame-by-frame storyboard for your approval before rendering",
+        },
+        {
+          description:
+            "Consistent characters and product look across every scene",
+        },
+        {
+          description:
+            "Music and AI or human voiceovers in English, Tamil and Hindi",
+        },
+        {
+          description:
+            "Editing, captions and sound design handled by an editor",
+        },
+        {
+          description:
+            "Final video files in 9:16, 1:1 and 16:9",
+        },
+        {
+          description:
+            "Two rounds of revisions",
+        },
+        {
+          description:
+            "Full commercial rights to the final video",
         },
       ],
     },
@@ -90,7 +146,7 @@ export const aiVideoProductionContent: ServiceLandingContent = {
     },
   ],
   deliverables: {
-    heading: "What's included in every AI video project",
+    heading: "AI videos we make",
     items: [
       {
         title: "AI ad films",
@@ -126,18 +182,6 @@ export const aiVideoProductionContent: ServiceLandingContent = {
         title: "Monthly Reels",
         description: "A set of Reels, Shorts and Stories built around your content calendar.",
         icon: "calendar",
-      },
-      {
-        title: "Script, storyboard & edit",
-        description:
-          "A script written for the platform your video will run on, a frame-by-frame storyboard for your approval before rendering, consistent characters and product look across every scene, and editing, captions and sound design handled by an editor.",
-        icon: "check",
-      },
-      {
-        title: "Formats & rights",
-        description:
-          "Final video files in 9:16, 1:1 and 16:9, with full commercial rights to the final video.",
-        icon: "shield",
       },
     ],
   },
@@ -197,6 +241,7 @@ export const aiVideoProductionContent: ServiceLandingContent = {
       "Tell us about your product and where you plan to run the ad. We'll work out a quote for you.",
     ctaText: "Get a quote for your video",
   },
+  faqHeading: "AI video production FAQs",
   faqs: [
     {
       question: "What does an AI video production agency do?",
@@ -221,16 +266,25 @@ export const aiVideoProductionContent: ServiceLandingContent = {
     {
       question: "Do AI videos need to be labelled on YouTube and Meta?",
       answer:
-        "Yes, AI videos need a label when they show realistic people, places or events that didn't happen. YouTube requires creators to disclose realistic AI-generated content (see YouTube's policy), and Meta applies AI labels in some cases. At EyeLevel, we handle the disclosure settings when we hand over your videos or run your ads.",
+        "Yes, AI videos need a label when they show realistic people, places or events that didn't happen. YouTube requires creators to disclose realistic AI-generated content (see [YouTube's policy](https://support.google.com/youtube/answer/14328491)), and Meta applies AI labels in some cases. At EyeLevel, we handle the disclosure settings when we hand over your videos or run your ads.",
     },
     {
       question: "Who owns an AI video made by EyeLevel?",
       answer:
         "You own the AI video EyeLevel creates for your brand once the project is paid for. You get full commercial rights to the finished video, along with the script and the assets we create for it. We only feature your video in our portfolio if you give us permission.",
     },
+    {
+      question: "Can you make AI videos in Tamil, Hindi and other languages?",
+      answer:
+        "Yes, EyeLevel makes AI videos with voiceovers and on-screen text in English, Tamil and Hindi. We can create regional versions from the same master film, changing the voiceover and text for each language. This is often the cheapest way to run the same ad across different states.",
+    },
+    {
+      question: "Which AI tools do you use?",
+      answer:
+        "We use Google Veo, Kling, Seedance, Higgsfield, ElevenLabs and ChatGPT image generation, picking whichever suits each shot. The tools keep changing. Our process for scripting, storyboarding and editing doesn't, and that's how we keep results consistent.",
+    },
   ],
   form: {
-    budgetOptional: false,
     messagePlaceholder: "Share your product details and where the ad will run...",
     submitLabel: "Get a quote for your video",
     leadSource: "service-ai-video-production",
@@ -238,6 +292,6 @@ export const aiVideoProductionContent: ServiceLandingContent = {
   finalCta: {
     heading: "Tell us what you're selling",
     description:
-      "Share your product details and tell us where the ad will run. We'll get back to you with a creative idea and a quote. Prefer WhatsApp? Message us on +91 97890 99499 or book a free 30-minute call.",
+      "Share your product details and tell us where the ad will run. We'll get back to you with a creative idea and a quote. Prefer WhatsApp? Message us on [+91 97890 99499](https://wa.me/919789099499) or [book a free 30-minute call](/booking).",
   },
 };

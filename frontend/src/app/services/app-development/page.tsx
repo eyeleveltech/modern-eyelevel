@@ -84,7 +84,7 @@ export default function AppDevelopmentPage() {
                 ["Code shared with a React or Next.js website", "React Native"],
                 ["Backend, logins and data", "Firebase, Supabase or Node.js"],
               ]}
-              footerNote="In India, Android ran on 94.75% of mobile devices in November 2026, against 5.2% for iOS (StatCounter). That's why many Indian brands launch on Android first. If you sell to premium customers or overseas, plan for iOS from the start."
+              footerNote="In India, Android ran on 94.75% of mobile devices in November 2026, against 5.2% for iOS ([StatCounter](https://gs.statcounter.com/os-market-share/mobile/india)). That's why many Indian brands launch on Android first. If you sell to premium customers or overseas, plan for iOS from the start."
             />
           ),
           "after-quote-factors": (

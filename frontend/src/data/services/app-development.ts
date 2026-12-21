@@ -1,3 +1,4 @@
+import { clientBrands } from "@/data/clientBrands";
 import type { ServiceLandingContent } from "@/types/serviceLanding";
 
 export const appDevelopmentContent: ServiceLandingContent = {
@@ -32,6 +33,17 @@ export const appDevelopmentContent: ServiceLandingContent = {
     directAnswer:
       "EyeLevel Growth Studio builds Android and iOS apps from our Chennai studio. We design your app, build it in Flutter, React Native or native Kotlin and Swift, and publish it on Google Play and the App Store. Getting downloads is where most apps get stuck, so our ads team runs install campaigns after launch.",
     ctaLabel: "Tell us what you need",
+  },
+  clients: {
+    heading: "Clients we've worked with",
+    brands: [
+      clientBrands.rightHospitals,
+      clientBrands.herWill,
+      clientBrands.vertx,
+      clientBrands.vilaasa,
+      clientBrands.tnpa,
+      clientBrands.daOne,
+    ],
   },
   deliverables: {
     heading: "What do you get with an EyeLevel app?",
@@ -70,6 +82,11 @@ export const appDevelopmentContent: ServiceLandingContent = {
         title: "Analytics and crash reports",
         description: "Firebase analytics and crash reports from the first build.",
         icon: "bar-chart",
+      },
+      {
+        title: "Monthly support",
+        description: "Monthly support for OS updates, fixes and new features.",
+        icon: "zap",
       },
     ],
   },
@@ -126,6 +143,7 @@ export const appDevelopmentContent: ServiceLandingContent = {
     heading: "What shapes your quote?",
     intro:
       "Every app is scoped on its own, so we don't publish rate cards. The quote comes down to the number of screens, which platforms you launch on, the features (logins, payments, maps, chat) and the backend.",
+    factorsInIntro: true,
     factors: [
       {
         title: "Number of screens",
@@ -144,6 +162,7 @@ export const appDevelopmentContent: ServiceLandingContent = {
       "Tell us the idea and we'll send a fixed quote and a release plan. The Google Play and Apple developer accounts are opened in your company's name, so the listings belong to you.",
     ctaText: "Tell us what you need",
   },
+  faqHeading: "App development FAQs",
   faqs: [
     {
       question: "How much does app development cost with EyeLevel?",
@@ -171,13 +190,17 @@ export const appDevelopmentContent: ServiceLandingContent = {
         "Yes, we can build an app on top of your existing website or Shopify store. EyeLevel connects the app to your store or backend, so products, prices, orders and customer accounts stay in sync. Shoppers get push notifications, saved carts and faster checkout, and you manage everything from the dashboard you already use.",
     },
     {
+      question: "Do you maintain the app after launch?",
+      answer:
+        "Yes, we offer monthly app support after launch. Android and iOS release new versions regularly, and store rules change with them. EyeLevel's monthly support covers OS updates, bug fixes, crash monitoring and small features, so the app keeps working and stays listed.",
+    },
+    {
       question: "Who owns the app and the source code?",
       answer:
         "Your business owns the app and its source code, along with the design files, store accounts and user data. EyeLevel hands over the code repository and all logins at launch.",
     },
   ],
   form: {
-    budgetOptional: true,
     messagePlaceholder: "Send us the idea in a few lines...",
     submitLabel: "Tell us what you need",
     leadSource: "service-app-development",
@@ -196,5 +219,6 @@ export const appDevelopmentContent: ServiceLandingContent = {
     heading: "Have an app idea? Let's scope it.",
     description:
       "Send us the idea in a few lines. We'll get back to you with a few questions and next steps.",
+    founderLine: "We'd rather talk you out of an app than build one nobody opens.",
   },
 };

@@ -1,3 +1,4 @@
+import { clientBrands } from "@/data/clientBrands";
 import type { ServiceLandingContent } from "@/types/serviceLanding";
 
 export const webDevelopmentContent: ServiceLandingContent = {
@@ -31,8 +32,17 @@ export const webDevelopmentContent: ServiceLandingContent = {
   hero: {
     heading: "Website development company in Chennai",
     directAnswer:
-      "EyeLevel Growth Studio is a website development company in Chennai. We build Shopify stores, Next.js and React websites, and WordPress sites for brands in India and the UAE. We also run your ads and SEO, so the site is built to bring in leads from the start.",
+      "EyeLevel Growth Studio is a website development company in Chennai. We build Shopify stores, Next.js and React websites, and WordPress sites for brands in India and the UAE. We also run your ads and SEO, so the site is built to bring in leads from the start. We built VERTX's website too.",
     ctaLabel: "Tell us what you need",
+  },
+  clients: {
+    heading: "Clients we've built for",
+    brands: [
+      clientBrands.vertx,
+      clientBrands.vilaasa,
+      clientBrands.herWill,
+      clientBrands.rightHospitals,
+    ],
   },
   deliverables: {
     heading: "What do you get with an EyeLevel website?",
@@ -73,6 +83,12 @@ export const webDevelopmentContent: ServiceLandingContent = {
           "GA4, Google Tag Manager, Meta Pixel, schema markup and a sitemap, set up before launch.",
         icon: "bar-chart",
       },
+      {
+        title: "Monthly care",
+        description:
+          "Monthly care if you want it: updates, backups, uptime checks and small edits.",
+        icon: "check",
+      },
     ],
   },
   process: {
@@ -104,6 +120,24 @@ export const webDevelopmentContent: ServiceLandingContent = {
   },
   optionalSections: [
     {
+      id: "sites-we-built",
+      placement: "after-process",
+      heading: "Sites we built",
+      layout: "split",
+      items: [
+        {
+          title: "VERTX",
+          description:
+            "VERTX runs drone light shows in the UAE. We built their website, set up SEO and their Google Business Profile, and run their ads. The website, the search listing and the ads all send people to one enquiry form.",
+        },
+        {
+          title: "Vilaasa Estates",
+          description:
+            "A luxury real estate website for Dubai and India, with live listings, prices in three currencies, OTP-verified enquiries and online site visit booking. [See the case study.](/case-studies/vilaasa-estates)",
+        },
+      ],
+    },
+    {
       id: "why-build-with-eyelevel",
       placement: "after-quote-factors",
       heading: "Why build with EyeLevel?",
@@ -131,6 +165,7 @@ export const webDevelopmentContent: ServiceLandingContent = {
     heading: "What shapes your quote?",
     intro:
       "Every site we build is scoped to the business, so we don't publish rate cards. The quote comes down to how many pages and products you have, which platform fits, and what it needs to connect to: payments, shipping, CRM or WhatsApp.",
+    factorsInIntro: true,
     factors: [
       {
         title: "Pages and products",
@@ -149,6 +184,7 @@ export const webDevelopmentContent: ServiceLandingContent = {
       "Tell us what you need and we'll come back with a fixed quote and a launch plan. No hourly billing.",
     ctaText: "Tell us what you need",
   },
+  faqHeading: "Website development FAQs",
   faqs: [
     {
       question: "How much does a website cost with EyeLevel?",
@@ -176,13 +212,17 @@ export const webDevelopmentContent: ServiceLandingContent = {
         "Yes, your business owns it: the code, design files, domain and hosting accounts. EyeLevel sets them up in your name and hands over every login at launch. If you move to another team later, nothing is locked.",
     },
     {
+      question: "Do you offer website maintenance after launch?",
+      answer:
+        "Yes, we offer monthly care after launch. EyeLevel's care plans cover plugin and theme updates, backups, security checks, uptime alerts and small content changes. If you'd rather call us only when something comes up, that works too.",
+    },
+    {
       question: "Do you build websites for businesses outside Chennai?",
       answer:
-        "Yes, we build websites for businesses well outside Chennai. EyeLevel is based in Chennai and works with brands across India and the UAE. Calls happen on Google Meet and updates on WhatsApp, so location doesn't slow the project down.",
+        "Yes, we build websites for businesses well outside Chennai. EyeLevel is based in Chennai and works with brands across India and the UAE, including VERTX. Calls happen on Google Meet and updates on WhatsApp, so location doesn't slow the project down.",
     },
   ],
   form: {
-    budgetOptional: true,
     messagePlaceholder: "Tell us what you're planning to build and what's not working on your site today...",
     submitLabel: "Tell us what you need",
     leadSource: "service-web-development",
@@ -201,5 +241,7 @@ export const webDevelopmentContent: ServiceLandingContent = {
     heading: "Ready to fix your website?",
     description:
       "Tell us what you're planning to build and what's not working on your site today. We'll get back to you with a few questions and next steps.",
+    founderLine:
+      "I spent 15 years on the client side managing agencies. The website was always the thing nobody owned. Here, we do.",
   },
 };

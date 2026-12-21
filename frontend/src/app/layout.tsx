@@ -5,9 +5,9 @@ import { Providers } from "@/components/Providers";
 import "@/index.css";
 
 export const metadata: Metadata = {
-  title: "The Eyelevel Studio",
-  authors: [{ name: "Eyelevel Growth Studio" }],
-  publisher: "Eyelevel Growth Studio",
+  title: "The EyeLevel Studio",
+  authors: [{ name: "EyeLevel Growth Studio" }],
+  publisher: "EyeLevel Growth Studio",
   manifest: "/site.webmanifest",
   icons: {
     icon: [

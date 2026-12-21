@@ -7,8 +7,8 @@ import { buildMetadata } from "@/lib/seo";
 import { isRecruitmentEnabledServer } from "@/lib/recruitmentApi";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Apply for Careers | Eyelevel Growth Studio",
-  description: "Submit your application to join Eyelevel Growth Studio team.",
+  title: "Apply for Careers | EyeLevel Growth Studio",
+  description: "Send a general application to EyeLevel Growth Studio in Chennai, or apply for an open role.",
   keywords: [
     "apply for marketing job",
     "career application",
@@ -28,8 +28,8 @@ export default function ApplyPage() {
       <SiteEntitySchema />
       <JsonLd
         url="https://theeyelevelstudio.com/apply"
-        title="Apply for Careers | Eyelevel Growth Studio"
-        description="Submit your application to join Eyelevel Growth Studio team."
+        title="Apply for Careers | EyeLevel Growth Studio"
+        description="Send a general application to EyeLevel Growth Studio in Chennai, or apply for an open role."
       />
       <Suspense fallback={<div className="min-h-screen bg-secondary" />}>
         <ApplyClient recruitmentEnabled={recruitmentEnabled} />

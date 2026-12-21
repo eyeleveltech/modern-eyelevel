@@ -1,60 +1,57 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { Button } from "@/components/ui/button";
 
 const CTABand = () => {
   return (
-    <section className="px-4 bg-secondary relative overflow-hidden py-[100px]">
-      <div className="max-w-5xl mx-auto text-center relative z-10">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-3xl md:text-4xl lg:text-5xl font-dela text-primary mb-6 leading-tight uppercase w-full"
-        >
-          What is actually stopping your <WavyUnderline className="text-white">marketing </WavyUnderline> from working?
-        </motion.h2>
+    <section className="relative bg-primary px-4 py-16 text-forest-deep md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+        <h2 className="text-balance font-dela text-[1.9rem] uppercase leading-[1.08] sm:text-4xl md:text-5xl lg:col-span-7">
+          What&rsquo;s stopping your{" "}
+          <WavyUnderline color="hsl(var(--forest-deep))">marketing</WavyUnderline>{" "}
+          from working?
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-          className="text-white/80 font-bricolage text-lg md:text-xl mb-8 max-w-2xl mx-auto"
-        >
-          30 minutes. No pitch deck. We'll tell you what we see in your marketing. If we're not the right team for you, we'll say so upfront.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-col items-center gap-4"
-        >
-          <Button
-            asChild
-            size="lg"
-            className="group px-5 sm:px-10 py-4 mt-5 text-sm md:text-lg w-full sm:w-auto"
-          >
-            <Link href="/booking">
-              Book a free 30-minute call
-              <ArrowRight className="ml-3 w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
-            </Link>
-          </Button>
-
-          <p className="font-bricolage text-white/80 mt-4 font-medium text-lg">
-            Or email <a href="mailto:hello@eyelevelstudio.in" className="underline hover:text-primary transition-colors">hello@eyelevelstudio.in</a>
+        <div className="lg:col-span-5">
+          <p className="max-w-[50ch] font-bricolage text-lg font-medium leading-relaxed md:text-xl md:leading-relaxed">
+            30 minutes. No pitch deck. We&rsquo;ll tell you what we see in your
+            marketing. If we&rsquo;re not the right team for you, we&rsquo;ll say
+            so upfront.
           </p>
-        </motion.div>
+          <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <Button asChild size="lg" className="group bg-white">
+              <Link href="/booking">
+                Book a free 30-minute call
+                <ArrowRight className="ml-2 h-5 w-5 motion-safe:transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-forest-deep text-forest-deep hover:bg-forest-deep hover:text-primary"
+            >
+              <a
+                href="https://wa.me/919789099499"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp us
+              </a>
+            </Button>
+          </div>
+          <p className="mt-6 font-bricolage text-base font-medium md:text-lg">
+            Or email{" "}
+            <a
+              href="mailto:hello@eyelevelstudio.in"
+              className="font-semibold underline underline-offset-4 hover:text-forest-deep/70"
+            >
+              hello@eyelevelstudio.in
+            </a>
+          </p>
+        </div>
       </div>
-
-      {/* Decorative background elements */}
-      {/* <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-black/10 rounded-full blur-[100px] translate-y-1/3 -translate-x-1/3 pointer-events-none" /> */}
     </section>
   );
 };

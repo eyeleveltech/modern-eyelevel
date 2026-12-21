@@ -12,12 +12,13 @@ import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
 import { Star18 } from "@/components/shared/Star18";
 import { CardsParallax } from "@/components/shared/CardsParallax";
-import realestateImg from "@/assets/pages/homepage/realestate.webp";
-import healthcareImg from "@/assets/pages/homepage/healthcare.webp";
-import automotiveImg from "@/assets/pages/homepage/automotive.webp";
-import itsaasImg from "@/assets/pages/homepage/ITSAAS.webp";
-import b2bImg from "@/assets/pages/homepage/manufacturingb2b.webp";
 
+import leaguesImg from "@/assets/pages/industries/pickleball.webp";
+import corporateImg from "@/assets/pages/services/meeting.webp";
+import launchesImg from "@/assets/pages/services/content-production-3.webp";
+import conferencesImg from "@/assets/content/works/galleries/b2b/b2b-gallery-2.jpg";
+import meetupsImg from "@/assets/content/works/galleries/b2b/b2b-gallery-1.jpg";
+import campusImg from "@/assets/content/works/galleries/education/edu-gallery-1.jpg";
 
 interface iCardItem {
   title: string;
@@ -30,34 +31,61 @@ interface iCardItem {
 }
 
 const parallaxItems: iCardItem[] = [
-    {
-      title: "Real Estate",
-      description: "Qualified site visit bookings and developer branding.",
-      tag: "Real Estate",
-      src: realestateImg,
-      link: "#",
-      color: "#1a2f28",
-      textColor: "#F8FFE8",
-    },
-    {
-      title: "IT / SaaS",
-      description: "B2B thought leadership, founder branding, and product updates.",
-      tag: "IT/SaaS",
-      src: itsaasImg,
-      link: "#",
-      color: "#2a4f44",
-      textColor: "#F8FFE8",
-    },
-    {
-      title: "Healthcare",
-      description: "Patient calls, doctor-led content, and trust-building feeds.",
-      tag: "Healthcare",
-      src: healthcareImg,
-      link: "#",
-      color: "#1a2f28",
-      textColor: "#F8FFE8",
-    },
-  ];
+  {
+    title: "Sports leagues and tournaments",
+    description: "Team auctions, fixtures, venue management, live production and fan content. We ran TNPPL Season 2, a 12-team pickleball league at Express Avenue Mall, from start to finish.",
+    tag: "Sports leagues and tournaments",
+    src: leaguesImg,
+    link: "#",
+    color: "#1a2f28",
+    textColor: "#F8FFE8",
+  },
+  {
+    title: "Corporate events",
+    description: "Annual days, offsites, award nights, dealer and partner meets.",
+    tag: "Corporate events",
+    src: corporateImg,
+    link: "#",
+    color: "#2a4f44",
+    textColor: "#F8FFE8",
+  },
+  {
+    title: "Product and brand launches",
+    description: "We look at a launch as a marketing campaign with a live event at its centre. Our team plans both.",
+    tag: "Product and brand launches",
+    src: launchesImg,
+    link: "#",
+    color: "#1a2f28",
+    textColor: "#F8FFE8",
+  },
+  {
+    title: "Conferences and summits",
+    description: "Speakers, agendas, registrations, badges, sponsor booths and recap content.",
+    tag: "Conferences and summits",
+    src: conferencesImg,
+    link: "#",
+    color: "#2a4f44",
+    textColor: "#F8FFE8",
+  },
+  {
+    title: "Community meetups",
+    description: "Smaller, carefully planned evenings for founders, clients or professional communities. Good guests, good conversations, no fuss.",
+    tag: "Community meetups",
+    src: meetupsImg,
+    link: "#",
+    color: "#1a2f28",
+    textColor: "#F8FFE8",
+  },
+  {
+    title: "Campus and institutional events",
+    description: "College fests, convocations and open days.",
+    tag: "Campus and institutional events",
+    src: campusImg,
+    link: "#",
+    color: "#2a4f44",
+    textColor: "#F8FFE8",
+  },
+];
 
 export const IndustriesSection = () => {
   const scrollAnimProps = {
@@ -69,8 +97,8 @@ export const IndustriesSection = () => {
 
   return (
     <>
-    {/* Section 5 — Industry verticals */}
-      <section className="px-4 bg-secondary relative z-10 py-[100px]">
+    {/* Section 5: stacked cards */}
+      <section id="events-we-run" className="scroll-mt-20 px-4 bg-secondary relative z-10 py-[100px]">
         <div className="max-w-5xl mx-auto text-center flex flex-col items-center">
 
 
@@ -78,7 +106,7 @@ export const IndustriesSection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-12"
           >
-            Industries <WavyUnderline className="text-white">We work in</WavyUnderline>
+            Events <WavyUnderline className="text-white">we run</WavyUnderline>
           </motion.h2>
 
           <div className="w-full">

@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
-import FAQSection from "@/components/sections/shared/FAQSection";
 import type {
   ServiceLandingContent,
   ServiceOptionalSectionPlacement,
 } from "@/types/serviceLanding";
-import { ServiceAuthorBar } from "./ServiceAuthorBar";
 import { ServiceCampaignShell } from "./ServiceCampaignShell";
+import { ServiceClientStrip } from "./ServiceClientStrip";
 import { ServiceDeliverablesSection } from "./ServiceDeliverablesSection";
+import { ServiceFaqSection } from "./ServiceFaqSection";
 import { ServiceFinalCTA } from "./ServiceFinalCTA";
 import { ServiceHeroSection } from "./ServiceHeroSection";
 import { ServiceLeadForm } from "./ServiceLeadForm";
@@ -80,6 +80,8 @@ export function ServiceLandingTemplate({
           heroFormSlot={resolvedHeroForm}
         />
 
+        <ServiceClientStrip clients={content.clients} />
+
         {renderPlacementSlot("after-hero")}
 
         <ServiceDeliverablesSection deliverables={content.deliverables} />
@@ -98,11 +100,7 @@ export function ServiceLandingTemplate({
 
         {renderPlacementSlot("after-quote-factors")}
 
-        {content.faqs.length > 0 && (
-          <div id="service-faqs">
-            <FAQSection faqs={content.faqs} bgClass="bg-background" />
-          </div>
-        )}
+        <ServiceFaqSection faqs={content.faqs} heading={content.faqHeading} />
 
         <ServiceFinalCTA
           identity={content.identity}
@@ -112,11 +110,12 @@ export function ServiceLandingTemplate({
           copySlot={finalCtaCopySlot}
           finalFormSlot={resolvedFinalForm}
         />
-
-        <ServiceAuthorBar author={content.author} />
       </main>
 
-      <ServiceMobileConversionBar serviceName={content.identity.name} />
+      <ServiceMobileConversionBar
+        serviceName={content.identity.name}
+        content={content.mobileBar}
+      />
     </ServiceCampaignShell>
   );
 }

@@ -86,6 +86,19 @@ export default function SeoAeoGeoPage() {
               ]}
             />
           ),
+          "after-proof": (
+            <ServiceNarrativeSection
+              blocks={[
+                {
+                  id: "vertx-found-online",
+                  heading: "How we got VERTX found online",
+                  paragraphs: [
+                    "VERTX runs drone light shows in the UAE. We built their website, set up SEO and their Google Business Profile, and ran their ads, so people searching for drone shows in the UAE find VERTX on Google and on Maps.",
+                  ],
+                },
+              ]}
+            />
+          ),
           "after-process": (
             <ServiceNarrativeSection
               blocks={[
@@ -94,7 +107,7 @@ export default function SeoAeoGeoPage() {
                   heading: "How do you know if ChatGPT and Google AI mention you?",
                   paragraphs: [
                     "The same way you track rankings: a fixed list of questions, checked every month. We take the real questions your buyers ask, run them through ChatGPT, Gemini, Perplexity and Google AI Overviews, and record which businesses get named and linked.",
-                    "We add the platforms' own data where it exists. Bing Webmaster Tools now shows how often Copilot and Bing AI answers cite your pages (Bing's announcement). GA4 shows the visits that come from chatgpt.com, perplexity.ai and gemini.google.com, and your form tells us which of those visits turned into leads.",
+                    "We add the platforms' own data where it exists. Bing Webmaster Tools now shows how often Copilot and Bing AI answers cite your pages ([Bing's announcement](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview)). GA4 shows the visits that come from chatgpt.com, perplexity.ai and gemini.google.com, and your form tells us which of those visits turned into leads.",
                   ],
                 },
               ]}

@@ -27,7 +27,7 @@ const WhyEyeLevelExists = () => {
           </div>
 
           <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela uppercase text-center text-primary">
-            Why <WavyUnderline>Eyelevel</WavyUnderline> Exists
+            Why does <WavyUnderline>EyeLevel</WavyUnderline> exist?
           </h2>
         </motion.div>
 
@@ -53,10 +53,9 @@ const WhyEyeLevelExists = () => {
                 </div>
 
                 <p className="text-sm lg:text-lg leading-relaxed font-bricolage font-light" style={{ color: "rgba(248, 255, 232, 0.8)" }}>
-                  For 15 years, our co-founder sat on the other side of the table. He was
-                  the marketing head agencies pitched to. The person deciding which
-                  agency got the budget, which strategy got approved, and which agency
-                  got fired.
+                  For 15 years, our co-founder was the client. He was the marketing head
+                  agencies came to with their pitches. He decided who got the budget,
+                  which plans got approved and which agency got fired.
                 </p>
 
                 {/* Divider line */}
@@ -80,9 +79,9 @@ const WhyEyeLevelExists = () => {
                 </div>
 
                 <p className="text-sm md:text-lg leading-relaxed font-bricolage font-light" style={{ color: "rgba(248, 255, 232, 0.8)" }}>
-                  He saw the same pattern everywhere. Agencies built to bill, not to
-                  grow. Retainers that padded. Reports that obscured. That is not a few
-                  bad agencies. That is how the industry is structured.
+                  He saw the same thing again and again. Agencies built to bill, not to
+                  grow the client. Retainers that kept going whether or not anything
+                  moved. Reports that hid more than they showed.
                 </p>
 
                 {/* Divider line */}
@@ -106,9 +105,9 @@ const WhyEyeLevelExists = () => {
                 </div>
 
                 <p className="text-sm md:text-lg leading-relaxed font-bricolage font-light" style={{ color: "rgba(248, 255, 232, 0.8)" }}>
-                  Eyelevel answers one question. What would the agency look like if it
-                  were built by the client, for the client? Marketing as a growth
-                  engine, not a cost center.
+                  EyeLevel started with one question. What would an agency look like if
+                  the client built it? The answer: one team that owns the plan and the
+                  work, and gets judged on leads and sales.
                 </p>
               </motion.div>
             </div>
@@ -166,7 +165,7 @@ const WhyEyeLevelExists = () => {
                 {/* Card footer */}
                 <div className="flex items-center gap-2">
                   <span className="text-primary/60 text-xs font-semibold tracking-widest uppercase font-bricolage">
-                    - Eyelevel growth STUDIO
+                    EyeLevel Growth Studio
                   </span>
                 </div>
               </div>

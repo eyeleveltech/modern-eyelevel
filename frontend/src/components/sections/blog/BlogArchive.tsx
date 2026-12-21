@@ -20,8 +20,6 @@ import {
   formatBlogDate,
   subscribeNewsletter,
 } from "@/lib/blogApi";
-import faqs from "@/data/faqs";
-import FAQSection from "@/components/sections/shared/FAQSection";
 
 type BlogArchiveProps = {
   heroLabel: string;
@@ -437,8 +435,6 @@ const BlogArchive = ({
         </div>
       </section>
 
-      {/* faqs */}
-      <FAQSection faqs={faqs["Blog"]} />
       <section className="px-4 bg-forest-deep py-[100px]">
         <div className="max-w-3xl mx-auto text-center">
           <motion.h2

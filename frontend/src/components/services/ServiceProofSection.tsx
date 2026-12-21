@@ -77,7 +77,7 @@ export function ServiceProofSection({ proof }: ServiceProofSectionProps) {
                 </dd>
                 {(item.clientName || item.context) && (
                   <p className="mt-3 font-bricolage text-sm text-foreground/75">
-                    {[item.clientName, item.context].filter(Boolean).join(" — ")}
+                    {[item.clientName, item.context].filter(Boolean).join(" · ")}
                   </p>
                 )}
               </div>

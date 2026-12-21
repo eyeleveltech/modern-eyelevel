@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,7 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import { captureAttribution, emptyAttribution } from "@/lib/attribution";
 import {
   ATTRIBUTION_FIELDS,
-  createServiceLeadSchema,
+  serverServiceLeadSchema,
   type ServiceLeadPayload,
 } from "@/lib/leadValidation";
 import { trackServiceLeadGenerated } from "@/lib/tracking";
@@ -49,7 +49,7 @@ export function ServiceLeadForm({
   idPrefix,
   serviceSlug,
   config,
-  heading = "Request Your Scope & Timeline",
+  heading = "Tell us what you need",
   showNeedQuestion = false,
 }: ServiceLeadFormProps) {
   const router = useRouter();
@@ -58,16 +58,6 @@ export function ServiceLeadForm({
   const hasSubmittedSuccessRef = useRef(false);
   const [loadedAt] = useState<number>(() => Date.now());
 
-  const hasBudgetOptions = Boolean(
-    config.budgetOptions && config.budgetOptions.length > 0,
-  );
-  const requireBudget = !config.budgetOptional && hasBudgetOptions;
-
-  const schema = useMemo(
-    () => createServiceLeadSchema({ requireBudget }),
-    [requireBudget],
-  );
-
   const {
     register,
     control,
@@ -75,18 +65,16 @@ export function ServiceLeadForm({
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<ServiceLeadPayload>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(serverServiceLeadSchema),
     defaultValues: {
       name: "",
       phone: "",
       email: "",
       company: "",
-      budgetRange: "",
       needSelection: "",
       message: "",
       serviceSlug,
       leadSource: config.leadSource,
-      budgetOptional: config.budgetOptional,
       campaignMode: false,
       eventId: "",
       honeypot: "",
@@ -114,7 +102,6 @@ export function ServiceLeadForm({
       ...values,
       serviceSlug,
       leadSource: config.leadSource,
-      budgetOptional: config.budgetOptional,
       campaignMode,
       eventId,
       formLoadedAt: loadedAt,
@@ -148,7 +135,6 @@ export function ServiceLeadForm({
         serviceSlug,
         leadSource: config.leadSource,
         campaignMode,
-        hasBudget: Boolean(values.budgetRange?.trim()),
       });
 
       router.push("/thank-you?type=contact");
@@ -163,8 +149,6 @@ export function ServiceLeadForm({
       });
     }
   };
-
-  const budgetFieldId = `${idPrefix}-lead-budget`;
 
   return (
     <form
@@ -328,61 +312,6 @@ export function ServiceLeadForm({
 
       <div>
         <Label
-          htmlFor={budgetFieldId}
-          className="text-xs font-medium text-white/90 sm:text-sm"
-        >
-          Budget Range{" "}
-          {requireBudget ? (
-            "*"
-          ) : (
-            <span className="text-white/50">(Optional)</span>
-          )}
-        </Label>
-
-        {hasBudgetOptions ? (
-          <Controller
-            name="budgetRange"
-            control={control}
-            render={({ field }) => (
-              <Select
-                value={field.value || ""}
-                onValueChange={field.onChange}
-              >
-                <SelectTrigger
-                  id={budgetFieldId}
-                  className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white focus:ring-primary"
-                >
-                  <SelectValue placeholder="Select an approximate range" />
-                </SelectTrigger>
-                <SelectContent className="border-primary/20 bg-forest-deep text-foreground">
-                  {config.budgetOptions!.map((option) => (
-                    <SelectItem key={option} value={option}>
-                      {option}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-          />
-        ) : (
-          <Input
-            id={budgetFieldId}
-            type="text"
-            placeholder="Optional — share approximate budget if decided"
-            className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary"
-            {...register("budgetRange")}
-          />
-        )}
-
-        {errors.budgetRange && (
-          <p className="mt-1 text-xs text-red-400">
-            {errors.budgetRange.message}
-          </p>
-        )}
-      </div>
-
-      <div>
-        <Label
           htmlFor={`${idPrefix}-lead-message`}
           className="text-xs font-medium text-white/90 sm:text-sm"
         >
@@ -404,7 +333,7 @@ export function ServiceLeadForm({
         type="submit"
         size="lg"
         disabled={isSubmitting}
-        className="group flex h-12 w-full items-center justify-center gap-2.5 whitespace-normal rounded-full border-[3px] border-[#0a0a0a] text-base font-semibold text-forest-dark shadow-[4px_4px_0px_#0a0a0a] transition-all hover:translate-y-0.5 hover:shadow-none"
+        className="group flex h-auto min-h-12 w-full items-center justify-center gap-2.5 whitespace-normal rounded-full py-2 leading-tight border-[3px] border-[#0a0a0a] text-base font-semibold text-forest-dark shadow-[4px_4px_0px_#0a0a0a] transition-all hover:translate-y-0.5 hover:shadow-none"
       >
         {isSubmitting ? "Submitting..." : config.submitLabel}
         {!isSubmitting && (
@@ -414,7 +343,7 @@ export function ServiceLeadForm({
 
       <div className="flex items-center justify-center gap-2 pt-1 text-center text-xs text-white/60">
         <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
-        <span>Share your scope and we will follow up promptly.</span>
+        <span>We read every message. If it’s urgent, call +91 97890 99499.</span>
       </div>
     </form>
   );

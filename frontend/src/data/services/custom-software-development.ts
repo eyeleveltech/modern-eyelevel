@@ -35,9 +35,10 @@ export const customSoftwareDevelopmentContent: ServiceLandingContent = {
     highlights: [
       "A clear quote before we write a line of code",
       "Regular demos, so you see the software take shape",
-      "Connects to Zoho, Shopify, WhatsApp and your ad accounts",
+      "Connects to Tally, Zoho, Shopify, WhatsApp and your ad accounts",
     ],
     ctaLabel: "Tell us what you need built",
+    ctaNote: "or [WhatsApp us on +91 97890 99499](https://wa.me/919789099499)",
   },
   optionalSections: [
     {
@@ -70,11 +71,19 @@ export const customSoftwareDevelopmentContent: ServiceLandingContent = {
       heading: "Why build with a growth studio?",
       intro:
         "Most software companies hand over the code and move on. We also run marketing. When we build your CRM, we wire it to your ad accounts from the start, so you can see which campaign brought in which sale. In our experience, that's the first report most business owners ask for.",
+      outro: [
+        "Our co-founder, Akmal Rahman, spent 15 years on the client side across India, the US, the UK and the UAE, hiring and managing agencies. He started EyeLevel to be the agency partner he couldn't find as a client.",
+      ],
       layout: "checklist",
       items: [
         {
           title: "Ownership from the start",
           description: "The code, data and accounts belong to you from the start.",
+        },
+        {
+          title: "Our tech stack",
+          description:
+            "Built with React, Next.js, Node.js, Python, PostgreSQL and Flutter, hosted on AWS, Google Cloud or Supabase.",
         },
         {
           title: "Documented handover",
@@ -102,7 +111,7 @@ export const customSoftwareDevelopmentContent: ServiceLandingContent = {
       {
         title: "Owner dashboards",
         description:
-          "Sales, collections, ad spend and team numbers on one screen, pulled every day from your CRM and your ad accounts.",
+          "Sales, collections, ad spend and team numbers on one screen, pulled every day from Tally, your CRM and your ad accounts.",
         icon: "bar-chart",
       },
       {
@@ -156,6 +165,7 @@ export const customSoftwareDevelopmentContent: ServiceLandingContent = {
     heading: "What shapes the cost of custom software?",
     intro:
       "The cost depends on how many screens and user roles you need, how many systems the software connects to, and whether you need mobile apps.",
+    factorsInIntro: true,
     factors: [
       {
         title: "Screens and user roles",
@@ -174,6 +184,7 @@ export const customSoftwareDevelopmentContent: ServiceLandingContent = {
       "Tell us what you want built. We'll put together a plan and a quote for your business.",
     ctaText: "Book a free 30-minute call",
   },
+  faqHeading: "Questions people ask before they hire us",
   faqs: [
     {
       question: "How long does it take to build a custom CRM?",
@@ -191,6 +202,11 @@ export const customSoftwareDevelopmentContent: ServiceLandingContent = {
         "You do. EyeLevel sets up the code repository, cloud account and domains in your company's name from the start, and every project comes with documentation. If you move to another team, they can take over without disrupting your software.",
     },
     {
+      question: "Can it connect to Tally?",
+      answer:
+        "Yes. EyeLevel can sync customer details, invoices and payments between your software and Tally, so your sales and accounts teams work from the same numbers. In the workshop, we confirm your Tally version and the best way to connect it.",
+    },
+    {
       question: "Do you build mobile apps too?",
       answer:
         "Yes. Most custom software starts as a web app that also works on phones. When your field staff or customers need a dedicated Android or iOS app, EyeLevel builds it with Flutter or React Native on the same backend.",
@@ -202,7 +218,6 @@ export const customSoftwareDevelopmentContent: ServiceLandingContent = {
     },
   ],
   form: {
-    budgetOptional: false,
     messagePlaceholder: "Tell us what spreadsheet or workflow you want to replace...",
     submitLabel: "Book a free 30-minute call",
     leadSource: "service-custom-software-development",

@@ -25,7 +25,7 @@ const thankYouContent: Record<
     title: "Application Submitted!",
     subtitle: "Thank You for Your Interest",
     description:
-      "Our HR team will carefully review your application and get in touch with you if your profile is shortlisted. We typically respond within 5-7 business days.",
+      "We review every application and get in touch with the people we'd like to speak with.",
     icon: <Briefcase className="w-8 h-8" />,
     primaryAction: {
       label: "View More Positions",
@@ -41,17 +41,17 @@ const thankYouContent: Record<
       "Someone from EyeLevel will read it and get back to you by phone or email. If it's urgent, call or WhatsApp us on +91 97890 99499.",
     icon: <Mail className="w-8 h-8" />,
     primaryAction: {
-      label: "Explore Our Services",
-      path: "/services",
+      label: "See our work",
+      path: "/case-studies",
       icon: <ArrowRight className="w-5 h-5" />,
     },
-    secondaryAction: { label: "Back to Home", path: "/" },
+    secondaryAction: { label: "Read the blog", path: "/blog" },
   },
   booking: {
     title: "Booking Confirmed!",
     subtitle: "Thank You for Scheduling",
     description:
-      "Your appointment has been scheduled successfully. You'll receive a confirmation email with all the details shortly.",
+      "Your appointment has been scheduled successfully. You'll receive a confirmation email with all the details.",
     icon: <CheckCircle className="w-8 h-8" />,
     primaryAction: {
       label: "Learn About Us",
@@ -64,11 +64,11 @@ const thankYouContent: Record<
     title: "Thank You!",
     subtitle: "We've Received Your Submission",
     description:
-      "Our team will review your submission and get back to you shortly. We appreciate your interest in Eyelevel Growth Studio.",
+      "Someone from EyeLevel will read it and get back to you by phone or email. If it's urgent, call or WhatsApp us on +91 97890 99499.",
     icon: <CheckCircle className="w-8 h-8" />,
     primaryAction: {
-      label: "Explore Our Work",
-      path: "/services",
+      label: "See our work",
+      path: "/case-studies",
       icon: <ArrowRight className="w-5 h-5" />,
     },
     secondaryAction: { label: "Back to Home", path: "/" },
@@ -125,7 +125,7 @@ const ThankYou = () => {
           {/* Mascot */}
           <motion.img
             src={mascotTrophy}
-            alt="Eyelevel Mascot"
+            alt="EyeLevel Mascot"
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
@@ -202,7 +202,9 @@ const ThankYou = () => {
               }}
               onClick={() => router.push(content.secondaryAction.path)}
             >
-              <Home className="mr-2 w-5 h-5" />
+              {content.secondaryAction.path === "/" && (
+                <Home className="mr-2 w-5 h-5" />
+              )}
               {content.secondaryAction.label}
             </Button>
           </motion.div>
@@ -221,10 +223,10 @@ const ThankYou = () => {
             >
               Have questions? Reach out to us at{" "}
               <a
-                href="mailto:hello@eyelevelstudio.com"
+                href="mailto:hello@eyelevelstudio.in"
                 className="underline hover:text-primary transition-colors"
               >
-                hello@eyelevelstudio.com
+                hello@eyelevelstudio.in
               </a>
             </p>
           </motion.div>

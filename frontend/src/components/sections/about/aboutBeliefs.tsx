@@ -6,18 +6,18 @@ import WavyUnderline from "@/components/shared/WavyUnderline";
 const pillars = [
   {
     number: "01",
-    title: "The Insider Advantage",
-    body: "Built from the client side. The person who builds your strategy has sat in your chair.",
+    title: "The person who plans it has sat in your chair",
+    body: "We've been on the client side. We know what your boss will ask when you present the marketing plan.",
   },
   {
     number: "02",
-    title: "One Team, Full Stack",
-    body: "Strategy and campaigns built by the same people. Nothing subcontracted.",
+    title: "The same people plan it and do it",
+    body: "The team that puts your strategy together also handles the shoots, ads and development work.",
   },
   {
     number: "03",
-    title: "Outcomes, Not Activities",
-    body: "We measure what your board measures. Not reach. Not impressions. Revenue.",
+    title: "We count what you count",
+    body: "Leads, sales and cost per lead. Reach and impressions are on the report too, but they're not the score.",
   },
 ];
 
@@ -45,7 +45,7 @@ const Beliefs = () => {
             </div>
           </div>
           <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela uppercase text-primary text-center">
-            What we <WavyUnderline>believe</WavyUnderline>
+            What do we <WavyUnderline>believe?</WavyUnderline>
           </h2>
         </motion.div>
 

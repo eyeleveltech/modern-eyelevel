@@ -6,6 +6,7 @@ import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Calendar, Edit3, Users, UserPlus, PieChart } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { ServiceLeadFormCard } from "@/components/services/ServiceLeadFormCard";
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Star18 } from "@/components/shared/Star18";
@@ -30,7 +31,7 @@ export const CTASection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-6"
           >
-            READY TO <WavyUnderline>TALK?</WavyUnderline>
+            Send us your handles. We&rsquo;ll tell you what&rsquo;s working and <WavyUnderline>what isn&rsquo;t.</WavyUnderline>
           </motion.h2>
 
           <motion.p
@@ -57,6 +58,15 @@ export const CTASection = () => {
               See all services <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
+
+          <ServiceLeadFormCard
+            serviceSlug="social-media-management"
+            config={{
+              messagePlaceholder: "Send us your handles and tell us what you want from social media...",
+              submitLabel: "Get a free audit",
+              leadSource: "service-social-media-management",
+            }}
+          />
         </div>
       </section >
  

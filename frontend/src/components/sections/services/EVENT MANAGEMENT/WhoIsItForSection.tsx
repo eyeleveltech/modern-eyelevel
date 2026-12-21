@@ -39,6 +39,13 @@ export const WhoIsItForSection = () => {
           >
             An event management company plans your event, makes the bookings and runs everything on the day, leaving you free to host your guests. That usually covers the venue, vendors, stage, sound, branding, staff, guest flow and a back-up plan if something goes wrong.
           </motion.p>
+
+          <motion.p
+            {...scrollAnimProps}
+            className="mt-5 text-lg font-bricolage text-foreground max-w-3xl mx-auto text-center leading-relaxed"
+          >
+            At EyeLevel, we also handle the part most event companies pass on to someone else: getting people to attend and bringing sponsors on board. We put together the sponsor deck, run ads to sell tickets or drive registrations, and film the event so you have content to use long after the day is over.
+          </motion.p>
         </div>
       </section>
  

@@ -9,6 +9,8 @@ import type {
   ServiceHeroContent,
   ServiceIdentityContent,
 } from "@/types/serviceLanding";
+import { PeekingMascot } from "./PeekingMascot";
+import { RichText } from "./RichText";
 import { buildHeroHeadingWords } from "./headingUtils";
 
 interface ServiceHeroSectionProps {
@@ -37,19 +39,10 @@ export function ServiceHeroSection({
         <Star18 className="h-full w-full" />
       </div>
 
-      {/* Subtle brand glow orbs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="absolute top-1/4 left-1/4 h-[480px] w-[480px] rounded-full bg-primary/8 blur-3xl" />
-        <div className="absolute right-1/4 bottom-1/4 h-[380px] w-[380px] rounded-full bg-primary/5 blur-2xl" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl">
+      <div className="relative z-10 mx-auto max-w-6xl">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left column: primary value proposition */}
-          <div className="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:pt-2 lg:text-left">
+          <div className="flex min-w-0 flex-col items-start lg:col-span-7 lg:pt-2">
             <div className="w-fit">
               <GreenButton align="start">{identity.eyebrow}</GreenButton>
             </div>
@@ -57,12 +50,10 @@ export function ServiceHeroSection({
             <AnimatedHeroHeading
               as="h1"
               words={headingWords}
-              className="mt-0 pt-1 text-3xl leading-[1.12] sm:text-4xl lg:justify-start lg:text-[2.75rem] xl:text-5xl"
+              className="mt-1 pt-4 md:mt-1 justify-start gap-x-3 text-[2rem] leading-[1.1] sm:text-5xl lg:gap-y-1 lg:text-[2.75rem] xl:text-[3.2rem]"
             />
 
-            <div className="my-5 h-1 w-20 rounded-full bg-primary opacity-50" />
-
-            <p className="max-w-2xl font-bricolage text-base leading-relaxed text-foreground/85 md:text-lg">
+            <p className="mt-6 max-w-[62ch] font-bricolage text-base leading-relaxed text-foreground/85 md:text-lg">
               {hero.directAnswer}
             </p>
 
@@ -80,13 +71,27 @@ export function ServiceHeroSection({
               </ul>
             )}
 
-            <div className="mt-7 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row lg:items-start">
-              <Button asChild size="lg" className="group w-full sm:w-auto">
+            <div className="mt-8 flex w-full flex-col items-start gap-4 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
+              <Button asChild size="lg" className="group h-auto min-h-14 max-w-full whitespace-normal py-3 w-full sm:w-auto">
                 <a href={ctaHref}>
                   {hero.ctaLabel}
                   <ArrowRight className="ml-2 h-5 w-5 motion-safe:transition-transform group-hover:translate-x-1" />
                 </a>
               </Button>
+              {hero.secondaryLink && (
+                <a
+                  href={hero.secondaryLink.href}
+                  className="flex items-center gap-2 font-bricolage font-medium text-primary transition-colors hover:text-primary/80"
+                >
+                  {hero.secondaryLink.label}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+              {hero.ctaNote && (
+                <p className="font-bricolage text-sm text-foreground/80 md:text-base">
+                  <RichText text={hero.ctaNote} />
+                </p>
+              )}
             </div>
           </div>
 
@@ -95,20 +100,17 @@ export function ServiceHeroSection({
             id="service-lead-form-hero"
             data-form-slot="hero"
             data-lead-source={formConfig.leadSource}
-            className="w-full scroll-mt-28 lg:col-span-5"
+            className="relative mt-16 w-full scroll-mt-44 lg:col-span-5 lg:mt-[4.5rem]"
           >
-            <div className="rounded-3xl border border-primary/20 bg-forest-deep/90 p-6 shadow-xl backdrop-blur-sm md:p-7">
+            <PeekingMascot className="absolute bottom-[calc(100%-6px)] right-8 w-28" />
+            <div className="relative rounded-3xl bg-forest-deep p-6 shadow-brand-hover md:p-7">
               {heroFormSlot ?? (
                 <div className="space-y-4 font-bricolage">
                   <p className="font-dela text-lg uppercase text-primary md:text-xl">
                     Request a Scope &amp; Call
                   </p>
                   <p className="text-sm leading-relaxed text-foreground/75">
-                    Lead form slot reserved for {identity.name} (
-                    {formConfig.budgetOptional
-                      ? "budget optional"
-                      : "budget range enabled"}
-                    ).
+                    Lead form slot reserved for {identity.name}.
                   </p>
                   <div
                     aria-hidden="true"

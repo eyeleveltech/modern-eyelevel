@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Privacy Policy | EyeLevel Growth Studio",
   description:
-    "Privacy policy for Eyelevel Growth Studio. Learn how we collect, use, and protect your personal information when you use our website and services.",
+    "Privacy policy for EyeLevel Growth Studio. Learn how we collect, use, and protect your personal information when you use our website and services.",
   keywords: [
     "privacy policy",
     "data privacy",
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
       <JsonLd
         url="https://theeyelevelstudio.com/privacy-policy"
         title="Privacy Policy | EyeLevel Growth Studio"
-        description="Privacy policy for Eyelevel Growth Studio. Learn how we collect, use, and protect your personal information when you use our website and services."
+        description="Privacy policy for EyeLevel Growth Studio. Learn how we collect, use, and protect your personal information when you use our website and services."
       />
       <PrivacyClient />
     </>

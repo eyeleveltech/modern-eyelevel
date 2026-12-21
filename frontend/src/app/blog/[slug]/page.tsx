@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!data?.post) {
     return buildMetadata({
-      title: "Post Not Found | Eyelevel Growth Studio",
+      title: "Post Not Found | EyeLevel Growth Studio",
       description: "The requested blog article could not be found.",
       keywords: ["blog post not found", "marketing blog", "eyelevel studio"],
       canonical: `${BASE_URL}/blog`,

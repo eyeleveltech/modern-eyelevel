@@ -11,7 +11,7 @@ import {
 } from "@/hooks/schemas";
 
 export const metadata: Metadata = buildMetadata({
-  title: "3 Free Websites for Startups | Eyelevel Growth Studio",
+  title: "3 Free Websites for Startups | EyeLevel Growth Studio",
   description:
     "We're building 3 real websites for 3 real startups, for free. No funding round, no discount code. Apply publicly, get your network behind you, and we'll pick the final three.",
   keywords: [
@@ -34,7 +34,7 @@ export default function FreeWebsitesPage() {
         schema={[
           webPageSchema({
             url: pageUrl,
-            name: "3 Free Websites for Startups | Eyelevel Growth Studio",
+            name: "3 Free Websites for Startups | EyeLevel Growth Studio",
             description:
               "We're building 3 real websites for 3 real startups, for free. No funding round, no discount code. Apply publicly, get your network behind you, and we'll pick the final three.",
           }),

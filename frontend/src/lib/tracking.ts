@@ -11,7 +11,6 @@ export interface LeadTrackingEventInput {
   serviceSlug: string;
   leadSource: string;
   campaignMode: boolean;
-  hasBudget: boolean;
 }
 
 /**
@@ -29,6 +28,5 @@ export function trackServiceLeadGenerated(input: LeadTrackingEventInput): void {
     service_slug: input.serviceSlug,
     lead_source: input.leadSource,
     campaign_mode: input.campaignMode,
-    has_budget: input.hasBudget,
   });
 }

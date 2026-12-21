@@ -69,12 +69,14 @@ export default function GameDevelopmentPage() {
           "after-deliverables": (
             <ServiceComparisonTable
               id="game-engine-comparison"
+              emphasis="first"
               heading="Which game engine should you use?"
               caption="Comparison of game engines and animation tools"
               columns={["Engine", "Best for"]}
               rows={[
                 ["Unity", "Mobile games, 2D and 3D, one build for Android and iOS"],
                 ["Phaser or PixiJS (HTML5)", "Browser games, playable ads, campaign games"],
+                ["Unreal Engine", "High-end 3D"],
                 ["Blender and Spine", "3D models and 2D animation"],
               ]}
             />

@@ -40,7 +40,7 @@ const Terms = () => {
                   1. Acceptance of Terms
                 </h2>
                 <p>
-                  By accessing and using Eyelevel Growth Studio's website and
+                  By accessing and using EyeLevel Growth Studio's website and
                   services, you accept and agree to be bound by the terms and
                   provisions of this agreement. If you do not agree to abide by
                   these terms, please do not use our services.
@@ -54,7 +54,7 @@ const Terms = () => {
                   2. Services Description
                 </h2>
                 <p>
-                  Eyelevel Growth Studio provides growth marketing, strategy
+                  EyeLevel Growth Studio provides growth marketing, strategy
                   consulting, performance marketing, AI automation, and creative
                   branding services. The specific services provided will be
                   outlined in individual service agreements with clients.
@@ -97,7 +97,7 @@ const Terms = () => {
                 </h2>
                 <p>
                   Upon full payment, clients will own the rights to final
-                  deliverables created specifically for them. Eyelevel Growth
+                  deliverables created specifically for them. EyeLevel Growth
                   Studio retains the right to use work samples in portfolios
                   unless otherwise agreed.
                 </p>
@@ -123,7 +123,7 @@ const Terms = () => {
                   7. Limitation of Liability
                 </h2>
                 <p>
-                  Eyelevel Growth Studio's liability is limited to the amount
+                  EyeLevel Growth Studio's liability is limited to the amount
                   paid for services. We are not liable for indirect, incidental,
                   or consequential damages arising from the use of our services.
                 </p>

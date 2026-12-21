@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -30,7 +29,7 @@ export const IncludesSection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-12"
           >
-            BUILT FOR BUSINESSES THAT NEED <WavyUnderline>RESULTS</WavyUnderline>
+            What&rsquo;s included in <WavyUnderline>event management</WavyUnderline>
           </motion.h2>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full max-w-5xl mx-auto">
@@ -41,15 +40,13 @@ export const IncludesSection = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <Layers className="w-10 h-10 text-primary mb-6 transition-colors duration-300 group-hover:text-primary" />
-            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">
-              EVENT CURATION
-            </h3>
+            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">PLANNING &amp; MANAGEMENT</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link href="/services/events/event-planning-and-organizing" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Event Planning & Organizing</Link>
+                <span><strong className="font-semibold text-foreground">Event planning and organising.</strong> We work on the concept, budget, venue shortlist and bookings, vendor list, event schedule and permits. We also prepare a back-up plan for every risk we can see coming.</span>
               </li>
               <li>
-                <Link href="/services/events/end-to-end-event-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">End-to-End Event Management</Link>
+                <span><strong className="font-semibold text-foreground">End-to-end event management.</strong> You deal with one person from the first call to the final invoice. On the day, our on-ground team manages the setup, guest flow, stage, sound and schedule. We take care of the wrap-up too.</span>
               </li>
             </ul>
           </motion.div>
@@ -62,19 +59,24 @@ export const IncludesSection = () => {
           >
             <div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             <Sparkles className="w-10 h-10 text-primary mb-6 transition-colors duration-300 group-hover:text-primary" />
-            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">
-              SPONSORSHIP & BRANDING
-            </h3>
+            <h3 className="font-dela text-xl md:text-2xl lg:text-3xl text-foreground mb-3 transition-colors duration-300 group-hover:text-primary">SPONSORSHIP &amp; BRANDING</h3>
             <ul className="list-disc list-inside font-bricolage text-sm md:text-base lg:text-lg text-foreground/80 space-y-2 max-w-xl">
               <li>
-                <Link href="/services/events/sponsorship-management" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Sponsorship Management</Link>
+                <span><strong className="font-semibold text-foreground">Sponsorship management.</strong> We work out what your event can offer sponsors, create sponsorship tiers (title, associate, category), write and design the deck, and pitch to brands. We make sure every sponsor gets what was promised and share a report with them after the event.</span>
               </li>
               <li>
-                <Link href="/services/events/event-branding" className="hover:text-primary hover:underline underline-offset-4 transition-colors">Event Branding</Link>
+                <span><strong className="font-semibold text-foreground">Event branding.</strong> We design the event identity, stage, backdrops, signage, badges, merchandise, social media templates and screen visuals. One look, from the venue to your feed.</span>
               </li>
             </ul>
           </motion.div>
         </div>
+
+        <motion.p
+          {...scrollAnimProps}
+          className="mx-auto mt-10 max-w-3xl text-center font-bricolage text-lg leading-relaxed text-foreground"
+        >
+          Our wider studio team also runs ticket and registration ads on Meta, Google and LinkedIn, covers the event live on social media, manages photo and video crews, and produces the highlight reel and recap content afterwards.
+        </motion.p>
       </section>
  
     </>

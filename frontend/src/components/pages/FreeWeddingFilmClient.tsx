@@ -147,7 +147,7 @@ const FreeWeddingFilm = () => {
           <div className={s.heroContent}>
             <img
               src={eyelevelLogo}
-              alt="Eyelevel Growth Studio"
+              alt="EyeLevel Growth Studio"
               className={s.heroLogo}
             />
             <div className={s.heroCopy}>

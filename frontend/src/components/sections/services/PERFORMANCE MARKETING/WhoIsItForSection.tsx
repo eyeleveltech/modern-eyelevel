@@ -19,14 +19,14 @@ export const WhoIsItForSection = () => {
           {...scrollAnimProps}
           className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-8"
         >
-          WHO IT IS <WavyUnderline> FOR </WavyUnderline>
+          Who we <WavyUnderline>work with</WavyUnderline>
         </motion.h2>
 
         <motion.p
           {...scrollAnimProps}
           className="text-lg font-bricolage text-foreground max-w-3xl mx-auto text-center leading-relaxed"
         >
-          Real estate developers who need qualified site visit bookings. Healthcare clinics that need patient calls, not vanity impressions. D2C and retail brands who need ROAS they can defend to a board.
+          Any business that can count a lead or a sale. Our clients today include hospitals, D2C brands, B2B companies, event and sports properties, and service businesses across India, the UAE and the US. We don&rsquo;t tie ourselves to one industry. What decides results is the same everywhere: clean tracking, regular creative testing and honest reporting.
         </motion.p>
       </div>
     </section>

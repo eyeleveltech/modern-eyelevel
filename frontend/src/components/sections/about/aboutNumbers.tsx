@@ -6,19 +6,20 @@ import { useEffect, useRef, useState } from "react";
 
 const stats = [
   {
-    stat: "15+",
-    title: "Years client-side",
-    subtitle: "Deep experience on your side, not someone else's.",
+    stat: "15",
+    title: "Years our co-founder spent as a client-side marketing head",
   },
   {
-    stat: "5",
-    title: "Industries, hands-on",
-    subtitle: "Property, SaaS, B2B, eCommerce and more.",
+    stat: "11",
+    title: "Services, from ads to apps, under one roof",
+  },
+  {
+    stat: "4",
+    title: "Countries where our co-founder has run marketing: India, the US, the UK and the UAE",
   },
   {
     stat: "0",
-    title: "Account Managers",
-    subtitle: "You work with the people doing the work.",
+    title: "Account managers between you and the people doing the work",
   },
 ];
 
@@ -83,16 +84,12 @@ const Numbers = () => {
           </div>
 
           <h2 className="text-3xl md:text-5xl lg:text-6xl font-dela uppercase text-center leading-tight">
-            <span className="text-primary block md:inline">Built on experience, </span>
-            <span className="text-white block md:inline"><WavyUnderline>not layers</WavyUnderline></span>
+            <span className="text-primary block md:inline">EyeLevel in </span>
+            <span className="text-white block md:inline"><WavyUnderline>numbers</WavyUnderline></span>
           </h2>
-
-          <p className="text-base md:text-lg max-w-2xl mx-auto font-bricolage text-[#d1d7d5]/80 mt-6 text-center">
-            Real results. Hands-on expertise. Zero account managers in between.
-          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 md:gap-0 relative pt-[-10]">
+        <div className="grid grid-cols-1 md:grid-cols-4 md:gap-0 relative">
           {stats.map((item, index) => (
             <motion.div
               key={item.stat}
@@ -120,7 +117,7 @@ const Numbers = () => {
               {/* Short green line below number */}
               <div className="w-8 h-[2px] bg-primary/30 mb-5" />
 
-              <h3 className="text-lg md:text-xl font-bricolage font-semibold text-white">
+              <h3 className="text-base md:text-lg font-bricolage font-semibold text-white">
                 {item.title}
               </h3>
             </motion.div>

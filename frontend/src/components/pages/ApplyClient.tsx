@@ -1163,11 +1163,21 @@ const Apply = ({
           >
             <GreenButton>Application Form</GreenButton>
             <h1 className="font-dela text-3xl md:text-4xl lg:text-5xl text-foreground mb-4 uppercase">
-              Apply for <span className="text-primary">{displayTitle}</span>
+              {displayTitle === GENERAL_APPLICATION ? (
+                <>
+                  Send a general application to{" "}
+                  <span className="text-primary">EyeLevel</span>
+                </>
+              ) : (
+                <>
+                  Apply for <span className="text-primary">{displayTitle}</span>
+                </>
+              )}
             </h1>
             <p className="text-xl text-[rgba(248,255,232,0.7)] max-w-2xl mx-auto font-bricolage">
-              Upload your resume to auto-fill the form, or complete the fields
-              below. Fields marked with * are mandatory.
+              {displayTitle === GENERAL_APPLICATION
+                ? "Tell us what you're good at and what you'd want to do here. Add your CV and links to two or three pieces of your work. Fields marked with * are mandatory."
+                : "Upload your resume to auto-fill the form, or complete the fields below. Fields marked with * are mandatory."}
             </p>
           </motion.div>
 

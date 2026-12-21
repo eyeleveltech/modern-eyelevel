@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { ServiceLeadFormCard } from "@/components/services/ServiceLeadFormCard";
 import { Button } from "@/components/ui/button";
 
 export const CTASection = () => {
@@ -22,7 +23,7 @@ export const CTASection = () => {
           {...scrollAnimProps}
           className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-6"
         >
-          READY TO <WavyUnderline> TALK? </WavyUnderline>
+          Send us your ad account. We&rsquo;ll tell you <WavyUnderline>what we&rsquo;d fix.</WavyUnderline>
         </motion.h2>
 
         <motion.p
@@ -48,6 +49,15 @@ export const CTASection = () => {
             See all services <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>
+
+          <ServiceLeadFormCard
+            serviceSlug="performance-marketing"
+            config={{
+              messagePlaceholder: "Tell us about your ad accounts and what you want from them...",
+              submitLabel: "Get a free review",
+              leadSource: "service-performance-marketing",
+            }}
+          />
       </div>
     </section>
  

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { fetchAllPublishedPosts, fetchCategories } from "@/lib/blogApi";
 import { careerDetailRoutes } from "@/data/careers";
-import { subServicesData } from "@/data/subServices";
+import { caseStudies } from "@/data/caseStudies";
 import {
   fetchPublicJobsServer,
   isRecruitmentEnabledServer,
@@ -11,30 +11,33 @@ export const revalidate = 3600;
 
 const ORIGIN = "https://theeyelevelstudio.com";
 
+// Mirrors the sitemap in the website content doc. /thank-you is left out
+// on purpose (utility page, not for search).
 const staticRoutes = [
   "/",
-  "/about",
   "/services",
-  "/services/social-media-management",
   "/services/performance-marketing",
-  "/services/organic-marketing",
-  "/services/website-and-app-development",
-  "/services/ai-and-video-production",
+  "/services/chatgpt-ads",
+  "/services/social-media-management",
+  "/services/seo-aeo-geo",
   "/services/event-management",
-  "/industries",
-  "/industries/real-estate",
-  "/industries/it-saas",
-  "/industries/healthcare",
-  "/industries/automotive",
-  "/industries/manufacturing-b2b",
-  "/contact",
+  "/services/ai-video-production",
+  "/services/web-development",
+  "/services/app-development",
+  "/services/game-development",
+  "/services/ai-agent-development",
+  "/services/custom-software-development",
+  "/case-studies",
+  ...caseStudies.map((study) => `/case-studies/${study.slug}`),
+  "/about",
   "/blog",
   "/careers",
+  "/contact",
   "/booking",
   "/apply",
   "/3-websites-free",
   "/privacy-policy",
-  "/terms-and-condition",
+  "/terms",
 ];
 
 function priorityFor(route: string): number {
@@ -56,10 +59,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ? jobsResult.data.items.map((job) => `/careers/${job.slug}`)
     : careerDetailRoutes;
 
-  const serviceSubRoutes = Object.values(subServicesData).map(
-    (item) => `/services/${item.categorySlug}/${item.id}`,
-  );
-
   const blogCategoryEntries = categories.map((category) => ({
     url: `${ORIGIN}/blog/category/${category.slug}`,
     lastModified: new Date(),
@@ -73,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const staticAndOtherRoutes = Array.from(
-    new Set([...staticRoutes, ...serviceSubRoutes, ...careerRoutes]),
+    new Set([...staticRoutes, ...careerRoutes]),
   )
     .sort()
     .map((route) => ({

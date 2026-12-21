@@ -113,6 +113,7 @@ export default function ChatgptAdsPage() {
                     heading: "Why EyeLevel",
                     paragraphs: [
                       "ChatGPT ads are new for every agency. Nobody has years of case studies. What matters is the work around the ad: knowing what your buyer asks, building a page that answers it, and tracking where every lead came from and what it cost.",
+                      "That's what we already do. We built ad landing pages and ran ads for Her Will after a 24-reel shoot. We run the website, SEO, Google Business Profile and ads for VERTX, a drone show company in the UAE. We run Google Ads for Right Hospitals in Chennai.",
                       "Akmal Rahman, our co-founder, spent 15 years on the client side in India, the US, the UK and the UAE, hiring and managing agencies. He started EyeLevel to build the agency he'd have wanted to hire.",
                     ],
                   },

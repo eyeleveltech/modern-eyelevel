@@ -18,179 +18,85 @@ const nextConfig: NextConfig = {
     return config;
   },
   async redirects() {
-    return [
-      // Legacy industry URLs -> current /industries/* routes (from public/.htaccess)
-      {
-        source: "/real-estate-marketing-agency",
-        destination: "/industries/real-estate",
-        permanent: true,
-      },
-      {
-        source: "/it-saas-marketing-agency",
-        destination: "/industries/it-saas",
-        permanent: true,
-      },
-      {
-        source: "/healthcare-marketing-agency",
-        destination: "/industries/healthcare",
-        permanent: true,
-      },
-      {
-        source: "/automotive-marketing-agency",
-        destination: "/industries/automotive",
-        permanent: true,
-      },
-      {
-        source: "/manufacturing-b2b-marketing-agency",
-        destination: "/industries/manufacturing-b2b",
-        permanent: true,
-      },
-      {
-        source: "/b2b-marketing-agency",
-        destination: "/industries/manufacturing-b2b",
-        permanent: true,
-      },
-      // Legacy URLs with no current equivalent -> industries hub
-      {
-        source: "/education-marketing-agency",
-        destination: "/industries",
-        permanent: true,
-      },
-      {
-        source: "/sports-marketing-agency",
-        destination: "/industries",
-        permanent: true,
-      },
-      {
-        source: "/pickleball-marketing-agency",
-        destination: "/industries",
-        permanent: true,
-      },
-      {
-        source: "/fintech-marketing-agency",
-        destination: "/industries",
-        permanent: true,
-      },
-      {
-        source: "/education-digital-marketing-services",
-        destination: "/industries",
-        permanent: true,
-      },
-      {
-        source: "/pickleball-agency",
-        destination: "/industries",
-        permanent: true,
-      },
-      // Core legacy redirects (from public/.htaccess & AppRoutes.tsx)
-      {
-        source: "/how-we-work",
-        destination: "/about",
-        permanent: true,
-      },
-      {
-        source: "/about-us",
-        destination: "/about",
-        permanent: true,
-      },
-      {
-        source: "/contact-us",
-        destination: "/contact",
-        permanent: true,
-      },
-      {
-        source: "/work",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/works",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/portfolio",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/portfolio/:path*",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/terms-and-conditions",
-        destination: "/terms-and-condition",
-        permanent: true,
-      },
-      {
-        source: "/terms-conditions",
-        destination: "/terms-and-condition",
-        permanent: true,
-      },
-      // Obsolete service redirects (from AppRoutes.tsx)
-      {
-        source: "/services/whatsapp-marketing",
-        destination: "/services/performance-marketing",
-        permanent: true,
-      },
-      {
-        source: "/services/ai-era-seo",
-        destination: "/services/organic-marketing",
-        permanent: true,
-      },
-      {
-        source: "/services/content-and-creative",
-        destination: "/services/ai-and-video-production",
-        permanent: true,
-      },
-      {
-        source: "/services/linkedin-b2b-marketing",
-        destination: "/services/social-media-management",
-        permanent: true,
-      },
-      {
-        source: "/services/cro-and-funnel-design",
-        destination: "/services/website-and-app-development",
-        permanent: true,
-      },
-      {
-        source: "/services/revenue-attribution-dashboard",
-        destination: "/services/performance-marketing",
-        permanent: true,
-      },
-      {
-        source: "/services/brand-and-identity",
-        destination: "/services/social-media-management",
-        permanent: true,
-      },
-      {
-        source: "/services/website-design-and-development",
-        destination: "/services/website-and-app-development",
-        permanent: true,
-      },
-      // Legacy career double-hyphen redirects (from AppRoutes.tsx)
-      {
-        source: "/careers/head-of-creative--strategy",
-        destination: "/careers/head-of-creative-strategy",
-        permanent: true,
-      },
-      {
-        source: "/careers/visualizer--senior-graphic-designer",
-        destination: "/careers/visualizer-senior-graphic-designer",
-        permanent: true,
-      },
-      {
-        source: "/careers/django--devops-engineer",
-        destination: "/careers/django-devops-engineer",
-        permanent: true,
-      },
-      // Merged blog category redirect
-      {
-        source: "/blog/category/ai",
-        destination: "/blog/category/ai-marketing",
-        permanent: true,
-      },
+    // Each entry: [source, destination]. All are permanent (301/308).
+    // Destinations point straight at the final page so there are no chains.
+    const map: Array<[string, string]> = [
+      // Industry pages were removed (the site does not sell by industry).
+      ["/industries", "/services"],
+      ["/industries/:path*", "/services"],
+      ["/real-estate-marketing-agency", "/services"],
+      ["/it-saas-marketing-agency", "/services"],
+      ["/healthcare-marketing-agency", "/services"],
+      ["/automotive-marketing-agency", "/services"],
+      ["/manufacturing-b2b-marketing-agency", "/services"],
+      ["/b2b-marketing-agency", "/services"],
+      ["/education-marketing-agency", "/services"],
+      ["/sports-marketing-agency", "/services"],
+      ["/pickleball-marketing-agency", "/services"],
+      ["/fintech-marketing-agency", "/services"],
+      ["/education-digital-marketing-services", "/services"],
+      ["/pickleball-agency", "/services"],
+
+      // Old service category pages -> new service pages.
+      ["/services/ai-and-video-production", "/services/ai-video-production"],
+      ["/services/ai-and-video-production/:path*", "/services/ai-video-production"],
+      ["/services/organic-marketing", "/services/seo-aeo-geo"],
+      ["/services/organic-marketing/:path*", "/services/seo-aeo-geo"],
+      ["/services/website-and-app-development/mobile-app-development", "/services/app-development"],
+      ["/services/website-and-app-development", "/services/web-development"],
+      ["/services/website-and-app-development/:path*", "/services/web-development"],
+
+      // Old sub-service pages -> their service page.
+      ["/services/performance-marketing/website-landing-page-development", "/services/web-development"],
+      ["/services/performance-marketing/:sub", "/services/performance-marketing"],
+      ["/services/social-media-management/:sub", "/services/social-media-management"],
+      ["/services/event-management/:sub", "/services/event-management"],
+      ["/services/events", "/services/event-management"],
+      ["/services/events/:path*", "/services/event-management"],
+
+      // Obsolete service URLs.
+      ["/services/whatsapp-marketing", "/services/ai-agent-development"],
+      ["/services/ai-era-seo", "/services/seo-aeo-geo"],
+      ["/services/content-and-creative", "/services/ai-video-production"],
+      ["/services/linkedin-b2b-marketing", "/services/performance-marketing"],
+      ["/services/cro-and-funnel-design", "/services/web-development"],
+      ["/services/revenue-attribution-dashboard", "/services/custom-software-development"],
+      ["/services/brand-and-identity", "/services/social-media-management"],
+      ["/services/website-design-and-development", "/services/web-development"],
+
+      // Old service URLs still linked from published blog posts.
+      ["/services/ai-marketing", "/services/ai-agent-development"],
+      ["/services/influencer-marketing", "/services/social-media-management"],
+      ["/services/sports-marketing", "/services/event-management"],
+
+      // Core legacy pages.
+      ["/how-we-work", "/about"],
+      ["/about-us", "/about"],
+      ["/contact-us", "/contact"],
+      ["/work", "/case-studies"],
+      ["/works", "/case-studies"],
+      ["/portfolio", "/case-studies"],
+      ["/portfolio/:path*", "/case-studies"],
+
+      // Terms moved to /terms.
+      ["/terms-and-condition", "/terms"],
+      ["/terms-and-conditions", "/terms"],
+      ["/terms-conditions", "/terms"],
+
+      // Legacy career links. Those roles are closed, so send people to the list.
+      ["/careers/head-of-creative--strategy", "/careers"],
+      ["/careers/visualizer--senior-graphic-designer", "/careers"],
+      ["/careers/django--devops-engineer", "/careers"],
+
+      // Merged blog category.
+      ["/blog/category/ai", "/blog/category/ai-marketing"],
     ];
+
+    return map.map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
   },
 };
 

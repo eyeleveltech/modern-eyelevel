@@ -12,12 +12,10 @@ import { Star18 } from "@/components/shared/Star18";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { CardsParallax } from "@/components/shared/CardsParallax";
-import realestateImg from "@/assets/pages/homepage/realestate.webp";
-import healthcareImg from "@/assets/pages/homepage/healthcare.webp";
-import automotiveImg from "@/assets/pages/homepage/automotive.webp";
-import itsaasImg from "@/assets/pages/homepage/ITSAAS.webp";
-import b2bImg from "@/assets/pages/homepage/manufacturingb2b.webp";
 
+import tnpaImg from "@/assets/pages/industries/pickleball.webp";
+import herWillImg from "@/assets/pages/services/social-media-management.webp";
+import rightHospitalsImg from "@/assets/pages/homepage/healthcare.webp";
 
 interface iCardItem {
   title: string;
@@ -31,41 +29,32 @@ interface iCardItem {
 
 const parallaxItems: iCardItem[] = [
   {
-    title: "Real Estate",
-    description: "Property reviewers, site visit campaigns, and developer branding.",
-    tag: "Real Estate",
-    src: realestateImg,
+    title: "Tamil Nadu Pickleball Association",
+    description: "We ran TNPA’s Instagram through Season 2 of its TNPPL league, including live coverage from Express Avenue Mall. TNPA’s own reels drew 3.7 million views between April and December 2026.",
+    tag: "Tamil Nadu Pickleball Association",
+    src: tnpaImg,
     link: "#",
     color: "#1a2f28",
-    textColor: "#F8FFE8"
+    textColor: "#F8FFE8",
   },
   {
-    title: "Healthcare",
-    description: "Patient education, doctor-led content, and trust-building social feeds.",
-    tag: "Healthcare",
-    src: healthcareImg,
+    title: "Her Will",
+    description: "We shot 24 reels for their social media and ads, and built landing pages around the new creative.",
+    tag: "Her Will",
+    src: herWillImg,
     link: "#",
     color: "#2a4f44",
-    textColor: "#F8FFE8"
+    textColor: "#F8FFE8",
   },
   {
-    title: "Automotive",
-    description: "High-octane creative, dealership promotions, and test-drive drives.",
-    tag: "Automotive",
-    src: automotiveImg,
+    title: "Right Hospitals, Chennai",
+    description: "We made a doctor-led brand film and content built on patient trust.",
+    tag: "Right Hospitals, Chennai",
+    src: rightHospitalsImg,
     link: "#",
     color: "#1a2f28",
-    textColor: "#F8FFE8"
+    textColor: "#F8FFE8",
   },
-  {
-    title: "IT / SaaS",
-    description: "B2B thought leadership, founder personal branding, and product updates.",
-    tag: "IT/SaaS",
-    src: itsaasImg,
-    link: "#",
-    color: "#2a4f44",
-    textColor: "#F8FFE8"
-  }
 ];
 
 export const IndustriesSection = () => {
@@ -78,7 +67,7 @@ export const IndustriesSection = () => {
 
   return (
     <>
-    {/* Section 5 — Industry verticals */}
+    {/* Section 5: stacked cards */}
       < section className="px-4 py-20 bg-secondary relative z-10" >
         <div className="max-w-5xl mx-auto text-center flex flex-col items-center">
 
@@ -87,7 +76,7 @@ export const IndustriesSection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-12"
           >
-            Industries <WavyUnderline className="text-white">We work in</WavyUnderline>
+            Client <WavyUnderline className="text-white">stories</WavyUnderline>
           </motion.h2>
 
           <motion.div
@@ -96,6 +85,14 @@ export const IndustriesSection = () => {
           >
             <CardsParallax items={parallaxItems} />
           </motion.div>
+
+          <Link
+            href="/case-studies/tnpa-social-media"
+            className="mt-8 flex items-center gap-2 font-bricolage font-medium text-primary transition-colors hover:text-primary/80"
+          >
+            See the Tamil Nadu Pickleball Association case study
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
       </section >
  

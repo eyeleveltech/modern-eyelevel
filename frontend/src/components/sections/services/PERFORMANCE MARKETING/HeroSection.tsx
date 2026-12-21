@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Star18 } from "@/components/shared/Star18";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { HeroPoints } from "@/components/services/HeroPoints";
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
@@ -55,15 +56,15 @@ export const HeroSection = () => {
         <AnimatedHeroHeading
           as="h1"
           words={[
-            "META",
-            "AND",
-            "GOOGLE",
-            "ADS",
-            "BUILT",
-            "FOR",
-            "REVENUE,",
-            <WavyUnderline key="wavy">NOT REACH</WavyUnderline>
-          ]}
+              "Performance",
+              "marketing",
+              "agency",
+              "for",
+              "Google,",
+              "Meta",
+              "and",
+              <WavyUnderline key="wavy">LinkedIn ads</WavyUnderline>,
+            ]}
         />
         <div className="w-20 h-1 opacity-50 bg-primary my-8 rounded-full mx-auto"></div>
         <motion.p
@@ -74,6 +75,14 @@ export const HeroSection = () => {
         >
           EyeLevel Growth Studio is a performance marketing agency in Chennai. We plan, build and run Google, Meta and LinkedIn ads for brands in India, the UAE and the US. We track every campaign from the first click to the sale, so you can see what each rupee brought back. Book a free 30-minute call to start.
         </motion.p>
+
+          <HeroPoints
+            points={[
+              "One team for Google, Meta and LinkedIn",
+              "Flat monthly fee. No percentage of your ad spend",
+              "Tracking in place before you spend a rupee",
+            ]}
+          />
 
         <motion.div
           initial={{ y: 30, opacity: 0 }}

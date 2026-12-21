@@ -1,3 +1,4 @@
+import { clientBrands } from "@/data/clientBrands";
 import type { ServiceLandingContent } from "@/types/serviceLanding";
 
 export const aiAgentDevelopmentContent: ServiceLandingContent = {
@@ -38,6 +39,18 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
       "The team that runs your ads also builds the agent that answers your leads",
     ],
     ctaLabel: "Tell us what you want automated",
+    ctaNote: "or [WhatsApp us on +91 97890 99499](https://wa.me/919789099499)",
+  },
+  clients: {
+    heading: "Some of the brands we work with",
+    brands: [
+      clientBrands.rightHospitals,
+      clientBrands.herWill,
+      clientBrands.vertx,
+      clientBrands.vilaasa,
+      clientBrands.tnpa,
+      clientBrands.daOne,
+    ],
   },
   optionalSections: [
     {
@@ -71,6 +84,9 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
       heading: "Why build your AI agent with a growth studio?",
       intro:
         "An agent that handles leads is only as good as the ads bringing them in and the follow-up after. Most dev shops never see that side. We run performance marketing too, so we build the agent around where your leads come from and measure it by bookings and sales.",
+      outro: [
+        "Our co-founder, Akmal Rahman, spent 15 years on the client side across India, the US, the UK and the UAE, hiring and managing agencies. He started EyeLevel to be the agency partner he couldn't find as a client.",
+      ],
       layout: "checklist",
       items: [
         {
@@ -80,12 +96,45 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
         {
           title: "Business data protection",
           description:
-            "Your data isn't used to train AI models. We use business API plans where training is off by default (OpenAI's business data policy), and we can host in India.",
+            "Your data isn't used to train AI models. We use business API plans where training is off by default ([OpenAI's business data policy](https://openai.com/enterprise-privacy/)), and we can host in India.",
         },
         {
           title: "Clear limits and handover",
           description:
             "Every agent has written limits, an activity log and a way to pass conversations to your team.",
+        },
+      ],
+    },
+    {
+      id: "ai-agent-tech-stack",
+      placement: "after-proof",
+      heading: "What tech do you use?",
+      layout: "grid",
+      items: [
+        {
+          title: "AI models",
+          description:
+            "OpenAI GPT, Anthropic Claude, Google Gemini, open-source Llama for private hosting",
+        },
+        {
+          title: "Frameworks",
+          description:
+            "LangGraph, OpenAI Agents SDK, Model Context Protocol (MCP)",
+        },
+        {
+          title: "Automation",
+          description:
+            "n8n, Make",
+        },
+        {
+          title: "Messaging and voice",
+          description:
+            "WhatsApp Business API, Twilio, Exotel",
+        },
+        {
+          title: "CRMs",
+          description:
+            "Zoho, HubSpot, Salesforce, LeadSquared",
         },
       ],
     },
@@ -108,7 +157,7 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
       {
         title: "Voice agent",
         description:
-          "Picks up calls after business hours and makes reminder, payment and feedback calls.",
+          "Picks up calls after business hours and makes reminder, payment and feedback calls in English, Tamil, Hindi and other Indian languages.",
         icon: "sparkles",
       },
       {
@@ -164,6 +213,7 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
     heading: "What shapes the cost of an AI agent?",
     intro:
       "The cost depends on what the agent needs to do: the channels it covers, the systems it connects to and how many conversations it handles.",
+    factorsInIntro: true,
     factors: [
       {
         title: "Channels covered",
@@ -182,6 +232,7 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
       "Tell us what you want to automate. We'll put together a plan and a quote for your business.",
     ctaText: "Book a free 30-minute call",
   },
+  faqHeading: "Questions people ask before they hire us",
   faqs: [
     {
       question: "How long does it take to build an AI agent?",
@@ -197,6 +248,11 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
       question: "Is my business data safe with an AI agent?",
       answer:
         "Yes, if it's set up properly. EyeLevel uses business AI plans that don't train on your data, keeps your data in your own cloud account and can host in India. Access depends on each person's role, and every action the agent takes is logged for you to review.",
+    },
+    {
+      question: "Can an AI agent reply in Tamil or Hindi?",
+      answer:
+        "Yes. Current AI models work well with Tamil, Hindi and other major Indian languages in text, and voice keeps improving. Before launch, EyeLevel tests every agent with real sample messages in your customers' language.",
     },
     {
       question: "Do I need the WhatsApp Business API for a WhatsApp AI agent?",
@@ -215,7 +271,6 @@ export const aiAgentDevelopmentContent: ServiceLandingContent = {
     },
   ],
   form: {
-    budgetOptional: false,
     messagePlaceholder: "Tell us the one task you'd hand off tomorrow...",
     submitLabel: "Book a free 30-minute call",
     leadSource: "service-ai-agent-development",

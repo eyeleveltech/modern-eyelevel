@@ -558,7 +558,7 @@ function extractFullName(
 ): { firstName?: string; lastName?: string } {
   // 1) Explicit label: "Name: ..." / "Full Name: ..."
   for (const line of lines.slice(0, 12)) {
-    const labelMatch = line.text.match(/^(?:full\s+)?name\s*[:\-]\s*(.+)$/i);
+    const labelMatch = line.text.match(/^(?:full\s+)?name\s*[:-]\s*(.+)$/i);
     if (labelMatch) {
       const parsed = splitCleanName(labelMatch[1]);
       if (parsed.firstName) return parsed;
@@ -758,7 +758,7 @@ function extractEducation(lines: LogicalLine[]): ExtractedEducation | undefined 
 function extractAddress(lines: LogicalLine[]): ExtractedAddress | undefined {
   // Strictly require explicit address label; never infer from employer/college lines.
   const labelledLine = lines.find((line) =>
-    /^(?:residential\s+|current\s+|permanent\s+|contact\s+)?address\s*[:\-]\s*.+/i.test(
+    /^(?:residential\s+|current\s+|permanent\s+|contact\s+)?address\s*[:-]\s*.+/i.test(
       line.text.trim(),
     ),
   );
@@ -766,7 +766,7 @@ function extractAddress(lines: LogicalLine[]): ExtractedAddress | undefined {
 
   const raw = labelledLine.text
     .replace(
-      /^(?:residential\s+|current\s+|permanent\s+|contact\s+)?address\s*[:\-]\s*/i,
+      /^(?:residential\s+|current\s+|permanent\s+|contact\s+)?address\s*[:-]\s*/i,
       "",
     )
     .trim();

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ServiceNarrativeSection } from "@/components/services/ServiceNarrativeSection";
 import { ServiceComparisonTable } from "@/components/services/ServiceComparisonTable";
 import { ServiceLandingTemplate } from "@/components/services/ServiceLandingTemplate";
 import { JsonLd } from "@/components/utils/JsonLd";
@@ -56,9 +57,23 @@ export default function CustomSoftwareDevelopmentPage() {
       <ServiceLandingTemplate
         content={customSoftwareDevelopmentContent}
         customSections={{
+          "after-proof": (
+            <ServiceNarrativeSection
+              blocks={[
+                {
+                  id: "vilaasa-proof",
+                  heading: "Proof: Vilaasa Estates",
+                  paragraphs: [
+                    "We built vilaasaestates.com with a custom admin dashboard, a channel partner portal and an investor area, so the Vilaasa team manages listings and enquiries without a developer. [See the case study](/case-studies/vilaasa-estates).",
+                  ],
+                },
+              ]}
+            />
+          ),
           "after-deliverables": (
             <ServiceComparisonTable
               id="custom-crm-vs-zoho-hubspot"
+              variant="versus"
               heading="Should you build a custom CRM or use Zoho or HubSpot?"
               caption="Comparison of using Zoho/HubSpot versus building a custom CRM"
               columns={["Use Zoho, HubSpot or similar when", "Build custom when"]}
@@ -73,7 +88,7 @@ export default function CustomSoftwareDevelopmentPage() {
                 ],
                 [
                   "You need something running quickly",
-                  "You need close links to your own systems or an older tool",
+                  "You need close links to your own systems, Tally or an older tool",
                 ],
               ]}
               footerNote="We can help either way. If Zoho or HubSpot is the better fit, we'll set it up, customise it and automate it for you."

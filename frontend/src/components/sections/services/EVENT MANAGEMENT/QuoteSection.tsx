@@ -31,7 +31,7 @@ export const QuoteSection = () => {
           {/* Left Side: Eyebrow */}
           <div className="md:w-1/4 shrink-0 flex flex-col items-start relative z-10 pt-2">
             <h3 className="text-primary font-bricolage text-lg md:text-xl lg:text-xl tracking-[0.15em] uppercase font-semibold mb-4">
-              THE <WavyUnderline>OUTCOME </WavyUnderline>
+              WHY CLIENTS PICK EYELEVEL <WavyUnderline>FOR EVENTS</WavyUnderline>
             </h3>
           </div>
 
@@ -40,10 +40,14 @@ export const QuoteSection = () => {
 
           {/* Right Side: Quote */}
           <div className="md:w-3/4 relative z-10">
-            <span className="text-4xl md:text-5xl text-primary/40 font-dela leading-none block mb-4">“</span>
             <p className="font-bricolage text-xl md:text-2xl lg:text-[28px] text-white/90 leading-relaxed font-light">
-              Most event companies focus on what happens at the venue. Most marketing agencies have never run an event on the ground. EyeLevel does both.
+              Most event companies focus on what happens at the venue. Most marketing agencies have never run an event on the ground. EyeLevel does both. We plan the event and its marketing together from the start, instead of stitching them together the week before.
             </p>
+            <ul className="mt-8 list-disc space-y-3 pl-5 font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
+              <li>We&rsquo;ve run a full league as well as one-day events, covering teams, fixtures, sponsors, broadcast and fan content.</li>
+              <li>Sponsor decks, ads, branding, video and social media are all done in-house at our Chennai studio.</li>
+              <li>Akmal spent 15 years on the client side across India, the US, the UK and the UAE. We know how clients want their events planned and reported.</li>
+            </ul>
           </div>
         </motion.div>
       </div>

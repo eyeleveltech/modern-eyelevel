@@ -16,6 +16,7 @@ import WhyEyeLevelExists from "@/components/sections/about/aboutWhyEyeLevelExist
 import Leadership from "@/components/sections/about/aboutLeadership";
 import Beliefs from "@/components/sections/about/aboutBeliefs";
 import Numbers from "@/components/sections/about/aboutNumbers";
+import Location from "@/components/sections/about/aboutLocation";
 import JoinUs from "@/components/sections/about/aboutJoinUs";
 
 export const metadata: Metadata = buildMetadata({
@@ -23,7 +24,6 @@ export const metadata: Metadata = buildMetadata({
   description:
     "EyeLevel Growth Studio is a Chennai marketing and tech agency started by a marketing head who spent 15 years as the client. Meet the founders and team.",
   keywords: [
-    "fractional CMO India",
     "extended marketing team",
     "digital marketing agency Chennai",
     "client-side marketing leadership",
@@ -56,6 +56,7 @@ export default function AboutPage() {
       <Leadership />
       <Beliefs />
       <Numbers />
+      <Location />
       <JoinUs />
       <FAQSection faqs={faqs["About Us"]} bgClass="#1a2f28" />
       <EnhancedFooter showCTA={false} mascotBgClass="bg-secondary" />

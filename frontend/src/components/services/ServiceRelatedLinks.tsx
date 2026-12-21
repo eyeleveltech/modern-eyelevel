@@ -24,11 +24,11 @@ export function ServiceRelatedLinks({
       aria-label={heading}
       className={`relative z-10 border-t border-white/10 px-4 py-12 ${bgClass}`}
     >
-      <div className="mx-auto max-w-6xl">
-        <h2 className="mb-6 text-center font-dela text-lg uppercase text-primary md:text-xl">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <h2 className="font-dela text-lg uppercase text-primary md:text-xl">
           {heading}
         </h2>
-        <div className="flex flex-wrap items-center justify-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {links.map((link) => (
             <Link
               key={link.href}

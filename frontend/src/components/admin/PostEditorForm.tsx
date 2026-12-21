@@ -92,7 +92,7 @@ export function PostEditorForm({ mode, postId }: PostEditorFormProps) {
     "Ready to Turn Insights Into Revenue?"
   );
   const [ctaDescription, setCtaDescription] = useState(
-    "Book a strategy session with Eyelevel Growth Studio to build repeatable marketing systems for your brand."
+    "Book a strategy session with EyeLevel Growth Studio to build repeatable marketing systems for your brand."
   );
   const [ctaBtnText, setCtaBtnText] = useState("Book a Strategy Call");
   const [ctaBtnLink, setCtaBtnLink] = useState("/booking");

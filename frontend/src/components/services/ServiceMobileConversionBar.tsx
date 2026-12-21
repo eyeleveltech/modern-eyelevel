@@ -1,11 +1,15 @@
 "use client";
 
 import { MessageCircle, Phone } from "lucide-react";
+import type { ServiceMobileBarContent } from "@/types/serviceLanding";
 
 interface ServiceMobileConversionBarProps {
   serviceName: string;
   phoneHref?: string;
   whatsappDigits?: string;
+  /** Page-specific WhatsApp message and form button. Replaces "Call Us". */
+  content?: ServiceMobileBarContent;
+  ctaHref?: string;
 }
 
 const DEFAULT_PHONE_HREF = "tel:+919789099499";
@@ -15,9 +19,12 @@ export function ServiceMobileConversionBar({
   serviceName,
   phoneHref = DEFAULT_PHONE_HREF,
   whatsappDigits = DEFAULT_WHATSAPP_DIGITS,
+  content,
+  ctaHref = "#service-lead-form-hero",
 }: ServiceMobileConversionBarProps) {
   const whatsappHref = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-    `Hi! I'm interested in ${serviceName} at Eyelevel Growth Studio.`,
+    content?.whatsappMessage ??
+      `Hi! I'm interested in ${serviceName} at EyeLevel Growth Studio.`,
   )}`;
 
   return (
@@ -41,11 +48,13 @@ export function ServiceMobileConversionBar({
       >
         <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
           <a
-            href={phoneHref}
+            href={content ? ctaHref : phoneHref}
             className="flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-primary-foreground bg-brand-yellow px-4 py-2 font-bricolage text-sm font-semibold text-primary-foreground shadow-neo-sm"
           >
-            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Call Us</span>
+            {!content && (
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+            <span>{content ? content.ctaLabel : "Call Us"}</span>
           </a>
 
           <a
@@ -55,7 +64,7 @@ export function ServiceMobileConversionBar({
             className="flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[#0a0a0a] bg-[#25D366] px-4 py-2 font-bricolage text-sm font-semibold text-[#0a0a0a] shadow-neo-sm"
           >
             <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>WhatsApp</span>
+            <span>{content ? "WhatsApp us" : "WhatsApp"}</span>
           </a>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import GreenButton from "@/components/shared/GreenButton";
 import type {
   ServiceFinalCtaContent,
   ServiceFormConfig,
   ServiceIdentityContent,
 } from "@/types/serviceLanding";
+import { RichText } from "./RichText";
 import { renderHeadingWithUnderline } from "./headingUtils";
 
 interface ServiceFinalCTAProps {
@@ -27,19 +27,13 @@ export function ServiceFinalCTA({
   return (
     <section
       id="service-final-cta"
-      className="relative z-10 bg-secondary px-4 py-16 md:py-[100px]"
+      className="relative z-10 bg-secondary px-4 py-16 md:py-28"
     >
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="text-center lg:col-span-6 lg:pt-4 lg:text-left">
-            <div className="w-fit mx-auto lg:mx-0">
-              <GreenButton align="start">
-                {finalCta.eyebrow || "Get Started"}
-              </GreenButton>
-            </div>
-
+          <div className="lg:sticky lg:top-32 lg:col-span-6 lg:self-start">
             {headingSlot ?? (
-              <h2 className="font-dela text-2xl uppercase leading-tight text-primary md:text-4xl lg:text-5xl">
+              <h2 className="font-dela text-[1.7rem] uppercase leading-[1.12] text-primary text-balance sm:text-3xl md:text-4xl lg:text-5xl">
                 {renderHeadingWithUnderline(
                   finalCta.heading,
                   finalCta.headingUnderline,
@@ -48,9 +42,20 @@ export function ServiceFinalCTA({
             )}
 
             {copySlot ?? (
-              <p className="mt-5 max-w-xl font-bricolage text-base leading-relaxed text-foreground/80 mx-auto lg:mx-0 md:text-lg">
-                {finalCta.description}
+              <p className="mt-5 max-w-xl font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
+                <RichText text={finalCta.description} />
               </p>
+            )}
+
+            {finalCta.founderLine && (
+              <figure className="mt-8 max-w-xl border-t border-white/15 pt-6">
+                <blockquote className="font-bricolage text-lg leading-relaxed text-foreground md:text-xl">
+                  &ldquo;{finalCta.founderLine}&rdquo;
+                </blockquote>
+                <figcaption className="mt-3 font-bricolage text-sm text-primary md:text-base">
+                  Akmal Rahman, Co-Founder
+                </figcaption>
+              </figure>
             )}
           </div>
 

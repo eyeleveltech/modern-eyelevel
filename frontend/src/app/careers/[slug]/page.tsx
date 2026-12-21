@@ -66,11 +66,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!("job" in res)) {
       return buildMetadata({
         title: res.notFound
-          ? "Job Not Found | Eyelevel Growth Studio"
-          : "Careers | Eyelevel Growth Studio",
+          ? "Job Not Found | EyeLevel Growth Studio"
+          : "Careers | EyeLevel Growth Studio",
         description: res.notFound
           ? "The requested career listing could not be found."
-          : "Explore open career roles at Eyelevel Growth Studio.",
+          : "Explore open career roles at EyeLevel Growth Studio.",
         keywords: ["career listing", "marketing jobs"],
         canonical: `${baseUrl}/careers`,
         url: `${baseUrl}/careers/${slug}`,
@@ -81,8 +81,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const job = res.job;
     const jobUrl = `${baseUrl}/careers/${slug}`;
     return buildMetadata({
-      title: `${job.title} | Careers at Eyelevel Growth Studio`,
-      description: job.shortDescription || `Apply for ${job.title} at Eyelevel Growth Studio.`,
+      title: `${job.title} | Careers at EyeLevel Growth Studio`,
+      description: job.shortDescription || `Apply for ${job.title} at EyeLevel Growth Studio.`,
       keywords: [
         job.title,
         ...(job.department ? [`${job.department} jobs`] : []),
@@ -97,7 +97,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const job = jobListings[slug];
   if (!job) {
     return buildMetadata({
-      title: "Job Not Found | Eyelevel Growth Studio",
+      title: "Job Not Found | EyeLevel Growth Studio",
       description: "The requested career listing could not be found.",
       keywords: ["job not found", "career listing", "marketing jobs"],
       canonical: `${baseUrl}/careers`,
@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const jobUrl = `${baseUrl}/careers/${slug}`;
   return buildMetadata({
-    title: `${job.title} | Careers at Eyelevel Growth Studio`,
+    title: `${job.title} | Careers at EyeLevel Growth Studio`,
     description: job.shortDescription,
     keywords: [
       job.title,
@@ -154,7 +154,7 @@ export default async function JobDetailsPage({ params }: PageProps) {
     const schemas: Record<string, unknown>[] = [
       webPageSchema({
         url: jobUrl,
-        name: `${apiJob.title} | Careers at Eyelevel Growth Studio`,
+        name: `${apiJob.title} | Careers at EyeLevel Growth Studio`,
         description: apiJob.shortDescription || apiJob.title,
       }),
       breadcrumbSchema([
@@ -200,7 +200,7 @@ export default async function JobDetailsPage({ params }: PageProps) {
         schema={[
           webPageSchema({
             url: jobUrl,
-            name: `${staticJob.title} | Careers at Eyelevel Growth Studio`,
+            name: `${staticJob.title} | Careers at EyeLevel Growth Studio`,
             description: staticJob.shortDescription,
           }),
           breadcrumbSchema([

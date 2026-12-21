@@ -1,3 +1,4 @@
+import type { ClientBrand } from "@/data/clientBrands";
 import type { FaqEntry } from "@/hooks/schemas";
 
 export type ServiceIconName =
@@ -50,11 +51,26 @@ export interface ServiceHeroContent {
   highlights?: string[];
   ctaLabel: string;
   ctaHref?: string;
+  secondaryLink?: { label: string; href: string };
+  /** Short line under the button. May contain `[label](href)` links. */
+  ctaNote?: string;
+}
+
+export interface ServiceClientStripContent {
+  heading: string;
+  brands: ClientBrand[];
+}
+
+export interface ServiceMobileBarContent {
+  whatsappMessage: string;
+  ctaLabel: string;
 }
 
 export interface ServiceDeliverableItem {
   title: string;
-  description: string;
+  description?: string;
+  /** Shown as a checklist when the item covers several things. */
+  points?: string[];
   icon?: ServiceIconName;
   tags?: string[];
 }
@@ -64,11 +80,13 @@ export interface ServiceDeliverablesContent {
   headingUnderline?: string;
   intro?: string;
   items: ServiceDeliverableItem[];
+  /** Paragraph shown below the items. May contain `[label](href)` links. */
+  outro?: string;
 }
 
 export interface ServiceProcessStep {
   stepNumber?: number | string;
-  title: string;
+  title?: string;
   description: string;
 }
 
@@ -77,6 +95,9 @@ export interface ServiceProcessContent {
   headingUnderline?: string;
   intro?: string;
   steps: ServiceProcessStep[];
+  closingCopy?: string;
+  ctaText?: string;
+  ctaHref?: string;
 }
 
 export interface ServiceClientLogo {
@@ -118,6 +139,8 @@ export interface ServiceQuoteFactorsContent {
   heading: string;
   headingUnderline?: string;
   intro: string;
+  /** The intro already names every factor, so they are not listed again. */
+  factorsInIntro?: boolean;
   factors: ServiceQuoteFactor[];
   closingCopy?: string;
   ctaText: string;
@@ -132,7 +155,7 @@ export type ServiceOptionalSectionPlacement =
   | "after-quote-factors";
 
 export interface ServiceOptionalSectionItem {
-  title: string;
+  title?: string;
   description: string;
   badge?: string;
 }
@@ -144,8 +167,12 @@ export interface ServiceOptionalSection {
   heading: string;
   headingUnderline?: string;
   intro?: string;
+  /** Line shown just above the items. */
+  itemsIntro?: string;
   layout?: "grid" | "split" | "checklist";
   items: ServiceOptionalSectionItem[];
+  /** Paragraphs shown below the items. May contain `[label](href)` links. */
+  outro?: string[];
 }
 
 export interface ServiceFormQuestion {
@@ -154,8 +181,6 @@ export interface ServiceFormQuestion {
 }
 
 export interface ServiceFormConfig {
-  budgetOptional: boolean;
-  budgetOptions?: string[];
   messagePlaceholder: string;
   submitLabel: string;
   leadSource: string;
@@ -167,14 +192,7 @@ export interface ServiceFinalCtaContent {
   heading: string;
   headingUnderline?: string;
   description: string;
-}
-
-export interface ServiceAuthorContent {
-  name?: string;
-  title?: string;
-  profileUrl?: string;
-  lastUpdated?: string;
-  lastUpdatedLabel?: string;
+  founderLine?: string;
 }
 
 export interface ServiceLandingContent {
@@ -184,11 +202,13 @@ export interface ServiceLandingContent {
   hero: ServiceHeroContent;
   deliverables: ServiceDeliverablesContent;
   process: ServiceProcessContent;
+  clients?: ServiceClientStripContent;
+  mobileBar?: ServiceMobileBarContent;
   proof?: ServiceProofContent;
   quoteFactors: ServiceQuoteFactorsContent;
+  faqHeading?: string;
   faqs: FaqEntry[];
   form: ServiceFormConfig;
   finalCta: ServiceFinalCtaContent;
-  author?: ServiceAuthorContent;
   optionalSections?: ServiceOptionalSection[];
 }

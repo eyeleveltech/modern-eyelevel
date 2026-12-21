@@ -24,24 +24,54 @@ import FAQSection from "@/components/sections/shared/FAQSection";
 
 const benefits = [
   {
-    icon: TrendingUp,
-    title: "Growth Opportunities",
-    description: "Learn from industry experts and grow your career with us.",
+    icon: Briefcase,
+    title: "Named client brands",
+    description:
+      "You work on named client brands. Recent work includes Right Hospitals, Her Will, VERTX and the Tamil Nadu Pickleball Association.",
   },
   {
-    icon: Users,
-    title: "Collaborative Culture",
-    description: "Work with a diverse team of creative problem-solvers.",
+    icon: TrendingUp,
+    title: "Marketing and tech",
+    description:
+      "You learn across marketing and tech. Ads, content, AI video tools, websites and AI agents are all handled by one team.",
   },
   {
     icon: Zap,
-    title: "Flexible Work",
-    description: "Remote-friendly environment with flexible working hours.",
+    title: "AI tools every day",
+    description:
+      "You'll use AI tools every day, and we expect you to check what they produce before you use it.",
   },
   {
-    icon: Briefcase,
-    title: "Impactful Work",
-    description: "Work on projects that drive real business results.",
+    icon: Users,
+    title: "Work that goes live",
+    description:
+      "You'll see your work go live. Reels get posted, ad budgets get spent and websites get launched.",
+  },
+];
+
+const hiringSteps = [
+  {
+    title: "Apply",
+    description:
+      "Pick a role, or send a general application with your CV and two or three pieces of work.",
+  },
+  {
+    title: "Short call",
+    description:
+      "We talk about what you've done and what you want to learn.",
+  },
+  {
+    title: "Small task",
+    description:
+      "A practical task that reflects the actual job, like editing a reel, planning an ad campaign or a small build.",
+  },
+  {
+    title: "Meet the founders",
+    description: "A conversation with Akmal or Jameel.",
+  },
+  {
+    title: "Offer",
+    description: "",
   },
 ];
 
@@ -166,12 +196,12 @@ export default function CareersClient({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl lg:text-8xl font-dela mb-6 uppercase text-primary"
+            className="text-4xl md:text-6xl lg:text-7xl font-dela mb-6 uppercase text-primary"
           >
             <span className="relative inline-block">
-              BUIL
+              CAREER
               <span className="relative inline-block">
-                D
+                S
                 {anim1 && (
                   <ClientLottie
                     lottieRef={lottieRef1}
@@ -188,10 +218,11 @@ export default function CareersClient({
               </span>
             </span>{" "}
 
+            AT{" "}
             <span className="relative inline-block">
-              YOU
+              EYELEVE
               <span className="relative inline-block">
-                R
+                L
                 {anim2 && (
                   <ClientLottie
                     lottieRef={lottieRef2}
@@ -204,7 +235,7 @@ export default function CareersClient({
               </span>
             </span>{" "}
             <span className="text-4xl md:text-6xl lg:text-7xl">
-              CAREER <WavyUnderline>WITH US</WavyUnderline>
+              GROWTH <WavyUnderline>STUDIO</WavyUnderline>
             </span>
           </motion.h1>
 
@@ -215,8 +246,11 @@ export default function CareersClient({
             className="text-lg md:text-xl max-w-3xl mx-auto font-bricolage"
             style={{ color: "rgba(248, 255, 232, 0.7)" }}
           >
-            Join a team of passionate marketers, strategists, and creatives who
-            are reshaping how businesses grow in the digital age.
+            EyeLevel Growth Studio is hiring marketers, video editors, designers
+            and developers in Chennai. You&apos;ll work on real client brands,
+            not practice projects: hospitals, D2C brands, sports leagues and
+            companies abroad. We hire full-time staff and interns. See the open
+            roles below, or send a general application.
           </motion.p>
         </div>
       </section>
@@ -230,10 +264,18 @@ export default function CareersClient({
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <GreenButton>Why Join Us</GreenButton>
+            <GreenButton>Why join us</GreenButton>
             <h2 className="text-3xl md:text-5xl font-dela uppercase text-primary">
-              PERKS & <WavyUnderline>BENEFITS</WavyUnderline>
+              What is it like to work at <WavyUnderline>EyeLevel?</WavyUnderline>
             </h2>
+            <p
+              className="mt-6 text-base md:text-lg font-bricolage"
+              style={{ color: "rgba(248, 255, 232, 0.7)" }}
+            >
+              You&apos;ll work closely with the founders and the rest of the team.
+              The person planning a campaign usually sits in the same room as
+              the person editing the reel.
+            </p>
           </motion.div>
 
           <motion.div
@@ -279,6 +321,13 @@ export default function CareersClient({
                 </motion.div>
               ))}
             </div>
+            <p
+              className="mt-10 border-t border-black/10 pt-6 text-center text-sm md:text-base font-bricolage"
+              style={{ color: "rgba(10, 10, 10, 0.75)" }}
+            >
+              <strong>Work setup:</strong> On-site at our office in Ekkatuthangal,
+              Chennai.
+            </p>
           </motion.div>
         </div>
       </section>
@@ -298,9 +347,9 @@ export default function CareersClient({
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <GreenButton>Open Positions</GreenButton>
+            <GreenButton>Now hiring</GreenButton>
             <h2 className="text-3xl md:text-5xl font-dela uppercase text-primary">
-              JOIN THE <WavyUnderline>TEAM</WavyUnderline>
+              Open <WavyUnderline>roles</WavyUnderline>
             </h2>
           </motion.div>
 
@@ -320,7 +369,7 @@ export default function CareersClient({
               {loadError ? (
                 <div className="rounded-2xl border-2 border-[#0a0a0a] bg-white/70 p-8 text-center font-bricolage text-[#173229]">
                   <p className="font-semibold mb-1">
-                    Open positions are temporarily unavailable.
+                    Open roles are temporarily unavailable.
                   </p>
                   <p className="text-sm opacity-75">
                     Please refresh in a moment or send us a general application below.
@@ -329,10 +378,10 @@ export default function CareersClient({
               ) : activePositions.length === 0 ? (
                 <div className="rounded-2xl border-2 border-[#0a0a0a] bg-white/70 p-8 text-center font-bricolage text-[#173229]">
                   <p className="font-semibold mb-1">
-                    No open positions right now.
+                    No open roles right now.
                   </p>
                   <p className="text-sm opacity-75">
-                    We&apos;re always glad to hear from great talent — send your resume below.
+                    Send a general application and we&apos;ll keep it on file.
                   </p>
                 </div>
               ) : (
@@ -396,7 +445,7 @@ export default function CareersClient({
 
                       <Button asChild className="rounded-full shrink-0">
                         <Link href={`/careers/${position.slug}`}>
-                          I'm Interested
+                          View role
                           <ArrowRight className="ml-2 w-4 h-4" />
                         </Link>
                       </Button>
@@ -407,6 +456,52 @@ export default function CareersClient({
               )}
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Hiring steps */}
+      <section className="px-4 relative bg-background pt-[100px] pb-10">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <GreenButton>The process</GreenButton>
+            <h2 className="text-3xl md:text-5xl font-dela uppercase text-primary">
+              How does <WavyUnderline>hiring work?</WavyUnderline>
+            </h2>
+          </motion.div>
+          <ol className="space-y-4">
+            {hiringSteps.map((step, index) => (
+              <motion.li
+                key={step.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.05 }}
+                className="flex items-start gap-4 md:gap-6 rounded-2xl p-6 bg-primary/10 border-2 border-primary/10"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-dela text-sm text-forest-dark">
+                  {index + 1}
+                </span>
+                <div className={step.description ? "" : "self-center"}>
+                  <h3 className="text-lg font-dela uppercase text-white">
+                    {step.title}
+                  </h3>
+                  {step.description && (
+                    <p
+                      className="mt-2 text-sm md:text-base font-bricolage leading-relaxed"
+                      style={{ color: "rgba(248, 255, 232, 0.7)" }}
+                    >
+                      {step.description}
+                    </p>
+                  )}
+                </div>
+              </motion.li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -428,8 +523,8 @@ export default function CareersClient({
               className="text-lg mb-8 font-bricolage"
               style={{ color: "rgba(248, 255, 232, 0.7)" }}
             >
-              We're always looking for exceptional talent. Send us your resume
-              and tell us how you can contribute to our growth story.
+              We&apos;re always happy to meet good people. Send us your CV, a few
+              pieces of work and a short note on what you&apos;d like to do here.
             </p>
 
             <Button
@@ -438,7 +533,7 @@ export default function CareersClient({
               className="group px-10 py-7 text-base md:text-lg font-semibold"
             >
               <Link href="/careers/general-application">
-                Send Your Resume
+                Send a general application
                 <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>

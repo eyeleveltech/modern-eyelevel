@@ -11,9 +11,22 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { ArrowRight, CheckCircle, Calendar, Mail, Send, ShieldCheck, Underline } from "lucide-react";
+import { ArrowRight, CheckCircle, Calendar, Mail, Send, ShieldCheck } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { sanitizePhoneInput, validatePhoneNumber } from "@/lib/phoneValidation";
+
+const SERVICE_OPTIONS = [
+  "Ads",
+  "ChatGPT ads",
+  "Social media",
+  "SEO and AI search",
+  "AI video",
+  "Website",
+  "App or game",
+  "AI agent or CRM",
+  "Event",
+  "Something else",
+] as const;
 
 const contactSchema = z.object({
   name: z
@@ -35,6 +48,21 @@ const contactSchema = z.object({
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: error });
       }
     }),
+  isWhatsApp: z.boolean().optional(),
+  email: z
+    .string()
+    .trim()
+    .min(1, "Work email is required")
+    .email("Enter a valid email address")
+    .max(254, "Email must be less than 254 characters"),
+  service: z.enum(SERVICE_OPTIONS, {
+    errorMap: () => ({ message: "Choose what you need" }),
+  }),
+  budgetRange: z
+    .string()
+    .trim()
+    .max(100, "Budget range must be less than 100 characters")
+    .optional(),
   message: z
     .string()
     .trim()
@@ -78,7 +106,7 @@ const ContactFormSection = () => {
       setIsSubmitted(true);
       toast({
         title: "Message sent!",
-        description: "We'll get back to you after reviewing your message.",
+        description: "Someone from EyeLevel will read it and get back to you by phone or email.",
       });
       reset();
     } catch {
@@ -107,7 +135,7 @@ const ContactFormSection = () => {
               <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela leading-[1.2] uppercase text-center lg:text-left break-words">
                 <span className="block mb-1 text-primary">30 MINUTES</span>
                 <span className="block mb-1 text-primary">NO PITCH DECK</span>
-                <span className="block mb-1 text-primary">WE WILL TELL YOU</span>
+                <span className="block mb-1 text-primary">WE&apos;LL TELL YOU</span>
                 <span className="block mt-1"><WavyUnderline>WHAT WE SEE</WavyUnderline></span>
               </h2>
             </div>
@@ -121,7 +149,7 @@ const ContactFormSection = () => {
                 <Button className="w-full flex items-center justify-center gap-1 sm:gap-3 text-[12px] min-[380px]:text-[13px] sm:text-base px-1 sm:px-6 py-4 h-auto whitespace-normal rounded-full font-semibold transition-transform hover:translate-y-1 hover:shadow-none text-forest-dark"
                 >
                   <Calendar className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
-                  <span className="text-center leading-tight">Book a free 30-min diagnostic</span>
+                  <span className="text-center leading-tight">Book a free 30-minute call</span>
                   <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
@@ -150,7 +178,7 @@ const ContactFormSection = () => {
           >
 
             <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela mb-8 text-primary uppercase whitespace-normal text-center lg:text-left break-words">
-              OR SEND US <br className="hidden lg:block" /> <WavyUnderline>MESSAGE</WavyUnderline>
+              Send us <br className="hidden lg:block" /> <WavyUnderline>a message</WavyUnderline>
             </h2>
             <div
               className="rounded-3xl p-6 md:p-8 flex-1 flex flex-col justify-center border border-white/10"
@@ -170,12 +198,12 @@ const ContactFormSection = () => {
                   <h3
                     className="text-2xl font-dela mb-4 text-white"
                   >
-                    Got it.
+                    Thanks. We&apos;ve got your message.
                   </h3>
                   <p
                     className="mb-6 font-bricolage text-white/70"
                   >
-                    We will review your message and be in touch shortly.
+                    Someone from EyeLevel will read it and get back to you by phone or email. If it&apos;s urgent, call or WhatsApp us on +91 97890 99499.
                   </p>
                   <Button
                     onClick={() => setIsSubmitted(false)}
@@ -191,7 +219,7 @@ const ContactFormSection = () => {
                       htmlFor="name"
                       className="font-medium font-bricolage text-white/90"
                     >
-                      Your Name *
+                      Name *
                     </Label>
                     <Input
                       id="name"
@@ -208,30 +236,10 @@ const ContactFormSection = () => {
 
                   <div>
                     <Label
-                      htmlFor="company"
-                      className="font-medium font-bricolage text-white/90"
-                    >
-                      Company Name *
-                    </Label>
-                    <Input
-                      id="company"
-                      {...register("company")}
-                      placeholder="Acme Inc."
-                      className="mt-2 rounded-xl font-bricolage placeholder:text-white/30 border-white/10 text-white bg-white/5 h-12 focus-visible:ring-primary"
-                    />
-                    {errors.company && (
-                      <p className="text-red-400 text-sm mt-1">
-                        {errors.company.message}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <Label
                       htmlFor="phone"
                       className="font-medium font-bricolage text-white/90"
                     >
-                      Phone Number *
+                      Phone *
                     </Label>
                     <Input
                       id="phone"
@@ -264,6 +272,90 @@ const ContactFormSection = () => {
                         {errors.phone.message}
                       </p>
                     )}
+                    <label className="mt-3 flex items-center gap-2 text-sm font-bricolage text-white/70">
+                      <input
+                        type="checkbox"
+                        {...register("isWhatsApp")}
+                        className="h-4 w-4 accent-primary"
+                      />
+                      This is my WhatsApp
+                    </label>
+                  </div>
+
+                  <div>
+                    <Label htmlFor="email" className="font-medium font-bricolage text-white/90">
+                      Work email *
+                    </Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      autoComplete="email"
+                      {...register("email")}
+                      placeholder="you@company.com"
+                      className="mt-2 rounded-xl font-bricolage placeholder:text-white/30 border-white/10 text-white bg-white/5 h-12 focus-visible:ring-primary"
+                    />
+                    {errors.email && (
+                      <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label
+                      htmlFor="company"
+                      className="font-medium font-bricolage text-white/90"
+                    >
+                      Company *
+                    </Label>
+                    <Input
+                      id="company"
+                      {...register("company")}
+                      placeholder="Acme Inc."
+                      className="mt-2 rounded-xl font-bricolage placeholder:text-white/30 border-white/10 text-white bg-white/5 h-12 focus-visible:ring-primary"
+                    />
+                    {errors.company && (
+                      <p className="text-red-400 text-sm mt-1">
+                        {errors.company.message}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="service" className="font-medium font-bricolage text-white/90">
+                      What do you need? *
+                    </Label>
+                    <select
+                      id="service"
+                      defaultValue=""
+                      {...register("service")}
+                      className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 h-12 px-3 text-base md:text-sm font-bricolage text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary [&>option]:text-black"
+                    >
+                      <option value="" disabled>
+                        Choose one
+                      </option>
+                      {SERVICE_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    {errors.service && (
+                      <p className="text-red-400 text-sm mt-1">{errors.service.message}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <Label htmlFor="budgetRange" className="font-medium font-bricolage text-white/90">
+                      Budget range (optional)
+                    </Label>
+                    <Input
+                      id="budgetRange"
+                      {...register("budgetRange")}
+                      placeholder="A rough range is fine"
+                      className="mt-2 rounded-xl font-bricolage placeholder:text-white/30 border-white/10 text-white bg-white/5 h-12 focus-visible:ring-primary"
+                    />
+                    {errors.budgetRange && (
+                      <p className="text-red-400 text-sm mt-1">{errors.budgetRange.message}</p>
+                    )}
                   </div>
 
                   <div>
@@ -271,7 +363,7 @@ const ContactFormSection = () => {
                       htmlFor="message"
                       className="font-medium font-bricolage text-white/90"
                     >
-                      What does your marketing look like today and what are you trying to fix? *
+                      What are you trying to fix? *
                     </Label>
                     <Textarea
                       id="message"
@@ -300,7 +392,7 @@ const ContactFormSection = () => {
                   <div className="flex items-start justify-center gap-2 sm:gap-3 mt-4 text-white/60 font-bricolage text-xs sm:text-sm text-center">
                     <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-primary mt-0.5 sm:mt-0" />
                     <p>
-                      We review every inquiry promptly. If it is urgent, <br className="hidden xl:block" /> call <span className="whitespace-nowrap text-white/80">+91 97890 99499</span> directly.
+                      We read every message. If it&apos;s urgent, call <span className="whitespace-nowrap text-white/80">+91 97890 99499</span>.
                     </p>
                   </div>
                 </form>

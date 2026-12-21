@@ -2,18 +2,41 @@
   RewriteEngine On
   RewriteBase /
 
-  # Legacy industry URLs -> current /industries/* routes.
-  RewriteRule ^real-estate-marketing-agency/?$ /industries/real-estate [R=301,L]
-  RewriteRule ^it-saas-marketing-agency/?$ /industries/it-saas [R=301,L]
-  RewriteRule ^healthcare-marketing-agency/?$ /industries/healthcare [R=301,L]
-  RewriteRule ^automotive-marketing-agency/?$ /industries/automotive [R=301,L]
-  RewriteRule ^manufacturing-b2b-marketing-agency/?$ /industries/manufacturing-b2b [R=301,L]
-  RewriteRule ^b2b-marketing-agency/?$ /industries/manufacturing-b2b [R=301,L]
+  # Industry pages were removed: industry URLs -> services hub.
+  RewriteRule ^industries(/.*)?$ /services [R=301,L]
+  RewriteRule ^(real-estate|it-saas|healthcare|automotive|manufacturing-b2b|b2b|education|sports|pickleball|fintech)-marketing-agency/?$ /services [R=301,L]
+  RewriteRule ^education-digital-marketing-services/?$ /services [R=301,L]
+  RewriteRule ^pickleball-agency/?$ /services [R=301,L]
 
-  # Legacy URLs with no current equivalent -> industries hub.
-  RewriteRule ^(education|sports|pickleball|fintech)-marketing-agency/?$ /industries [R=301,L]
-  RewriteRule ^education-digital-marketing-services/?$ /industries [R=301,L]
-  RewriteRule ^pickleball-agency/?$ /industries [R=301,L]
+  # Old service and sub-service pages -> new service pages.
+  RewriteRule ^services/ai-and-video-production(/.*)?$ /services/ai-video-production [R=301,L]
+  RewriteRule ^services/organic-marketing(/.*)?$ /services/seo-aeo-geo [R=301,L]
+  RewriteRule ^services/website-and-app-development/mobile-app-development/?$ /services/app-development [R=301,L]
+  RewriteRule ^services/website-and-app-development(/.*)?$ /services/web-development [R=301,L]
+  RewriteRule ^services/performance-marketing/website-landing-page-development/?$ /services/web-development [R=301,L]
+  RewriteRule ^services/(performance-marketing|social-media-management|event-management)/[^/]+/?$ /services/$1 [R=301,L]
+  RewriteRule ^services/events(/.*)?$ /services/event-management [R=301,L]
+
+  # Obsolete service URLs -> new service pages (mirrors next.config.ts).
+  RewriteRule ^services/whatsapp-marketing/?$ /services/ai-agent-development [R=301,L]
+  RewriteRule ^services/ai-era-seo/?$ /services/seo-aeo-geo [R=301,L]
+  RewriteRule ^services/content-and-creative/?$ /services/ai-video-production [R=301,L]
+  RewriteRule ^services/linkedin-b2b-marketing/?$ /services/performance-marketing [R=301,L]
+  RewriteRule ^services/cro-and-funnel-design/?$ /services/web-development [R=301,L]
+  RewriteRule ^services/revenue-attribution-dashboard/?$ /services/custom-software-development [R=301,L]
+  RewriteRule ^services/brand-and-identity/?$ /services/social-media-management [R=301,L]
+  RewriteRule ^services/website-design-and-development/?$ /services/web-development [R=301,L]
+
+  # Old service URLs still linked from published blog posts.
+  RewriteRule ^services/ai-marketing/?$ /services/ai-agent-development [R=301,L]
+  RewriteRule ^services/influencer-marketing/?$ /services/social-media-management [R=301,L]
+  RewriteRule ^services/sports-marketing/?$ /services/event-management [R=301,L]
+
+  # Legacy career links (roles are closed).
+  RewriteRule ^careers/(head-of-creative--strategy|visualizer--senior-graphic-designer|django--devops-engineer)/?$ /careers [R=301,L]
+
+  # Merged blog category.
+  RewriteRule ^blog/category/ai/?$ /blog/category/ai-marketing [R=301,L]
 
   # Block junk query strings like ?161df1950567902.html (not real pages)
   RewriteCond %{QUERY_STRING} ^[0-9a-f]{8,}\.html=?$ [NC]
@@ -28,11 +51,11 @@
   RewriteRule ^how-we-work/?$ /about [R=301,L]
   RewriteRule ^about-us/?$ /about [R=301,L]
   RewriteRule ^contact-us/?$ /contact [R=301,L]
-  # Portfolio moved to its own standalone site — retire the old routes.
-  RewriteRule ^works?/?$ / [R=301,L]
-  RewriteRule ^portfolio(/.*)?$ / [R=301,L]
-  RewriteRule ^terms-and-conditions/?$ /terms-and-condition [R=301,L]
-  RewriteRule ^terms-conditions/?$ /terms-and-condition [R=301,L]
+  # Old portfolio routes -> the work hub.
+  RewriteRule ^works?/?$ /case-studies [R=301,L]
+  RewriteRule ^portfolio(/.*)?$ /case-studies [R=301,L]
+  RewriteRule ^terms-and-conditions?/?$ /terms [R=301,L]
+  RewriteRule ^terms-conditions/?$ /terms [R=301,L]
 
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d
@@ -42,7 +65,7 @@
   # everything (which would make every typo a soft 404 with a 200 status).
   # This list MUST mirror src/AppRoutes.tsx — update both together when adding
   # a page, or the new route will 404 in production while working in dev.
-  RewriteCond %{REQUEST_URI} !^/(?:$|about/?$|contact/?$|booking/?$|apply/?$|thank-you/?$|3-websites-free/?$|free-wedding-film/?$|privacy-policy/?$|terms-and-condition/?$|services/?$|services/[^/]+/?$|industries/?$|industries/[^/]+/?$|careers/?$|careers/[^/]+/?$|blog/?$|blog/category/[^/]+/?$|blog/[^/]+/?$) [NC]
+  RewriteCond %{REQUEST_URI} !^/(?:$|about/?$|contact/?$|booking/?$|apply/?$|thank-you/?$|3-websites-free/?$|free-wedding-film/?$|privacy-policy/?$|terms/?$|services/?$|services/[^/]+/?$|case-studies/?$|case-studies/[^/]+/?$|careers/?$|careers/[^/]+/?$|blog/?$|blog/category/[^/]+/?$|blog/[^/]+/?$) [NC]
   RewriteRule ^ - [R=404,L]
 
   RewriteRule ^ index.html [L]

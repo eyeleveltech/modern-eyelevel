@@ -59,6 +59,7 @@ export default function AiAgentDevelopmentPage() {
           "after-deliverables": (
             <ServiceComparisonTable
               id="tasks-to-automate-first"
+              emphasis="first"
               heading="Which tasks should you automate first?"
               intro="We don't start with your industry. We start with where your team's hours go."
               caption="Tasks to automate first by team"

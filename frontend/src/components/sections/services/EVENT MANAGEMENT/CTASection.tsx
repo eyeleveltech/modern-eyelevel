@@ -7,6 +7,7 @@ import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Layers, FileText, Sparkles, RefreshCcw, PenTool } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { ServiceLeadFormCard } from "@/components/services/ServiceLeadFormCard";
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ export const CTASection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-6"
           >
-            READY TO <WavyUnderline> TALK? </WavyUnderline>
+            Tell us about <WavyUnderline>your event</WavyUnderline>
           </motion.h2>
 
           <motion.p
@@ -56,6 +57,28 @@ export const CTASection = () => {
               See all services <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
+
+          <p className="mt-8 font-bricolage text-foreground/80">
+            Prefer WhatsApp? Message{" "}
+            <a
+              href="https://wa.me/919789099499"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary/80"
+            >
+              +91 97890 99499
+            </a>
+            , or book a free 30-minute call.
+          </p>
+
+          <ServiceLeadFormCard
+            serviceSlug="event-management"
+            config={{
+              messagePlaceholder: "What kind of event, which city and roughly how many guests...",
+              submitLabel: "Plan my event",
+              leadSource: "service-event-management",
+            }}
+          />
         </div>
       </section>
  

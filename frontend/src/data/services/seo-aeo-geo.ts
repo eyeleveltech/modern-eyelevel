@@ -1,3 +1,4 @@
+import { clientBrands } from "@/data/clientBrands";
 import type { ServiceLandingContent } from "@/types/serviceLanding";
 
 export const seoAeoGeoContent: ServiceLandingContent = {
@@ -36,6 +37,20 @@ export const seoAeoGeoContent: ServiceLandingContent = {
       "Monthly report showing where AI tools mention you",
     ],
     ctaLabel: "Get a free visibility audit",
+    secondaryLink: { label: "See what's included", href: "#service-deliverables" },
+  },
+  clients: {
+    heading: "Brands we've worked with",
+    brands: [
+      clientBrands.rightHospitals,
+      clientBrands.herWill,
+      clientBrands.vertx,
+      clientBrands.tnpa,
+    ],
+  },
+  mobileBar: {
+    whatsappMessage: "Hi, I'd like a free SEO and AI visibility audit",
+    ctaLabel: "Get a free audit",
   },
   optionalSections: [
     {
@@ -43,6 +58,9 @@ export const seoAeoGeoContent: ServiceLandingContent = {
       placement: "after-hero",
       heading: "Where will customers find you?",
       intro: "Your buyers look in eight places before they pick up the phone. We work on all eight.",
+      outro: [
+        "Want a paid spot inside ChatGPT while the organic work builds? Look at our [ChatGPT ads service](/services/chatgpt-ads).",
+      ],
       layout: "grid",
       items: [
         {
@@ -58,7 +76,7 @@ export const seoAeoGeoContent: ServiceLandingContent = {
         {
           title: "ChatGPT search",
           description:
-            "ChatGPT searches the web with its own crawler, OAI-SearchBot, and also uses Bing's index. We make sure both can reach your site. (OpenAI's crawler docs)",
+            "ChatGPT searches the web with its own crawler, OAI-SearchBot, and also uses Bing's index. We make sure both can reach your site. ([OpenAI's crawler docs](https://developers.openai.com/api/docs/bots))",
         },
         {
           title: "Bing and Microsoft Copilot",
@@ -242,6 +260,7 @@ export const seoAeoGeoContent: ServiceLandingContent = {
     closingCopy: "Tell us what you need and we'll share the quote and schedule after a quick call.",
     ctaText: "Get a free visibility audit",
   },
+  faqHeading: "SEO, AEO and GEO FAQs",
   faqs: [
     {
       question: "What is the difference between SEO, AEO and GEO?",
@@ -276,16 +295,15 @@ export const seoAeoGeoContent: ServiceLandingContent = {
     {
       question: "Will AI-written content hurt my rankings?",
       answer:
-        "Google doesn't penalise content just because AI was used. It penalises low-value pages produced in bulk, as its own guidance explains (Google Search Central). At EyeLevel, every page uses real facts about your business and gets a human edit, so it reads like someone who knows your business wrote it.",
+        "Google doesn't penalise content just because AI was used. It penalises low-value pages produced in bulk, as its own guidance explains ([Google Search Central](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)). At EyeLevel, every page uses real facts about your business and gets a human edit, so it reads like someone who knows your business wrote it.",
     },
     {
       question: "Do you work with businesses outside Chennai?",
       answer:
-        "Yes. EyeLevel is based in Chennai and works with brands across India and abroad. Most of the work happens remotely. For local SEO, we set up and manage Google Business Profiles in any city you serve.",
+        "Yes. EyeLevel is based in Chennai and works with brands across India and abroad, including VERTX in the UAE. Most of the work happens remotely. For local SEO, we set up and manage Google Business Profiles in any city you serve.",
     },
   ],
   form: {
-    budgetOptional: false,
     messagePlaceholder: "Share your website and which customers you want to reach...",
     submitLabel: "Get a free visibility audit",
     leadSource: "service-seo-aeo-geo",
@@ -293,6 +311,6 @@ export const seoAeoGeoContent: ServiceLandingContent = {
   finalCta: {
     heading: "Find out where you show up today",
     description:
-      "Share your website and tell us which customers you want to reach. We'll check Google, Bing and the AI tools, then walk you through what we find. Prefer WhatsApp? Message +91 97890 99499, or book a free 30-minute call.",
+      "Share your website and tell us which customers you want to reach. We'll check Google, Bing and the AI tools, then walk you through what we find. Prefer WhatsApp? Message [+91 97890 99499](https://wa.me/919789099499), or [book a free 30-minute call](/booking).",
   },
 };

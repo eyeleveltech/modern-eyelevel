@@ -10,8 +10,7 @@ import {
   resolveMediaUrl,
 } from "@/lib/blogApi";
 import { buildBlogArchiveSchemasFromApi } from "@/lib/blogSchema";
-import { breadcrumbSchema, faqPageSchema } from "@/hooks/schemas";
-import faqs from "@/data/faqs";
+import { breadcrumbSchema } from "@/hooks/schemas";
 
 export const revalidate = 3600;
 
@@ -22,12 +21,8 @@ type PageProps = {
 
 const BASE_URL = "https://theeyelevelstudio.com";
 
-export async function generateStaticParams() {
-  const categories = await fetchCategories();
-  return categories.map((category) => ({
-    categorySlug: category.slug,
-  }));
-}
+// No generateStaticParams here: the page reads searchParams, so it renders on
+// request. Marking it static returned a 500 for categories unknown at build.
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { categorySlug } = await params;
@@ -40,7 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!category) {
     return buildMetadata({
-      title: "Blog | Eyelevel Growth Studio",
+      title: "Blog | EyeLevel Growth Studio",
       canonical: `${BASE_URL}/blog`,
       url: `${BASE_URL}/blog`,
     });
@@ -105,7 +100,6 @@ export default async function BlogCategoryPage({
   const schemas = [
     ...archiveSchemas,
     breadcrumbs,
-    faqPageSchema(faqs["Blog"], { url: categoryUrl }),
   ];
 
   return (

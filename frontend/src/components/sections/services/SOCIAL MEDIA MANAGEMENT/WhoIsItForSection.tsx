@@ -30,14 +30,14 @@ export const WhoIsItForSection = () => {
             {...scrollAnimProps}
             className="font-dela uppercase text-primary text-2xl md:text-4xl lg:text-5xl mb-8"
           >
-            WHO IT IS <WavyUnderline> FOR </WavyUnderline>
+          Who we <WavyUnderline>work with</WavyUnderline>
           </motion.h2>
 
           <motion.p
             {...scrollAnimProps}
             className="text-lg font-bricolage text-foreground max-w-3xl mx-auto text-center leading-relaxed"
           >
-            Brands that are posting but not growing. Companies where the social feed looks busy but generates no real business. Teams that need content off their plate so internal people can focus on what they do best.
+          We work with brands that want social media to bring in business. A full feed isn&rsquo;t enough on its own. We&rsquo;ve worked with hospitals, D2C brands, sports leagues and B2B companies in India, the UAE and the US, and we don&rsquo;t limit ourselves to one industry. The content changes for each brand. The way we run it stays the same.
           </motion.p>
         </div>
       </section>

@@ -42,7 +42,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
 
     if (navigator.share) {
       await navigator.share({
-        title: `${job.title} at Eyelevel Growth Studio`,
+        title: `${job.title} at EyeLevel Growth Studio`,
         text: job.shortDescription,
         url: window.location.href,
       });
@@ -75,7 +75,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
           >
             <div className="flex items-center gap-2 mb-4">
               <span className="text-xs px-3 py-1 rounded-full font-medium font-bricolage bg-primary text-secondary">
-                Eyelevel Growth Studio
+                EyeLevel Growth Studio
               </span>
               <span className="text-xs px-3 py-1 rounded-full font-medium font-bricolage bg-background text-foreground">
                 {job.type}
@@ -83,7 +83,8 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
             </div>
 
             <h1 className="text-3xl md:text-5xl font-dela mb-4 uppercase text-foreground">
-              {job.title}
+              {job.title}{" "}
+              <span className="text-primary">at EyeLevel Growth Studio, Chennai</span>
             </h1>
 
             <div
@@ -151,7 +152,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
             transition={{ delay: 0.2 }}
             className="space-y-8"
           >
-            {job.aboutCompany && (
+            {(job.shortDescription || job.aboutCompany) && (
             <div
               className="rounded-2xl p-6 md:p-8"
               style={{
@@ -160,13 +161,15 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
               }}
             >
               <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
-                About Eyelevel Growth Studio
+                About the role
               </h2>
               <p
                 className="font-bricolage whitespace-pre-line"
                 style={{ color: "rgba(248, 255, 232, 0.8)" }}
               >
-                {job.aboutCompany}
+                {[job.shortDescription, job.aboutCompany]
+                  .filter(Boolean)
+                  .join("\n\n")}
               </p>
             </div>
             )}
@@ -180,7 +183,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
               }}
             >
               <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
-                Roles and Responsibilities
+                What you&apos;ll do
               </h2>
               <ul className="space-y-3">
                 {job.responsibilities.map((item, index) => (
@@ -206,7 +209,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 }}
               >
                 <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
-                  What You Get
+                  What you get
                 </h2>
                 <ul className="space-y-3">
                   {job.whatYouGet.map((item, index) => (
@@ -232,7 +235,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
               }}
             >
               <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
-                Requirements
+                What we look for
               </h2>
               <ul className="space-y-3">
                 {job.requirements.map((item, index) => (
@@ -284,7 +287,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
               }}
             >
               <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
-                Qualities We Look For
+                How you work
               </h2>
               <ul className="space-y-3">
                 {job.qualities.map((item, index) => (
@@ -329,6 +332,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 </div>
               ))}
 
+            {job.benefits.length > 0 && (
             <div
               className="rounded-2xl p-6 md:p-8"
               style={{
@@ -337,18 +341,8 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
               }}
             >
               <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
-                Why Work With Us?
+                Why work with us?
               </h2>
-              <p
-                className="font-bricolage mb-4"
-                style={{ color: "rgba(248, 255, 232, 0.8)" }}
-              >
-                Our team is our most valuable resource! At Eyelevel, each one of
-                us is a dynamic superstar. We have carefully bred an ecosystem
-                which hires nothing but incredibly and exceptionally talented
-                people who can dream, collaborate, experiment and break new
-                grounds.
-              </p>
               <ul className="space-y-3">
                 {job.benefits.map((item, index) => (
                   <li
@@ -362,6 +356,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 ))}
               </ul>
             </div>
+            )}
 
             <div
               className="rounded-2xl p-8 text-center"
@@ -372,14 +367,16 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
               }}
             >
               <h2 className="font-dela text-2xl mb-4 uppercase text-primary-foreground">
-                Ready to Join Our Team?
+                How to apply
               </h2>
               <p
                 className="font-bricolage mb-6"
                 style={{ color: "rgba(10, 10, 10, 0.7)" }}
               >
-                Passionate about digital marketing and eager to make an impact?
-                We'd love to hear from you.
+                Include your CV and links to two or three pieces of work
+                you&apos;ve done. We review every application and get in touch
+                with the people we&apos;d like to speak with. Pay discussed at the
+                interview.
               </p>
               <Button
                 size="lg"

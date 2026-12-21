@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ServiceNarrativeSection } from "@/components/services/ServiceNarrativeSection";
 import { ServiceComparisonTable } from "@/components/services/ServiceComparisonTable";
 import { ServiceLandingTemplate } from "@/components/services/ServiceLandingTemplate";
 import { JsonLd } from "@/components/utils/JsonLd";
@@ -56,6 +57,19 @@ export default function AiVideoProductionPage() {
       <ServiceLandingTemplate
         content={aiVideoProductionContent}
         customSections={{
+          "after-proof": (
+            <ServiceNarrativeSection
+              blocks={[
+                {
+                  id: "her-will-ai-ad-film",
+                  heading: "An AI ad film we made for Her Will",
+                  paragraphs: [
+                    "Her Will needed a comparison ad for SLIM 90 that would catch people's attention on Instagram. We produced a 30 to 40 second vertical film entirely with AI. Our team created realistic characters, designed each frame, animated the shots, added voiceovers and edited the film for Meta ads.",
+                  ],
+                },
+              ]}
+            />
+          ),
           "after-process": (
             <ServiceComparisonTable
               id="ai-video-vs-traditional-shoot"

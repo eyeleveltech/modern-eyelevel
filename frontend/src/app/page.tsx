@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Hero from "@/components/sections/home/Hero";
 import ClientLogos from "@/components/sections/home/ClientLogos";
-import WhyEyeLevelExists from "@/components/sections/home/WhyEyeLevelExists";
 import ServicesSection from "@/components/sections/home/ServicesSection";
-import HomeIndustriesSection from "@/components/sections/home/HomeIndustriesSection";
+import ClientWork from "@/components/sections/home/ClientWork";
+import FounderSection from "@/components/sections/home/FounderSection";
 import ProcessSection from "@/components/sections/home/ProcessSection";
 import Results from "@/components/sections/home/Results";
-import FounderSection from "@/components/sections/home/FounderSection";
-import FAQSection from "@/components/sections/shared/FAQSection";
+import AISearchSection from "@/components/sections/home/AISearchSection";
 import CTABand from "@/components/sections/home/CTABand";
+import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
@@ -24,20 +24,21 @@ import faqs from "@/data/faqs";
 
 export const metadata: Metadata = buildMetadata({
   title: "Digital Marketing Agency in Chennai | EyeLevel Studio",
+  socialTitle: "Fire your ad agency | EyeLevel Growth Studio",
   description:
     "EyeLevel Growth Studio in Chennai runs your ads, social media, AI videos, SEO and websites as one team. For brands in India and abroad. Book a free call.",
   keywords: [
     "digital marketing agency Chennai",
-    "AI-powered marketing agency",
-    "real estate marketing agency Chennai",
-    "healthcare marketing agency Chennai",
-    "fractional CMO India",
-    "performance marketing Chennai",
+    "performance marketing agency Chennai",
+    "AI video production Chennai",
+    "SEO AEO GEO agency",
+    "web and app development Chennai",
   ],
   canonical: "https://theeyelevelstudio.com/",
   url: "https://theeyelevelstudio.com/",
 });
 
+// Section order follows the home page in the website content doc.
 export default function HomePage() {
   return (
     <>
@@ -58,14 +59,14 @@ export default function HomePage() {
         <Header />
         <Hero />
         <ClientLogos />
-        <WhyEyeLevelExists />
-        <HomeIndustriesSection />
         <ServicesSection />
-        <ProcessSection />
+        <ClientWork />
         <FounderSection />
+        <ProcessSection />
         <Results />
+        <AISearchSection />
         <CTABand />
-        <FAQSection faqs={faqs["Home"]} />
+        <ServiceFaqSection faqs={faqs["Home"]} />
         <EnhancedFooter showCTA={false} mascotBgClass="bg-background" />
       </div>
     </>

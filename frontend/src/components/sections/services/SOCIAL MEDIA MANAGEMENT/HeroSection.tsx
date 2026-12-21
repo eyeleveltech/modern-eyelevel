@@ -6,6 +6,7 @@ import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Calendar, Edit3, Users, UserPlus, PieChart } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { HeroPoints } from "@/components/services/HeroPoints";
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Star18 } from "@/components/shared/Star18";
@@ -59,8 +60,14 @@ export const HeroSection = () => {
           <AnimatedHeroHeading
             as="h1"
             words={[
-              "CONTENT", "THAT", "BUILDS", "THE", "AUDIENCE", "YOUR", "SALES", "TEAM",
-              <WavyUnderline key="wavy">ACTUALLY NEEDS</WavyUnderline>
+              "Social",
+              "media",
+              "management",
+              "agency,",
+              "from",
+              "strategy",
+              "to",
+              <WavyUnderline key="wavy">monthly report</WavyUnderline>,
             ]}
           />
           <div className="w-20 h-1 opacity-50 bg-primary my-8 rounded-full mx-auto"></div>
@@ -72,6 +79,14 @@ export const HeroSection = () => {
           >
             EyeLevel Growth Studio is a social media management agency in Chennai. We handle the whole process for brands in India, the UAE and the US: strategy, content calendars, shoots and reels, design, posting, replies, influencer tie-ups and monthly reporting. You approve the calendar. We handle the rest. Book a free 30-minute call to get started.
           </motion.p>
+
+          <HeroPoints
+            points={[
+              "In-house camera crew, editors and designers",
+              "You approve the calendar before the month starts",
+              "Reports that cover enquiries as well as likes",
+            ]}
+          />
 
           <motion.div
             initial={{ y: 30, opacity: 0 }}

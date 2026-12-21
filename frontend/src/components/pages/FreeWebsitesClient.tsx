@@ -100,7 +100,7 @@ const FreeWebsites = () => {
       <header className="px-5 pt-8 md:px-10">
         <img
           src={logo}
-          alt="Eyelevel Growth Studio"
+          alt="EyeLevel Growth Studio"
           className="h-12 w-auto md:h-14"
         />
       </header>
@@ -471,7 +471,7 @@ const FreeWebsites = () => {
           <ArrowRight className="h-4 w-4" />
         </a>
         <p className="mt-12 font-bricolage text-sm text-foreground/40">
-          © {new Date().getFullYear()} Eyelevel Growth Studio
+          © {new Date().getFullYear()} EyeLevel Growth Studio
         </p>
       </footer>
     </div>

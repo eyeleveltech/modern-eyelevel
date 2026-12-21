@@ -7,6 +7,7 @@ import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, Layers, FileText, Sparkles, RefreshCcw, PenTool } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { HeroPoints } from "@/components/services/HeroPoints";
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Button } from "@/components/ui/button";
@@ -52,21 +53,17 @@ export const HeroSection = () => {
             transition={{ delay: 0.1 }}
             className="mb-0"
           >
-            <GreenButton>SERVICES / EVENT MANAGEMENT</GreenButton>
+            <GreenButton>Event management · Chennai · events across India</GreenButton>
           </motion.div>
 
           <AnimatedHeroHeading
             as="h1"
             words={[
-              "CURATED",
-              "OFFLINE",
-              "EVENTS",
-              "FOR",
-              "B2B",
-              "TECH",
-              "AND",
-              "MARKETING",
-              <WavyUnderline key="wavy">FOUNDERS</WavyUnderline>,
+              "Event",
+              "management",
+              "company",
+              "in",
+              <WavyUnderline key="wavy">Chennai</WavyUnderline>,
             ]}
           />
            <div className="w-20 h-1 opacity-50 bg-primary my-8 rounded-full mx-auto"></div>
@@ -79,11 +76,19 @@ export const HeroSection = () => {
             EyeLevel Growth Studio is an event management company based in Chennai. We plan and run sports leagues, corporate events, product launches and conferences. We handle the marketing too, from finding sponsors and designing event branding to running ticket and registration campaigns, managing photo and video crews, and creating content after the event.
           </motion.p>
 
+          <HeroPoints
+            points={[
+              "One team from the first idea to the final highlight reel",
+              "We find new sponsors and look after your existing ones",
+              "We promote your event before, during and after the day",
+            ]}
+          />
+
           <motion.div
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 1.1 }}
-            className="flex items-center rounded-full relative font-bricolage z-1000 justify-start gap-4"
+            className="flex flex-col items-center relative font-bricolage z-1000 justify-start gap-4 sm:flex-row sm:gap-6"
           >
             <Link href="/booking">
               <Button className="h-12 px-6 lg:h-14 lg:px-8 text-sm lg:text-base font-semibold rounded-full group overflow-hidden relative">
@@ -91,6 +96,12 @@ export const HeroSection = () => {
                 <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-in-out" />
               </Button>
             </Link>
+            <a
+              href="#events-we-run"
+              className="font-bricolage font-medium text-primary hover:text-primary/80 transition-colors flex items-center gap-2"
+            >
+              See events we&rsquo;ve run <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
           </motion.div>
         </div>
       </section>

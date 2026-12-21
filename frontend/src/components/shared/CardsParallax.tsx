@@ -2,6 +2,8 @@ import { FC } from "react";
 
 export interface iCardItem {
   title: string;
+  /** Small line under the title. */
+  subtitle?: string;
   description: string;
   tag: string;
   src: string;
@@ -22,7 +24,7 @@ interface iCardsParallaxProps {
 const CARD_HEIGHT = 380;
 const STICK_OFFSET = 80;
 
-const Card: FC<iCardProps> = ({ title, description, color, textColor, i, src }) => {
+const Card: FC<iCardProps> = ({ title, subtitle, description, color, textColor, i, src }) => {
   return (
     <div
       className="sticky flex items-center justify-center px-4"
@@ -56,6 +58,11 @@ const Card: FC<iCardProps> = ({ title, description, color, textColor, i, src }) 
           >
             {title}
           </span>
+          {subtitle && (
+            <span className="mb-2 block font-bricolage text-xs font-medium text-[#E2FEA5] sm:text-sm md:text-base">
+              {subtitle}
+            </span>
+          )}
           <p
             className="font-bricolage text-xs sm:text-sm md:text-base font-medium text-center tracking-wide max-w-lg"
             style={{ color: "#F8FFE8", opacity: 0.85, lineHeight: 1.4 }}

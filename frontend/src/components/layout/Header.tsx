@@ -14,8 +14,8 @@ const navLinks = [
     label: "Services",
   },
   {
-    href: "/industries",
-    label: "Industries",
+    href: "/case-studies",
+    label: "Work",
   },
   {
     href: "/about",
@@ -180,8 +180,8 @@ const Header = ({ compact = false, hideMenu = false }: HeaderProps) => {
             <Link href="/" className="relative z-50 flex items-center">
               <img loading="lazy"
                 src={eyelevelLogo}
-                alt="Eyelevel Studio"
-                title="Eyelevel Studio"
+                alt="EyeLevel Growth Studio"
+                title="EyeLevel Growth Studio"
                 className="h-[35px] md:h-[45px] w-auto z-50"
               />
             </Link>
@@ -317,8 +317,8 @@ const Header = ({ compact = false, hideMenu = false }: HeaderProps) => {
                   {/* Mascot inside bottom right corner */}
                   <img loading="lazy"
                     src={mascotGrowth}
-                    alt="Eyelevel Mascot"
-                    title="Eyelevel Mascot"
+                    alt="EyeLevel mascot"
+                    title="EyeLevel mascot"
                     className="absolute -right-2.5 md:-right-3 bottom-2 md:bottom-4 w-28 md:w-36 lg:w-48 object-contain pointer-events-none opacity-40 md:opacity-100"
                   />
                 </div>

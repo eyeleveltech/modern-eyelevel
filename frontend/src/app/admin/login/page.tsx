@@ -24,7 +24,7 @@ export default function AdminLoginPage() {
 
     try {
       await loginAdmin(email.trim(), password);
-      toast.success("Signed in to Eyelevel CMS");
+      toast.success("Signed in to EyeLevel CMS");
       router.replace("/admin");
     } catch (err) {
       const message = err instanceof Error ? err.message : "Invalid email or password";
@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
             <Lock className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[#F8FFE8]">Eyelevel Blog Admin</h1>
+            <h1 className="text-xl font-bold text-[#F8FFE8]">EyeLevel Blog Admin</h1>
             <p className="text-xs text-[#F8FFE8]/65">
               Sign in to manage articles, categories, and subscribers
             </p>
