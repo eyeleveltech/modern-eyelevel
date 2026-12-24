@@ -1,13 +1,11 @@
 import type { ReactNode } from "react";
-import { RichText, type RichTextTone } from "./RichText";
+import { RichText } from "./RichText";
 import { renderHeadingWithUnderline } from "./headingUtils";
 
 interface ServiceSectionHeadingProps {
   heading: string;
   underline?: string;
   intro?: string;
-  /** "light" is for cream and lime backgrounds. */
-  tone?: RichTextTone;
   /** "split" puts the intro beside the heading, "stack" puts it below. */
   arrangement?: "split" | "stack";
   children?: ReactNode;
@@ -17,11 +15,9 @@ export function ServiceSectionHeading({
   heading,
   underline,
   intro,
-  tone = "dark",
   arrangement = "split",
   children,
 }: ServiceSectionHeadingProps) {
-  const isLight = tone === "light";
   const isSplit = arrangement === "split" && Boolean(intro);
 
   return (
@@ -35,25 +31,19 @@ export function ServiceSectionHeading({
       }
     >
       <h2
-        className={`text-balance font-dela text-[1.7rem] uppercase leading-[1.12] sm:text-3xl md:text-4xl ${
-          arrangement === "stack" ? "xl:text-[2.6rem]" : "lg:text-5xl"
-        } ${isLight ? "text-forest-deep" : "text-primary"} ${
+        className={`${
+          arrangement === "stack" ? "type-feature" : "type-section"
+        } text-primary ${
           isSplit ? "lg:col-span-7" : ""
         }`}
       >
-        {renderHeadingWithUnderline(
-          heading,
-          underline,
-          isLight ? "hsl(var(--forest-deep))" : undefined,
-        )}
+        {renderHeadingWithUnderline(heading, underline)}
       </h2>
       {intro && (
         <p
-          className={`max-w-[65ch] font-bricolage text-base leading-relaxed md:text-lg ${
-            isLight ? "text-forest-deep/80" : "text-foreground/80"
-          } ${isSplit ? "lg:col-span-5" : "mt-5"}`}
+          className={`type-body max-w-[65ch] text-foreground/85 ${isSplit ? "lg:col-span-5" : "mt-5"}`}
         >
-          <RichText text={intro} tone={tone} />
+          <RichText text={intro} />
         </p>
       )}
       {children}

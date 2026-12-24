@@ -10,7 +10,7 @@ import {
   breadcrumbSchema,
 } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
-import FAQSection from "@/components/sections/shared/FAQSection";
+import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import ContactHero from "@/components/sections/contact/ContactHero";
 import ContactFormSection from "@/components/sections/contact/ContactFormSection";
 import ContactWhatToExpect from "@/components/sections/contact/ContactWhatToExpect";
@@ -56,8 +56,8 @@ export default function ContactPage() {
           <ContactWhatToExpect />
           <ContactDirectDetails />
         </main>
-        <FAQSection bgClass="bg-forest-deep" faqs={faqs["Contact"]} />
-        <EnhancedFooter showCTA={false} mascotBgClass="bg-forest-deep" />
+        <ServiceFaqSection faqs={faqs["Contact"]} />
+        <EnhancedFooter showCTA={false} mascotBgClass="bg-background" />
       </div>
     </>
   );

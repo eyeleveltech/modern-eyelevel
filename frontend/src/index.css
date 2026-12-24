@@ -137,6 +137,75 @@
   }
 }
 
+/* Type and spacing system. Rules and examples: DESIGN.md in the repo root.
+   Colour and weight are set with utilities next to the class. Hero H1s are the
+   only headings that size themselves. */
+@layer components {
+  .type-section {
+    @apply text-balance font-dela uppercase;
+    font-size: clamp(1.7rem, 1.1rem + 2.6vw, 3rem);
+    line-height: 1.12;
+  }
+
+  .type-feature {
+    @apply text-balance font-dela uppercase;
+    font-size: clamp(1.6rem, 1.25rem + 1.5vw, 2.25rem);
+    line-height: 1.14;
+  }
+
+  .type-item {
+    @apply text-balance font-dela uppercase;
+    font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  .type-label {
+    @apply text-balance font-dela uppercase;
+    font-size: clamp(1.125rem, 1.06rem + 0.28vw, 1.25rem);
+    line-height: 1.3;
+  }
+
+  .type-label-sm {
+    @apply text-balance font-dela uppercase;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  .type-quote {
+    @apply text-pretty font-bricolage;
+    font-size: clamp(1.25rem, 1rem + 1.05vw, 1.75rem);
+    line-height: 1.45;
+  }
+
+  .type-spotlight {
+    @apply text-pretty font-bricolage font-medium;
+    font-size: clamp(1.125rem, 0.95rem + 0.75vw, 1.5rem);
+    line-height: 1.45;
+  }
+
+  .type-lead {
+    @apply font-bricolage;
+    font-size: clamp(1.125rem, 1.06rem + 0.28vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .type-body {
+    @apply font-bricolage;
+    font-size: clamp(1rem, 0.94rem + 0.28vw, 1.125rem);
+    line-height: 1.625;
+  }
+
+  .type-body-sm {
+    @apply font-bricolage;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .section-pad {
+    @apply px-4 py-16 md:py-28;
+  }
+}
+
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;

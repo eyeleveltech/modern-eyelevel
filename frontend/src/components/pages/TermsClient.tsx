@@ -24,7 +24,7 @@ const Terms = () => {
 
             <div
               className="font-bricolage space-y-8"
-              style={{ color: "rgba(248, 255, 232, 0.7)" }}
+              style={{ color: "rgba(248, 255, 232, 0.85)" }}
             >
               <p
                 className="text-sm"
@@ -33,7 +33,7 @@ const Terms = () => {
                 Last updated: January 2026
               </p>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -47,7 +47,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -61,7 +61,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -75,7 +75,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -89,7 +89,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -103,7 +103,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -116,7 +116,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -129,7 +129,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -142,7 +142,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >
@@ -155,7 +155,7 @@ const Terms = () => {
                 </p>
               </section>
 
-              <section className="space-y-4 py-[100px]">
+              <section className="space-y-4 py-6 md:py-8">
                 <h2
                   className="text-xl font-semibold uppercase text-foreground"
                 >

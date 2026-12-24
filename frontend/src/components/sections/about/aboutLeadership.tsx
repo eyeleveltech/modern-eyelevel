@@ -1,126 +1,101 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Linkedin, Link as LinkIcon } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { PersonPanel } from "@/components/shared/PersonPanel";
 import WavyUnderline from "@/components/shared/WavyUnderline";
-import akmal from "@/assets/content/people/akmal.webp";
-import jameel from "@/assets/content/people/jameel.webp";
+import akmal from "@/assets/content/people/akmal_bust_cutout.webp";
+import jameel from "@/assets/content/people/jameel_cutout.webp";
 
-const authors = [
+interface Leader {
+  name: string;
+  role: string;
+  image: string;
+  size: number;
+  bio: ReactNode;
+  linkedin: string;
+}
+
+const leaders: Leader[] = [
   {
     name: "Mohammad Jameel",
     role: "Founder",
     image: jameel,
-    dec: "An investment banking professional with experience in wealth management and alternative investments for high-net-worth and celebrity clients. Jameel looks after the business, finance and partnerships at EyeLevel.",
-    socials: "https://www.linkedin.com/in/muhammad-jameel-1b340836/",
-    website: "",
+    size: 730,
+    bio: "An investment banking professional with experience in wealth management and alternative investments for high-net-worth and celebrity clients. Jameel looks after the business, finance and partnerships at EyeLevel.",
+    linkedin: "https://www.linkedin.com/in/muhammad-jameel-1b340836/",
   },
   {
     name: "Akmal Rahman",
     role: "Co-Founder",
     image: akmal,
-    dec: "Spent 15 years as a client-side marketing head across automotive, real estate, D2C and manufacturing, in India, the US, the UK and the UAE. At EyeLevel, Akmal leads strategy, positioning and growth for every client. He also writes most of what you read on this site. His full career is on akmalrahman.com.",
-    socials: "https://www.linkedin.com/in/akmalbillekar",
-    website: "https://akmalrahman.com/",
+    size: 880,
+    bio: (
+      <>
+        Spent 15 years as a client-side marketing head across automotive, real
+        estate, D2C and manufacturing, in India, the US, the UK and the UAE. At
+        EyeLevel, Akmal leads strategy, positioning and growth for every client.
+        He also writes most of what you read on this site. His full career is on{" "}
+        <a
+          href="https://akmalrahman.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rounded-sm font-semibold text-primary underline underline-offset-4 outline-none hover:text-primary/80 focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          akmalrahman.com
+        </a>
+        .
+      </>
+    ),
+    linkedin: "https://www.linkedin.com/in/akmalbillekar",
   },
 ];
 
 const Leadership = () => {
   return (
-    <section
-      className="max-w-5xl px-4 mx-auto relative overflow-hidden border-t border-b py-[100px]"
-      style={{
-        backgroundColor: "#253e35",
-        borderColor: "rgba(248, 255, 232, 0.15)",
-      }}
-    >
-      <div className="flex justify-center">
-        <div
-          className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-6"
-          style={{
-            backgroundColor: "rgba(226, 254, 165, 0.1)",
-            border: "1px solid rgba(226, 254, 165, 0.2)",
-          }}
-        >
-          <span className="text-sm font-medium font-bricolage text-primary">
-            Leadership
-          </span>
-        </div>
-      </div>
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela uppercase">
-            <span className="text-primary">Who runs</span>{" "}
-            <WavyUnderline>EyeLevel?</WavyUnderline>
-          </h2>
-        </motion.div>
+    <section className="relative overflow-hidden bg-secondary section-pad">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="type-section text-primary">
+          Who runs <WavyUnderline>EyeLevel?</WavyUnderline>
+        </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {authors.map((author, index) => (
-            <motion.div
-              key={author.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-              className="text-center group flex flex-col justify-evenly items-center rounded-2xl p-4 md:p-6"
-              style={{
-                backgroundColor: "#F8FFE8",
-                border: "3px solid #0a0a0a",
-                boxShadow: "0 6px 0 #0a0a0a",
-              }}
+        <div className="mt-12 space-y-16 md:mt-16 md:space-y-24">
+          {leaders.map((leader, index) => (
+            <article
+              key={leader.name}
+              className="grid gap-8 md:grid-cols-12 md:items-center md:gap-10 lg:gap-16"
             >
-              <div
-                className="w-24 h-24 md:w-32 md:h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 transition-colors"
-                style={{ borderColor: "rgb(37, 62, 53)" }}
-              >
-                <img
-                  src={author.image}
-                  alt={author.name}
-                  title={author.name}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="flex flex-col items-center justify-center">
-                <h3 className="font-dela text-lg uppercase text-forest-muted">
-                  {author.name}
+              <PersonPanel
+                src={leader.image}
+                width={leader.size}
+                height={leader.size}
+                alt={`${leader.name}, ${leader.role} of EyeLevel Growth Studio`}
+                panelTop="top-[20%]"
+                className={`md:col-span-5 ${index % 2 ? "md:order-2" : ""}`}
+              />
+              <div className="min-w-0 md:col-span-7">
+                <h3 className="type-section text-foreground">
+                  {leader.name}
                 </h3>
-                <p className="text-sm font-bricolage text-primary mt-1 px-3 py-0.5 rounded-full bg-secondary">
-                  {author.role}
+                <p className="type-label normal-case mt-3 text-primary">
+                  {leader.role}
                 </p>
-              </div>
-              <p className="text-sm font-bricolage mt-3 mx-4 text-forest-muted/70">
-                {author?.dec}
-              </p>
-              <div className="flex items-center gap-3 py-4">
+                <p className="type-body mt-5 max-w-[60ch] text-foreground/85">
+                  {leader.bio}
+                </p>
                 <a
-                  className="text-sm flex justify-center gap-2 font-bricolage text-primary px-4 py-2 rounded-full border-2 border-background hover:bg-primary/90 transition-colors"
-                  href={author.socials}
+                  href={leader.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`${leader.name} on LinkedIn`}
+                  className="group mt-4 inline-flex min-h-11 items-center gap-1.5 rounded-sm font-bricolage text-base font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary md:text-lg"
                 >
-                  <Linkedin className="size-5 text-background" />
+                  LinkedIn
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="h-5 w-5 motion-safe:transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
                 </a>
-
-                {author.website && (
-                  <a
-                    className="text-sm flex justify-center gap-2 font-bricolage text-primary px-4 py-2 rounded-full border-2 border-background hover:bg-primary/90 transition-colors"
-                    href={author.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <LinkIcon className="size-5 text-background" />
-                  </a>
-                )}
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>

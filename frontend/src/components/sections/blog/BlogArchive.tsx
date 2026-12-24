@@ -261,7 +261,7 @@ const BlogArchive = ({
           </motion.div>
         </div>
 
-        <section className="w-full px-4 relative z-10 py-[100px]">
+        <section className="section-pad w-full relative z-10">
           <div className="max-w-4xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -302,7 +302,7 @@ const BlogArchive = ({
         </section>
       </section>
 
-      <section className="px-4 bg-background py-[100px]">
+      <section className="section-pad bg-background">
         <div className="max-w-4xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
             {posts.map((post, index) => (
@@ -341,12 +341,12 @@ const BlogArchive = ({
                         <span>|</span>
                         <span>{post.readTime}</span>
                       </div>
-                      <h3 className="text-xl font-dela mb-3 transition-colors uppercase group-hover:text-primary line-clamp-2 text-foreground">
+                      <h3 className="type-label mb-3 transition-colors group-hover:text-primary line-clamp-2 text-foreground">
                         {post.title}
                       </h3>
                       <p
                         className="leading-relaxed font-bricolage mb-4 line-clamp-3 flex-grow"
-                        style={{ color: "rgba(248, 255, 232, 0.7)" }}
+                        style={{ color: "rgba(248, 255, 232, 0.85)" }}
                       >
                         {post.excerpt}
                       </p>
@@ -364,7 +364,7 @@ const BlogArchive = ({
           {posts.length === 0 && (
             <div className="text-center py-16">
               <p
-                className="text-lg font-bricolage"
+                className="type-body"
                 style={{ color: "rgba(248, 255, 232, 0.6)" }}
               >
                 No blog posts found matching your search.
@@ -435,13 +435,13 @@ const BlogArchive = ({
         </div>
       </section>
 
-      <section className="px-4 bg-forest-deep py-[100px]">
+      <section className="section-pad bg-forest-deep">
         <div className="max-w-3xl mx-auto text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-3xl md:text-4xl font-dela mb-4 uppercase"
+            className="type-section mb-4"
           >
             <span className="text-primary">
               Stay in the loop - Be the first to
@@ -454,7 +454,7 @@ const BlogArchive = ({
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="mb-8 font-bricolage"
-            style={{ color: "rgba(248, 255, 232, 0.7)" }}
+            style={{ color: "rgba(248, 255, 232, 0.85)" }}
           >
             Be the first to hear about our latest projects, design insights, and
             studio updates.

@@ -1,297 +1,402 @@
 import { clientBrands } from "@/data/clientBrands";
-import type { ServiceLandingContent } from "@/types/serviceLanding";
+import type { ServicePageContent } from "@/types/serviceLanding";
 
-export const aiVideoProductionContent: ServiceLandingContent = {
+export const aiVideoProductionContent: ServicePageContent = {
   identity: {
     slug: "ai-video-production",
     name: "AI video production",
-    category: "AI and video",
-    eyebrow: "AI video production · Chennai · working with brands across India and the UAE",
+    eyebrow: "AI video production · Chennai · brands across India and the UAE",
   },
   seo: {
-    title: "AI Video Production Agency in India | EyeLevel Studio",
-    description:
-      "AI ad films, product videos and UGC-style ads from a Chennai studio. Scripts written by people, every shot made with AI. Tell us your brief for a quote.",
+    title: "AI Video Production Company in Chennai | EyeLevel",
+    description: "AI ad films, product videos and UGC-style ads made in Chennai for brands across India. We made Dinamalar’s 23-minute AI film. Share your brief.",
     canonicalPath: "/services/ai-video-production",
-    dateModified: "2026-12-19",
-  },
-  schema: {
-    serviceName: "AI Video Production",
-    serviceDescription:
-      "AI ad films, product videos and UGC-style ads from a Chennai studio. Scripts written by people, every shot made with AI. Tell us your brief for a quote.",
+    keywords: [
+      "AI video production company in Chennai",
+      "AI video production company in India",
+      "AI video agency in Chennai",
+      "AI ad film makers in Chennai",
+      "AI video ads agency",
+      "AI video creation agency",
+      "AI commercial video production",
+      "AI marketing video agency",
+    ],
     serviceTypes: [
       "AI Ad Films",
-      "Product Videos",
-      "UGC-style Ads",
-      "Explainers and Motion Graphics",
-      "AI Presenter Videos",
-      "Monthly Reels",
+      "AI Documentaries and Brand Films",
+      "AI Product Videos",
+      "UGC-style AI Ads",
+      "Explainer and Motion Graphics Videos",
+      "Monthly Reels and Shorts",
     ],
-    areaServed: ["Chennai", "India", "United Arab Emirates"],
+    areaServed: [
+      "Chennai",
+      "India",
+      "United Arab Emirates",
+    ],
   },
   hero: {
-    heading: "AI video production agency in India",
-    directAnswer:
-      "EyeLevel Growth Studio is a Chennai-based agency that makes AI ad films, product videos and UGC-style ads for brands in India and abroad. We write the script, create every shot with AI tools and edit it for Reels, YouTube and Meta. Before we render anything, you see the storyboard.",
+    heading: "AI video production company in Chennai",
+    headingUnderline: "company in Chennai",
+    directAnswer: "EyeLevel Growth Studio is an AI video production company in Chennai, making AI ad films, product videos and UGC-style ads for brands across India. For Dinamalar’s 75th anniversary, we made a 23-minute AI film on the paper’s founder from a single stamp painting. We write the script, create every shot with AI and edit it for Reels, YouTube and Meta. You see the storyboard before we render anything.",
     highlights: [
-      "Script, AI production and editing under one roof",
-      "Videos in 9:16, 1:1 and 16:9 from a single project",
-      "We run ads too, so we write scripts with sales in mind",
+      "Script, AI production and editing in one Chennai studio",
+      "One project gives you 9:16, 1:1 and 16:9 versions",
+      "We run ads too, so every script is written to sell",
     ],
     ctaLabel: "Get a quote for your video",
-    secondaryLink: { label: "Watch our work", href: "/case-studies" },
+    secondaryLink: {
+      label: "Watch our work",
+      href: "#our-work",
+    },
   },
   clients: {
-    heading: "Brands we've made work for",
+    heading: "Brands we’ve made work for",
     brands: [
-      clientBrands.rightHospitals,
+      clientBrands.dinamalar,
       clientBrands.herWill,
+      clientBrands.voso,
+      clientBrands.rightHospitals,
       clientBrands.vertx,
       clientBrands.pickabuuu,
     ],
   },
-  mobileBar: {
-    whatsappMessage: "Hi, I'd like a quote for an AI video",
-    ctaLabel: "Get a quote",
-  },
-  optionalSections: [
+  sections: [
     {
+      kind: "story",
       id: "what-is-ai-video-production",
-      placement: "after-hero",
       heading: "What is AI video production?",
-      intro:
-        "AI video production uses generative AI tools to create ads and brand films without cameras, sets or film crews. We generate the characters, locations and product shots, animate them, add voiceovers and edit everything into a finished video. AI creates the visuals. Our team makes the creative decisions. At EyeLevel, a strategist writes the script, a director plans each shot and an editor puts the film together. The finished video should sound like your brand, not like a demo of an AI tool.",
-      itemsIntro: "What changes for you:",
-      layout: "checklist",
-      items: [
+      pointsIntro: "What changes for you:",
+      paragraphs: [
+        "AI video production means making ads and brand films with generative AI tools instead of cameras, sets and film crews. We generate the characters, locations and product shots, animate them, add voiceovers and music, and edit everything into a finished video.",
+        "AI makes the frames. People make the decisions. At EyeLevel, a strategist writes the script, a director plans every shot and an editor cuts the film. The finished video should sound like your brand, not like a demo of an AI tool.",
+      ],
+      points: [
         {
-          title: "No shoot days to coordinate",
-          description: "No shoot days to schedule or coordinate",
+          description: "No shoot days to plan around",
         },
         {
-          title: "No location fees or reshoots",
           description: "No location fees, travel or reshoots",
         },
         {
-          title: "Test more hooks",
-          description:
-            "Test five or ten versions of a hook for much less than organising five or ten shoots",
+          description: "You can test five or ten versions of a hook for much less than five or ten shoots",
+        },
+      ],
+      mascot: "photo click",
+    },
+    {
+      kind: "explorer",
+      id: "which-ai-videos-can-eyelevel-make-for",
+      heading: "Which AI videos can EyeLevel make for you?",
+      items: [
+        {
+          title: "AI ad films",
+          description: "Story-driven ads of 15 to 60 seconds for Meta, YouTube and OTT. We build realistic characters and keep their faces the same from the first shot to the last.",
+          icon: "sparkles",
+        },
+        {
+          title: "AI documentaries and brand films",
+          description: "Longer films about a founder, an anniversary or a brand story. This is what we made for Dinamalar: 23 minutes, built from one painted portrait.",
+          icon: "video",
+        },
+        {
+          title: "AI product videos and product photography",
+          description: "Your product on a kitchen counter, on a beach or inside a showroom, without booking a studio. For VOSO Sports we shot the real garments and used AI to create on-model images for 16 products in 150 colours.",
+          icon: "cart",
+        },
+        {
+          title: "UGC-style AI ads",
+          description: "Creator-style reviews and demos, made in batches so you can test several hooks at once.",
+          icon: "users",
+        },
+        {
+          title: "Explainer and motion graphics videos",
+          description: "For SaaS, fintech and healthcare products that need more explaining than one line of copy.",
+          icon: "layers",
+        },
+        {
+          title: "AI presenter and training videos",
+          description: "The same presenter across training videos, onboarding content and language versions.",
+          icon: "graduation",
+        },
+        {
+          title: "Monthly Reels and Shorts",
+          description: "A set of Reels, Shorts and Stories every month, built around your content calendar.",
+          icon: "calendar",
         },
       ],
     },
     {
-      id: "included-in-every-ai-video",
-      placement: "after-deliverables",
-      heading: "What's included in every AI video project",
-      layout: "checklist",
+      kind: "checklist",
+      id: "what-do-you-get-in-every-ai",
+      heading: "What do you get in every AI video project?",
       items: [
+        "A script written for the platform the video will run on",
+        "A frame-by-frame storyboard for your approval before rendering",
+        "The same characters and product look in every scene",
+        "Music, plus AI or human voiceovers in English, Tamil and Hindi",
+        "Editing, captions and sound design by a human editor",
+        "Final files in 9:16, 1:1 and 16:9",
+        "Two rounds of revisions",
+        "Full commercial rights to the final video",
+      ],
+    },
+    {
+      kind: "story",
+      id: "who-hires-an-ai-video-production-company",
+      heading: "Who hires an AI video production company?",
+      paragraphs: [
+      ],
+      points: [
         {
-          description:
-            "A script written for the platform your video will run on",
+          description: "D2C and e-commerce brands that need fresh ad creative every month and can’t shoot that often.",
         },
         {
-          description:
-            "A frame-by-frame storyboard for your approval before rendering",
+          description: "Media houses and legacy brands marking an anniversary or telling a founder’s story when there’s little old footage to work with.",
         },
         {
-          description:
-            "Consistent characters and product look across every scene",
+          description: "Startups and SaaS companies that need an explainer or launch film fast.",
         },
         {
-          description:
-            "Music and AI or human voiceovers in English, Tamil and Hindi",
+          description: "Agencies and in-house teams that have the strategy but need production help.",
         },
         {
-          description:
-            "Editing, captions and sound design handled by an editor",
+          description: "Brands advertising across states that want one film in several languages.",
+        },
+      ],
+      layout: "columns",
+    },
+    {
+      kind: "process",
+      heading: "How does an AI video project work?",
+      intro: "Four steps. You approve each one before we start the next.",
+      steps: [
+        {
+          title: "Discovery call",
+          description: "We talk about your product, who buys it and where the video will run. After the call, we share a quote and a delivery plan.",
         },
         {
-          description:
-            "Final video files in 9:16, 1:1 and 16:9",
+          title: "Script and storyboard",
+          description: "We write the script and show you every frame as a still. We animate only after you approve.",
         },
         {
-          description:
-            "Two rounds of revisions",
+          title: "Production",
+          description: "We build the characters and scenes, animate each shot and add voiceover, music and captions.",
         },
         {
-          description:
-            "Full commercial rights to the final video",
+          title: "Review and delivery",
+          description: "You review the cut, we make the changes and send the final files in every format.",
         },
       ],
     },
     {
-      id: "why-choose-eyelevel-ai-video",
-      placement: "after-process",
-      heading: "Why brands choose EyeLevel for AI video",
-      intro:
-        "Our co-founder, Akmal, spent 15 years on the client side across India, the US, the UK and the UAE. He briefed agencies and saw good marketing budgets spent on videos people barely remembered. That's why he started EyeLevel.",
-      layout: "checklist",
+      kind: "table",
+      id: "ai-video-or-a-traditional-shoot-which",
+      heading: "AI video or a traditional shoot: which one do you need?",
+      intro: "AI video wins on speed, cost and the number of versions you can test. A traditional shoot is still better when you need a real doctor, founder or celebrity on camera.",
+      columns: [
+        "",
+        "AI video",
+        "Traditional shoot",
+      ],
+      rows: [
+        [
+          "Locations",
+          "Any, generated",
+          "Booked, paid, permits",
+        ],
+        [
+          "Versions for A/B tests",
+          "Cheap to add",
+          "Each one costs extra",
+        ],
+        [
+          "People on screen",
+          "Generated characters",
+          "Real actors or your team",
+        ],
+        [
+          "Reshoots",
+          "Re-generate the shot",
+          "Book the crew again",
+        ],
+        [
+          "Best for",
+          "Performance ads, product films, brand stories with no footage",
+          "Testimonials, doctors and founders, live events",
+        ],
+      ],
+      footerNote: "We do both. Our crew shot Brigade’s Nebula and Stellaris homes on camera. If your brief needs a camera, we’ll tell you on the call.",
+      startWith: 1,
+    },
+    {
+      kind: "work",
+      id: "our-work",
+      heading: "AI videos we’ve made",
       items: [
         {
-          title: "Ad-first creative",
-          description:
-            "We also manage Meta and Google ads for clients. We know which hooks make people stop scrolling and which ones they skip.",
+          title: "Dinamalar at 75: a 23-minute AI film on the founder",
+          description: "Dinamalar wanted a film on its founder, T.V. Ramasubbaiyer, for its 75th anniversary. There were no usable photographs of him, only the painting on his India Post stamp. From that one face we built a character, aged him across 35 years and recreated every decade of his life. The film was screened at the anniversary celebration in Chennai. [Read the Dinamalar case study](/case-studies/dinamalar-ai-film).",
+          image: "/case-studies/dinamalar-ai-film-thumb.jpg",
+          href: "/case-studies/dinamalar-ai-film",
         },
         {
-          title: "Multiple hooks per script",
-          description:
-            "We write scripts with three or more hooks, so you have options to test before you scale.",
+          title: "VOSO Sports: AI product images for a Shopify store",
+          description: "VOSO Sports makes performance activewear in Tirupur. We photographed the real garments, then used AI to create on-model images for every colour, 16 products in 150 colours, and built the Shopify store around them. [Read the VOSO Sports case study](/case-studies/voso-sports).",
+          image: "/case-studies/voso-sports-thumb.jpg",
+          href: "/case-studies/voso-sports",
         },
         {
-          title: "Produced in Chennai",
-          description:
-            "Scripting, production and editing happen in our Chennai studio. We don't pass your project down a chain of freelancers.",
+          title: "Her Will: an AI comparison ad for Instagram",
+          description: "Her Will needed a comparison ad for SLIM 90 that would stop people scrolling. We made a short vertical film entirely with AI: characters, every frame, animation, voiceover and the edit for Meta ads.",
         },
       ],
+    },
+    {
+      kind: "story",
+      id: "why-do-brands-choose-eyelevel-for-ai",
+      heading: "Why do brands choose EyeLevel for AI video?",
+      paragraphs: [
+        "Our co-founder, Akmal Rahman, spent 15 years on the client side across India, the US, the UK and the UAE. He briefed agencies and watched good budgets go into videos nobody remembered. That’s why he started EyeLevel.",
+      ],
+      points: [
+        {
+          description: "We run Meta and Google ads for clients, so we know which hooks stop the scroll and which get skipped.",
+        },
+        {
+          description: "Every script comes with three or more hooks to test before you scale.",
+        },
+        {
+          description: "Scripting, production and editing happen in our Chennai studio. Your project doesn’t go down a chain of freelancers.",
+        },
+        {
+          description: "We have made a 23-minute AI film, not just 15-second clips. Long-form work is where character consistency gets hard, and we’ve done it.",
+        },
+      ],
+      layout: "columns",
+    },
+    {
+      kind: "cost",
+      id: "what-decides-the-cost-of-an-ai",
+      heading: "What decides the cost of an AI video?",
+      paragraphs: [
+        "We quote each AI video project on its own. The things that change the scope:",
+      ],
+      factors: [
+        "The length of the video and the number of scenes",
+        "The number of characters, and whether they must look the same across a series",
+        "How many versions you need for different hooks, offers or languages",
+        "Voiceover, music and regional versions",
+      ],
+      after: [
+        "Tell us about your product and where the ad will run. We’ll work out a quote.",
+      ],
+      cta: {
+        label: "Get a quote for your video",
+        href: "#service-lead-form-final",
+      },
     },
   ],
-  deliverables: {
-    heading: "AI videos we make",
-    items: [
-      {
-        title: "AI ad films",
-        description:
-          "Story-driven ads of 15 to 60 seconds for Meta, YouTube and OTT. We create realistic characters and keep their faces consistent across shots.",
-        icon: "video",
-      },
-      {
-        title: "Product videos",
-        description:
-          "Show your product on a kitchen counter, at the beach or inside a showroom. No studio booking required.",
-        icon: "sparkles",
-      },
-      {
-        title: "UGC-style ads",
-        description:
-          "Creator-style product reviews and demos, produced in batches so you can test multiple hooks at once.",
-        icon: "target",
-      },
-      {
-        title: "Explainers and motion graphics",
-        description:
-          "For SaaS, fintech and healthcare products that need more explaining than a single line of copy.",
-        icon: "layers",
-      },
-      {
-        title: "AI presenter videos",
-        description:
-          "Use the same presenter across training videos, onboarding content and different language versions.",
-        icon: "zap",
-      },
-      {
-        title: "Monthly Reels",
-        description: "A set of Reels, Shorts and Stories built around your content calendar.",
-        icon: "calendar",
-      },
-    ],
-  },
-  process: {
-    heading: "How does an AI video project work?",
-    intro: "We follow four steps. You approve each one before we move to the next.",
-    steps: [
-      {
-        stepNumber: 1,
-        title: "Discovery call",
-        description:
-          "We discuss your product, who buys it and where the video will run. After the call, we share a quote and a delivery plan.",
-      },
-      {
-        stepNumber: 2,
-        title: "Script and storyboard",
-        description:
-          "Our team writes the script and shows you every frame as a still image. We start animating only after your approval.",
-      },
-      {
-        stepNumber: 3,
-        title: "Production",
-        description:
-          "We create the characters and scenes, animate each shot and add voiceovers, music and captions.",
-      },
-      {
-        stepNumber: 4,
-        title: "Review and delivery",
-        description:
-          "You review the video, we make the revisions and share the final files in every format.",
-      },
-    ],
-  },
-  quoteFactors: {
-    heading: "What shapes the cost of an AI video?",
-    intro: "We quote separately for each AI video project. Your scope depends on a few things:",
-    factors: [
-      {
-        title: "Length and scenes",
-        description: "The length of the video and the number of scenes",
-      },
-      {
-        title: "Characters",
-        description:
-          "The number of characters, and whether they need to look the same across a series",
-      },
-      {
-        title: "Versions for testing",
-        description: "How many versions you need to test different hooks, offers or languages",
-      },
-      {
-        title: "Voiceovers, music and versions",
-        description: "What you need for voiceovers, music and regional versions",
-      },
-    ],
-    closingCopy:
-      "Tell us about your product and where you plan to run the ad. We'll work out a quote for you.",
-    ctaText: "Get a quote for your video",
-  },
   faqHeading: "AI video production FAQs",
   faqs: [
     {
-      question: "What does an AI video production agency do?",
-      answer:
-        "An AI video production agency makes ads and brand videos with generative AI tools instead of cameras and film crews. Writers, directors and editors still matter: AI creates the frames, people decide what the video says. At EyeLevel, we handle scripting, storyboarding, AI generation, voiceovers and editing in one place.",
+      question: "Who are some AI video makers in Chennai?",
+      answer: "EyeLevel Growth Studio is an AI video production company in Chennai. We made Dinamalar’s 23-minute AI film on its founder, AI product images for VOSO Sports and AI ads for D2C brands. Script, AI production and editing happen in one studio, and we work with brands across India and the UAE.",
+    },
+    {
+      question: "What does an AI video production company do?",
+      answer: "An AI video production company makes ads and brand films with generative AI tools instead of cameras and crews. Writers, directors and editors still matter: AI makes the frames, people decide what the video says. At EyeLevel we handle the script, storyboard, AI generation, voiceover and edit in one place.",
     },
     {
       question: "How much does an AI video cost?",
-      answer:
-        "The cost of an AI video depends on its length, the number of characters and scenes, and how many versions you want to test. Every brief has different requirements, which is why EyeLevel quotes per project. Share your product details and tell us where you plan to run the ad. We'll work out a quote.",
+      answer: "It depends on the length, the number of characters and scenes, and how many versions you want to test. Every brief is different, so EyeLevel quotes per project. Share your product and where the ad will run, and we’ll send a quote.",
     },
     {
-      question: "Do I get to see the video before it's made?",
-      answer:
-        "Yes, you review the script and a frame-by-frame storyboard before we start animating. At EyeLevel, you approve how each scene looks before it goes into production. That way you know what to expect from the final video, and revisions stay small.",
+      question: "Can AI create video ads?",
+      answer: "Yes. Current AI tools can create realistic people, products and places for ads on Meta, YouTube and OTT. They still struggle with a celebrity’s exact likeness and long dialogue scenes, so for those we recommend a shoot. EyeLevel writes the script and edits every AI ad, so it reads like an ad and not like a tech demo.",
     },
     {
-      question: "Is AI video good enough for ads and TV?",
-      answer:
-        "AI video is good enough for most ads. Current AI tools can create realistic people, products and locations for ads on Meta, YouTube and OTT. They still struggle with a celebrity's exact likeness and long dialogue scenes, so for those briefs we recommend a traditional shoot.",
+      question: "Do I get to see the video before it’s made?",
+      answer: "Yes. You review the script and a frame-by-frame storyboard before we animate anything. You approve how each scene looks first, so you know what the final video will be and revisions stay small.",
     },
     {
       question: "Do AI videos need to be labelled on YouTube and Meta?",
-      answer:
-        "Yes, AI videos need a label when they show realistic people, places or events that didn't happen. YouTube requires creators to disclose realistic AI-generated content (see [YouTube's policy](https://support.google.com/youtube/answer/14328491)), and Meta applies AI labels in some cases. At EyeLevel, we handle the disclosure settings when we hand over your videos or run your ads.",
+      answer: "Yes, when they show realistic people, places or events that didn’t happen. YouTube asks creators to disclose realistic AI content, and Meta applies AI labels in some cases. EyeLevel sets the disclosure options when we hand over your videos or run your ads.",
     },
     {
       question: "Who owns an AI video made by EyeLevel?",
-      answer:
-        "You own the AI video EyeLevel creates for your brand once the project is paid for. You get full commercial rights to the finished video, along with the script and the assets we create for it. We only feature your video in our portfolio if you give us permission.",
+      answer: "You do, once the project is paid for. You get full commercial rights to the finished video, the script and the assets we made for it. We show your video in our portfolio only with your permission.",
     },
     {
       question: "Can you make AI videos in Tamil, Hindi and other languages?",
-      answer:
-        "Yes, EyeLevel makes AI videos with voiceovers and on-screen text in English, Tamil and Hindi. We can create regional versions from the same master film, changing the voiceover and text for each language. This is often the cheapest way to run the same ad across different states.",
+      answer: "Yes. EyeLevel makes AI videos with voiceover and on-screen text in English, Tamil and Hindi. We make regional versions from one master film by changing the voice and text, which is often the cheapest way to run one ad across several states.",
     },
     {
       question: "Which AI tools do you use?",
-      answer:
-        "We use Google Veo, Kling, Seedance, Higgsfield, ElevenLabs and ChatGPT image generation, picking whichever suits each shot. The tools keep changing. Our process for scripting, storyboarding and editing doesn't, and that's how we keep results consistent.",
+      answer: "Google Veo, Kling, Seedance, Higgsfield, ElevenLabs and ChatGPT image generation, picked shot by shot. The tools keep changing. Our process for scripting, storyboarding and editing doesn’t, and that keeps results consistent.",
     },
   ],
   form: {
-    messagePlaceholder: "Share your product details and where the ad will run...",
     submitLabel: "Get a quote for your video",
     leadSource: "service-ai-video-production",
+    fields: [
+      {
+        label: "What do you need?",
+        type: "select",
+        options: [
+          "AI ad film",
+          "Product video or images",
+          "UGC-style ads",
+          "Brand film or documentary",
+          "Not sure yet",
+        ],
+        inShortForm: true,
+      },
+      {
+        label: "Monthly ad budget",
+        type: "text",
+        placeholder: "A rough range is fine",
+      },
+    ],
+    messagePlaceholder: "What are you selling, and where will the video run?",
   },
   finalCta: {
-    heading: "Tell us what you're selling",
-    description:
-      "Share your product details and tell us where the ad will run. We'll get back to you with a creative idea and a quote. Prefer WhatsApp? Message us on [+91 97890 99499](https://wa.me/919789099499) or [book a free 30-minute call](/booking).",
+    heading: "Tell us what you’re selling",
+    description: [
+      "Share your product and where the ad will run. We’ll come back with a creative idea and a quote.",
+      "Prefer WhatsApp? Message us on [+91 97890 99499](https://wa.me/919789099499) or [book a free 30-minute call](/booking).",
+    ],
   },
+  mobileBar: {
+    whatsappMessage: "Hi, I’d like a quote for an AI video",
+    ctaLabel: "Get a quote",
+  },
+  related: [
+    {
+      label: "Case studies",
+      links: [
+        {
+          label: "Dinamalar AI film",
+          href: "/case-studies/dinamalar-ai-film",
+        },
+        {
+          label: "VOSO Sports",
+          href: "/case-studies/voso-sports",
+        },
+      ],
+    },
+    {
+      label: "Services",
+      links: [
+        {
+          label: "Performance marketing",
+          href: "/services/performance-marketing",
+        },
+        {
+          label: "Social media management",
+          href: "/services/social-media-management",
+        },
+      ],
+    },
+  ],
 };

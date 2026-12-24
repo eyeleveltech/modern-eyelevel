@@ -1,40 +1,27 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
+import { Button } from "@/components/ui/button";
 
 const JoinUs = () => {
   return (
-    <section className="px-4 relative overflow-hidden bg-[#1a2f28] py-[100px]">
-      <div className="max-w-4xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela mb-6 uppercase text-primary">
-            Want the marketing team you always wished you could{" "}
-            <WavyUnderline>plug in?</WavyUnderline>
-          </h2>
-
-          <p
-            className="text-lg max-w-xl mx-auto mb-10 font-bricolage"
-            style={{ color: "rgba(248, 255, 232, 0.7)" }}
-          >
-            30 minutes. No pitch deck. We'll tell you what we see.
+    <section className="relative bg-secondary section-pad">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12 lg:items-end lg:gap-14">
+        <h2 className="type-section text-primary lg:col-span-8">
+          Want the marketing team you always wished you could{" "}
+          <WavyUnderline>plug in?</WavyUnderline>
+        </h2>
+        <div className="lg:col-span-4">
+          <p className="type-lead max-w-[50ch] font-medium text-foreground">
+            30 minutes. No pitch deck. We&rsquo;ll tell you what we see.
           </p>
-
-          <Link href="/booking">
-            <Button className="group h-12 md:h-14 px-5 md:px-8 text-sm md:text-base font-semibold w-full sm:w-auto">
-              <span>Book a free 30-minute call</span>
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </Link>
-        </motion.div>
+          <Button asChild size="lg" className="group mt-6 w-full sm:w-auto">
+            <Link href="/booking">
+              Book a free 30-minute call
+              <ArrowRight className="ml-2 h-5 w-5 motion-safe:transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

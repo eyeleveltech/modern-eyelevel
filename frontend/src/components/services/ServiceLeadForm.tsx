@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm, Controller } from "react-hook-form";
+import { Controller, useForm, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,11 +20,11 @@ import { useToast } from "@/hooks/use-toast";
 import { captureAttribution, emptyAttribution } from "@/lib/attribution";
 import {
   ATTRIBUTION_FIELDS,
-  serverServiceLeadSchema,
+  createServiceLeadSchema,
   type ServiceLeadPayload,
 } from "@/lib/leadValidation";
 import { trackServiceLeadGenerated } from "@/lib/tracking";
-import type { ServiceFormConfig } from "@/types/serviceLanding";
+import type { ServiceFormConfig, ServiceFormField } from "@/types/serviceLanding";
 import { useCampaignMode } from "./ServiceCampaignShell";
 
 interface ServiceLeadFormProps {
@@ -32,7 +32,136 @@ interface ServiceLeadFormProps {
   serviceSlug: string;
   config: ServiceFormConfig;
   heading?: string;
-  showNeedQuestion?: boolean;
+  /** Asks only the questions marked for the short form. */
+  isShort?: boolean;
+}
+
+const LABEL_CLASS = "text-xs font-medium text-white/90 sm:text-sm";
+const INPUT_CLASS =
+  "mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary";
+
+function FieldError({ message }: { message?: string }) {
+  if (!message) return null;
+  return <p className="mt-1 text-xs text-red-400">{message}</p>;
+}
+
+/** Pick any number of options. Saved as "Instagram, LinkedIn". */
+function MultiSelect({
+  label,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  options: string[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const picked = value ? value.split(", ") : [];
+
+  return (
+    <fieldset>
+      <legend className={LABEL_CLASS}>
+        {label} <span className="text-white/60">(Optional)</span>
+      </legend>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {options.map((option) => (
+          <label
+            key={option}
+            className="flex min-h-11 cursor-pointer items-center rounded-full border border-white/20 bg-white/5 px-4 text-sm text-white transition-colors hover:border-primary/60 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-forest-deep has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-forest-deep"
+          >
+            <input
+              type="checkbox"
+              className="sr-only"
+              checked={picked.includes(option)}
+              onChange={(event) =>
+                onChange(
+                  options
+                    .filter((other) =>
+                      other === option
+                        ? event.target.checked
+                        : picked.includes(other),
+                    )
+                    .join(", "),
+                )
+              }
+            />
+            {option}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** One of the page's own questions. */
+function DetailField({
+  id,
+  field,
+  index,
+  control,
+  error,
+}: {
+  id: string;
+  field: ServiceFormField;
+  index: number;
+  control: Control<ServiceLeadPayload>;
+  error?: string;
+}) {
+  return (
+    <Controller
+      name={`details.${index}.value`}
+      control={control}
+      render={({ field: { value, onChange, onBlur } }) => {
+        if (field.type === "multi") {
+          return (
+            <MultiSelect
+              label={field.label}
+              options={field.options ?? []}
+              value={value}
+              onChange={onChange}
+            />
+          );
+        }
+
+        return (
+          <div>
+            <Label htmlFor={id} className={LABEL_CLASS}>
+              {field.label} <span className="text-white/60">(Optional)</span>
+            </Label>
+            {field.type === "select" ? (
+              <Select value={value} onValueChange={onChange}>
+                <SelectTrigger
+                  id={id}
+                  className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-left text-white focus:ring-primary"
+                >
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+                <SelectContent className="border-primary/20 bg-forest-deep text-foreground">
+                  {field.options?.map((option) => (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            ) : (
+              <Input
+                id={id}
+                type="text"
+                placeholder={field.placeholder}
+                className={INPUT_CLASS}
+                value={value}
+                onChange={onChange}
+                onBlur={onBlur}
+              />
+            )}
+            <FieldError message={error} />
+          </div>
+        );
+      }}
+    />
+  );
 }
 
 function generateEventId(): string {
@@ -50,8 +179,19 @@ export function ServiceLeadForm({
   serviceSlug,
   config,
   heading = "Tell us what you need",
-  showNeedQuestion = false,
+  isShort = false,
 }: ServiceLeadFormProps) {
+  const fields = (config.fields ?? []).filter(
+    (field) => !isShort || field.inShortForm,
+  );
+  const showCompany = !config.hideCompany;
+  const requireMessage = !config.fields;
+  const showMessage = Boolean(config.messagePlaceholder) && !isShort;
+  const schema = useMemo(
+    () =>
+      createServiceLeadSchema({ requireCompany: showCompany, requireMessage }),
+    [showCompany, requireMessage],
+  );
   const router = useRouter();
   const { toast } = useToast();
   const campaignMode = useCampaignMode();
@@ -65,13 +205,13 @@ export function ServiceLeadForm({
     setValue,
     formState: { errors, isSubmitting },
   } = useForm<ServiceLeadPayload>({
-    resolver: zodResolver(serverServiceLeadSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       name: "",
       phone: "",
       email: "",
       company: "",
-      needSelection: "",
+      details: fields.map(({ label }) => ({ label, value: "" })),
       message: "",
       serviceSlug,
       leadSource: config.leadSource,
@@ -157,7 +297,7 @@ export function ServiceLeadForm({
       className="space-y-4 text-left font-bricolage"
     >
       <div className="mb-1">
-        <h2 className="font-dela text-lg uppercase text-primary md:text-xl">
+        <h2 className="type-label text-primary">
           {heading}
         </h2>
       </div>
@@ -185,7 +325,7 @@ export function ServiceLeadForm({
         <div>
           <Label
             htmlFor={`${idPrefix}-lead-name`}
-            className="text-xs font-medium text-white/90 sm:text-sm"
+            className={LABEL_CLASS}
           >
             Name *
           </Label>
@@ -194,140 +334,105 @@ export function ServiceLeadForm({
             type="text"
             autoComplete="name"
             placeholder="Your name"
-            className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary"
+            className={INPUT_CLASS}
             {...register("name")}
           />
-          {errors.name && (
-            <p className="mt-1 text-xs text-red-400">{errors.name.message}</p>
-          )}
+          <FieldError message={errors.name?.message} />
         </div>
 
         <div>
           <Label
             htmlFor={`${idPrefix}-lead-phone`}
-            className="text-xs font-medium text-white/90 sm:text-sm"
+            className={LABEL_CLASS}
           >
-            Phone *
+            {config.fields ? "Phone (WhatsApp)" : "Phone"} *
           </Label>
           <Input
             id={`${idPrefix}-lead-phone`}
             type="tel"
             autoComplete="tel"
             placeholder="+91 98765 43210"
-            className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary"
+            className={INPUT_CLASS}
             {...register("phone")}
           />
-          {errors.phone && (
-            <p className="mt-1 text-xs text-red-400">{errors.phone.message}</p>
-          )}
+          <FieldError message={errors.phone?.message} />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+      <div
+        className={`grid grid-cols-1 gap-3.5 ${showCompany ? "sm:grid-cols-2" : ""}`}
+      >
         <div>
           <Label
             htmlFor={`${idPrefix}-lead-email`}
-            className="text-xs font-medium text-white/90 sm:text-sm"
+            className={LABEL_CLASS}
           >
-            Work Email *
+            Email *
           </Label>
           <Input
             id={`${idPrefix}-lead-email`}
             type="email"
             autoComplete="email"
             placeholder="you@company.com"
-            className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary"
+            className={INPUT_CLASS}
             {...register("email")}
           />
-          {errors.email && (
-            <p className="mt-1 text-xs text-red-400">{errors.email.message}</p>
-          )}
+          <FieldError message={errors.email?.message} />
         </div>
 
-        <div>
-          <Label
-            htmlFor={`${idPrefix}-lead-company`}
-            className="text-xs font-medium text-white/90 sm:text-sm"
-          >
-            Company *
-          </Label>
-          <Input
-            id={`${idPrefix}-lead-company`}
-            type="text"
-            autoComplete="organization"
-            placeholder="Company name"
-            className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary"
-            {...register("company")}
-          />
-          {errors.company && (
-            <p className="mt-1 text-xs text-red-400">
-              {errors.company.message}
-            </p>
-          )}
-        </div>
-      </div>
-
-      {showNeedQuestion &&
-        config.needQuestion &&
-        config.needQuestion.options.length > 0 && (
+        {showCompany && (
           <div>
             <Label
-              htmlFor={`${idPrefix}-lead-need`}
-              className="text-xs font-medium text-white/90 sm:text-sm"
+              htmlFor={`${idPrefix}-lead-company`}
+              className={LABEL_CLASS}
             >
-              {config.needQuestion.label}{" "}
-              <span className="text-white/50">(Optional)</span>
+              Company *
             </Label>
-            <Controller
-              name="needSelection"
-              control={control}
-              render={({ field }) => (
-                <Select
-                  value={field.value || ""}
-                  onValueChange={field.onChange}
-                >
-                  <SelectTrigger
-                    id={`${idPrefix}-lead-need`}
-                    className="mt-1.5 h-11 rounded-xl border-white/15 bg-white/5 text-white focus:ring-primary"
-                  >
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                  <SelectContent className="border-primary/20 bg-forest-deep text-foreground">
-                    {config.needQuestion!.options.map((option) => (
-                      <SelectItem key={option} value={option}>
-                        {option}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
+            <Input
+              id={`${idPrefix}-lead-company`}
+              type="text"
+              autoComplete="organization"
+              placeholder="Company name"
+              className={INPUT_CLASS}
+              {...register("company")}
             />
-            {errors.needSelection && (
-              <p className="mt-1 text-xs text-red-400">
-                {errors.needSelection.message}
-              </p>
-            )}
+            <FieldError message={errors.company?.message} />
           </div>
         )}
-
-      <div>
-        <Label
-          htmlFor={`${idPrefix}-lead-message`}
-          className="text-xs font-medium text-white/90 sm:text-sm"
-        >
-          Project Scope *
-        </Label>
-        <Textarea
-          id={`${idPrefix}-lead-message`}
-          rows={3}
-          placeholder={config.messagePlaceholder}
-          className="mt-1.5 resize-none rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary"
-          {...register("message")}
-        />
-        {errors.message && (
-          <p className="mt-1 text-xs text-red-400">{errors.message.message}</p>
-        )}
       </div>
+
+      {fields.map((field, idx) => (
+        <DetailField
+          key={field.label}
+          id={`${idPrefix}-lead-detail-${idx}`}
+          field={field}
+          index={idx}
+          control={control}
+          error={errors.details?.[idx]?.value?.message}
+        />
+      ))}
+
+      {showMessage && (
+        <div>
+          <Label htmlFor={`${idPrefix}-lead-message`} className={LABEL_CLASS}>
+            {requireMessage ? (
+              "Project Scope *"
+            ) : (
+              <>
+                Message <span className="text-white/60">(Optional)</span>
+              </>
+            )}
+          </Label>
+          <Textarea
+            id={`${idPrefix}-lead-message`}
+            rows={3}
+            placeholder={config.messagePlaceholder}
+            className="mt-1.5 resize-none rounded-xl border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:ring-primary"
+            {...register("message")}
+          />
+          <FieldError message={errors.message?.message} />
+        </div>
+      )}
 
       <Button
         type="submit"
@@ -343,7 +448,10 @@ export function ServiceLeadForm({
 
       <div className="flex items-center justify-center gap-2 pt-1 text-center text-xs text-white/60">
         <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
-        <span>We read every message. If it’s urgent, call +91 97890 99499.</span>
+        <span>
+          We read every message. If it’s urgent, call{" "}
+          <span className="whitespace-nowrap">+91 97890 99499.</span>
+        </span>
       </div>
     </form>
   );

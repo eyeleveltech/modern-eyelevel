@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import ServiceGallery from "@/components/sections/services/ServiceGallery";
 import { serviceCatalog } from "@/data/serviceCatalog";
 
-import influencerCelebrityImg from "@/assets/pages/services/influencer-celebrity.webp";
-import celebrityEvent from "@/assets/pages/services/celebrity.webp";
+import influencerCelebrityImg from "@/assets/pages/services/showcase/social-reels.webp";
+import celebrityEvent from "@/assets/pages/services/showcase/social-feed.webp";
 import social from "@/assets/pages/services/social-media-management.webp";
 import social_1 from "@/assets/pages/services/seo-social.webp";
 import perf_mark_01 from "@/assets/pages/services/performance-marketing-1.webp";
@@ -68,7 +68,7 @@ const ServicesList = () => {
         <section
           key={service.id}
           id={`service-${service.id}`}
-          className="px-4 relative overflow-hidden py-[100px]"
+          className="section-pad relative overflow-hidden"
           style={{ backgroundColor: service.bgColor }}
         >
           {/* Subtle Background Accent */}
@@ -112,13 +112,13 @@ const ServicesList = () => {
                   className="space-y-6"
                 >
                   <h2
-                    className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-dela leading-tight uppercase text-foreground"
+                    className="type-feature text-foreground"
                   >
                     {service.title}
                   </h2>
                   <p
-                    className="text-sm md:text-base leading-relaxed font-bricolage"
-                    style={{ color: "rgba(248, 255, 232, 0.75)" }}
+                    className="type-body-sm"
+                    style={{ color: "rgba(248, 255, 232, 0.85)" }}
                   >
                     {service.description}
                   </p>

@@ -1,0 +1,240 @@
+/*
+ * Services hero. Everything in the headline is measured in em, so the gear,
+ * magician, chart and code keep their places at every text size.
+ */
+
+.section {
+  background: radial-gradient(ellipse at 50% 40%, #203b32 0%, #122b23 60%, #132d25 100%);
+}
+
+/* Every line is the same size. Phones break it into five lines. */
+.headline {
+  --figure: 3.9em;
+  --gap: 1.6em;
+  margin-top: 0.5rem;
+  font-size: min(calc((100vw - 2rem) / 9.2), 3.25rem);
+  line-height: 1.12;
+}
+
+@media (min-width: 768px) {
+  .headline {
+    --figure: 3.4em;
+    --gap: 1.28em;
+    font-size: min(calc((100vw - 2rem) / 16.4), 4.25rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .headline {
+    font-size: min(calc((100vw - 2rem) / 16.4), 9.4svh, 4.25rem);
+  }
+}
+
+/* A part of the headline. It lights up while he casts on it. */
+.phrase {
+  position: relative;
+  border-radius: 0.5rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.28s;
+  outline-offset: 4px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.phrase:focus-visible {
+  outline: 2px dashed #ffe05b;
+}
+
+.technology {
+  color: #fbfcfc;
+}
+
+.phrase:global(.is-active) {
+  color: #ffe98a;
+}
+
+/* The line he sits on, with room above it for him, the chart and the code. */
+.stage {
+  display: block;
+  padding-top: var(--gap);
+}
+
+.video {
+  position: relative;
+  display: inline-block;
+}
+
+/* The O is the last letter, so its centre is a fixed distance from the end. */
+.magician {
+  position: absolute;
+  right: 0.43em;
+  bottom: 0.98em;
+  width: var(--figure);
+  height: calc(var(--figure) * 0.43);
+  transform: translateX(50%);
+  pointer-events: none;
+}
+
+.actor {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--figure) * -0.207);
+  display: block;
+  aspect-ratio: 1440 / 1140;
+  line-height: 0;
+}
+
+.hat {
+  position: absolute;
+  inset: 0 36% 45%;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.letterO {
+  position: relative;
+  display: inline-block;
+  -webkit-text-fill-color: transparent;
+}
+
+.gear {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.86em;
+  height: 0.86em;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.hole {
+  fill: #1c372e;
+}
+
+.play {
+  fill: #ffe24b;
+}
+
+/* Chart and code appear in the space beside him. */
+.chart,
+.code {
+  position: absolute;
+  opacity: 0;
+  overflow: visible;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chart {
+  right: 1.75em;
+  bottom: 1.08em;
+  width: 2em;
+  fill: #e4fca5;
+}
+
+.chart rect {
+  transform: scaleY(0);
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chart rect:nth-child(2) {
+  transition-delay: 0.05s;
+}
+
+.chart rect:nth-child(3) {
+  transition-delay: 0.1s;
+}
+
+.chart rect:nth-child(4) {
+  transition-delay: 0.15s;
+}
+
+.chart rect:nth-child(5) {
+  transition-delay: 0.2s;
+}
+
+.chart path {
+  fill: none;
+  stroke: #ffcf49;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s 0.25s;
+}
+
+.section[data-magic="0"] .chart,
+.section[data-magic="2"] .code {
+  opacity: 1;
+}
+
+.section[data-magic="0"] .chart rect {
+  transform: none;
+}
+
+.section[data-magic="0"] .chart path {
+  stroke-dashoffset: 0;
+}
+
+.code {
+  bottom: 1.3em;
+  width: 1.05em;
+  fill: none;
+  stroke: #ffe04d;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: translateY(0.3em);
+}
+
+.section[data-magic="2"] .code {
+  transform: none;
+}
+
+.codeLeft {
+  right: 1.95em;
+}
+
+.codeRight {
+  right: -2.15em;
+}
+
+.underline {
+  position: absolute;
+  left: 8%;
+  top: 100%;
+  width: 84%;
+  overflow: visible;
+}
+
+.underline path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart,
+  .chart rect,
+  .chart path,
+  .code {
+    transition: none;
+  }
+}

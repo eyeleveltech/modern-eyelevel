@@ -136,12 +136,11 @@ const ProcessSection = () => {
   };
 
   return (
-    <section className="relative bg-card px-4 py-16 text-forest-deep md:py-28">
+    <section className="relative bg-secondary px-4 py-16 text-foreground md:py-28">
       <div className="mx-auto max-w-6xl">
         <ServiceSectionHeading
           heading="How do we work with you?"
           underline="work"
-          tone="light"
         />
 
         <ol
@@ -161,8 +160,10 @@ const ProcessSection = () => {
                 className="grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-5 sm:block"
               >
                 <div
-                  className={`flex h-36 items-center justify-center overflow-hidden rounded-[1.5rem] p-3 transition-colors duration-500 sm:h-64 sm:rounded-[2rem] sm:p-6 ${
-                    isActive ? "bg-primary" : "bg-forest-deep/[0.06]"
+                  className={`flex h-36 items-center justify-center overflow-hidden rounded-[1.5rem] p-3 transition-[background-color,box-shadow] duration-500 sm:h-64 sm:rounded-[2rem] sm:p-6 ${
+                    isActive
+                      ? "bg-forest-deep ring-2 ring-primary"
+                      : "bg-background"
                   }`}
                 >
                   <StepMascot
@@ -172,10 +173,10 @@ const ProcessSection = () => {
                   />
                 </div>
                 <div className="sm:mt-6">
-                  <h3 className="font-dela text-xl uppercase leading-snug md:text-2xl lg:text-xl xl:text-2xl">
+                  <h3 className="type-item text-primary">
                     {idx + 1}. {step.title}
                   </h3>
-                  <p className="mt-2 max-w-[45ch] font-bricolage text-base leading-relaxed text-forest-deep/80">
+                  <p className="type-body-sm mt-2 max-w-[45ch] text-foreground/85">
                     {step.description}
                   </p>
                 </div>

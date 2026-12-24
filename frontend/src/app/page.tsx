@@ -26,7 +26,7 @@ export const metadata: Metadata = buildMetadata({
   title: "Digital Marketing Agency in Chennai | EyeLevel Studio",
   socialTitle: "Fire your ad agency | EyeLevel Growth Studio",
   description:
-    "EyeLevel Growth Studio in Chennai runs your ads, social media, AI videos, SEO and websites as one team. For brands in India and abroad. Book a free call.",
+    "EyeLevel Growth Studio in Chennai runs your ads, social media, AI videos and SEO, and builds your websites and AI agents. One team. Book a free call.",
   keywords: [
     "digital marketing agency Chennai",
     "performance marketing agency Chennai",

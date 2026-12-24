@@ -80,7 +80,7 @@ export default function CaseStudiesPage() {
               className="mt-0 gap-x-3 pt-1 text-2xl sm:text-3xl md:mt-0 md:text-5xl lg:text-6xl"
             />
             <div className="mx-auto my-6 h-1 w-20 rounded-full bg-primary opacity-50" />
-            <p className="mx-auto max-w-3xl font-bricolage text-base leading-relaxed text-foreground/85 md:text-xl">
+            <p className="type-lead mx-auto max-w-3xl text-foreground/85">
               These are real projects from EyeLevel Growth Studio, our Chennai
               agency. Each case study has the video we made, a short version for
               social media and a plain account of what we did. You’ll find a
@@ -118,12 +118,12 @@ export default function CaseStudiesPage() {
           }}
         />
 
-        <section className="relative overflow-hidden bg-[#1a2f28] px-4 py-[100px]">
+        <section className="relative overflow-hidden bg-[#1a2f28] section-pad">
           <div className="relative z-10 mx-auto max-w-4xl text-center">
-            <h2 className="mb-6 font-dela text-xl uppercase text-primary sm:text-2xl md:text-4xl lg:text-5xl">
+            <h2 className="type-section mb-6 text-primary">
               Want your brand on <WavyUnderline>this page</WavyUnderline> next?
             </h2>
-            <p className="mx-auto mb-10 max-w-3xl font-bricolage text-base text-foreground/70 md:text-lg">
+            <p className="type-body mx-auto mb-10 max-w-3xl text-foreground/85">
               Tell us what you need. After a quick call, we’ll share a plan, a
               quote and a schedule.
             </p>

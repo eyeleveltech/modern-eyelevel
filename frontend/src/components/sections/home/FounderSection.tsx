@@ -4,21 +4,21 @@ import { Button } from "@/components/ui/button";
 
 const FounderSection = () => {
   return (
-    <section className="relative overflow-hidden bg-background px-4 pt-16 md:pt-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:order-2 lg:col-span-7 lg:pb-28">
-          <h2 className="text-balance font-dela text-[1.7rem] uppercase leading-[1.12] text-primary sm:text-3xl md:text-4xl lg:text-5xl">
-            Why do brands pick EyeLevel?
-          </h2>
+    <section className="relative overflow-hidden bg-background section-pad">
+      <h2 className="type-section mx-auto max-w-6xl text-primary">
+        Why do brands pick EyeLevel?
+      </h2>
 
-          <p className="mt-8 font-bricolage text-base font-semibold text-primary md:text-lg">
+      <div className="mx-auto mt-10 grid max-w-6xl gap-12 md:mt-14 lg:grid-cols-12 lg:items-end lg:gap-16">
+        <div className="min-w-0 lg:order-2 lg:col-span-7">
+          <p className="type-body font-semibold text-primary">
             From our co-founder
           </p>
-          <p className="mt-2 text-balance font-dela text-2xl leading-snug text-foreground md:text-3xl">
+          <p className="type-feature normal-case mt-2 text-foreground">
             I sat where you&rsquo;re sitting.
           </p>
 
-          <div className="mt-6 max-w-[62ch] space-y-5 font-bricolage text-base leading-relaxed text-foreground/85 md:text-lg">
+          <div className="type-body mt-6 max-w-[62ch] space-y-5 text-foreground/85">
             <p>
               For 15 years, I was on the client side. I ran marketing for brands
               in India, the US, the UK and the UAE. I decided which agency got
@@ -37,11 +37,11 @@ const FounderSection = () => {
             </p>
           </div>
 
-          <p className="mt-6 font-bricolage text-base font-semibold text-primary md:text-lg">
+          <p className="type-body mt-8 border-t border-white/15 pt-6 font-semibold text-primary">
             Akmal Rahman, Co-Founder, EyeLevel Growth Studio
           </p>
 
-          <Button asChild size="lg" className="group mt-8">
+          <Button asChild size="lg" className="group mt-6">
             <a
               href="https://akmalrahman.com"
               target="_blank"
@@ -53,7 +53,7 @@ const FounderSection = () => {
           </Button>
         </div>
 
-        <FounderPortrait className="lg:order-1 lg:col-span-5 lg:self-end" />
+        <FounderPortrait className="lg:order-1 lg:col-span-5" />
       </div>
     </section>
   );

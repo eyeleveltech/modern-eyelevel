@@ -1,5 +1,5 @@
-// The 11 EyeLevel services, in the order and groups used by the website
-// content doc. Home page, services hub and footer all read from this list,
+// The 12 EyeLevel services, in the order and groups used by the website
+// content doc: the star service, then the 11 in their three groups. Home page, services hub and footer all read from this list,
 // so a rename or new service only needs changing here.
 
 export type ServiceGroup = "Marketing" | "AI and video" | "Technology";
@@ -33,6 +33,69 @@ const service = (
   whatYouGet,
   features,
 });
+
+/** Shown first wherever services are listed, with a "Star service" label. */
+export const starService = {
+  name: "AI agents and agentic AI",
+  href: "/services/agentic-ai",
+  summary:
+    "AI agents for HR, CRM, lead generation, finance, social media and SEO, working inside the tools you already use.",
+  intro:
+    "AI agents that do the repeat work in your business while your people make the decisions. Start with one agent, or connect several to run a full process.",
+};
+
+export type AgentIconName =
+  | "users"
+  | "database"
+  | "target"
+  | "receipt"
+  | "share"
+  | "search";
+
+/** The six agents. Each id is its section on the star service page. */
+export const agents: {
+  id: string;
+  name: string;
+  icon: AgentIconName;
+  whatItDoes: string;
+}[] = [
+  {
+    id: "hr-and-recruitment-agent",
+    name: "HR and recruitment agent",
+    icon: "users",
+    whatItDoes: "Sorts CVs, books interviews, answers policy questions",
+  },
+  {
+    id: "ai-crm-agent",
+    name: "AI CRM agent",
+    icon: "database",
+    whatItDoes: "Keeps records updated and follow-ups on track",
+  },
+  {
+    id: "lead-generation-agent",
+    name: "Lead generation agent",
+    icon: "target",
+    whatItDoes: "Replies to enquiries, qualifies them, books calls",
+  },
+  {
+    id: "finance-operations-agent",
+    name: "Finance operations agent",
+    icon: "receipt",
+    whatItDoes: "Reads invoices, matches payments, drafts reminders",
+  },
+  {
+    id: "social-media-marketing-agent",
+    name: "Social media marketing agent",
+    icon: "share",
+    whatItDoes: "Drafts posts, fills the calendar, sorts comments",
+  },
+  {
+    id: "seo-aeo-and-geo-agent",
+    name: "SEO, AEO and GEO agent",
+    icon: "search",
+    whatItDoes: "Checks your site and tracks AI answers",
+  },
+];
 
 export const serviceCatalog: CatalogService[] = [
   service(
@@ -111,9 +174,9 @@ export const serviceCatalog: CatalogService[] = [
     "AI agent development",
     "ai-agent-development",
     "Technology",
-    "AI agents that answer leads, qualify them and book calls, on WhatsApp, web chat or phone.",
-    "AI agents that answer, qualify and book leads on WhatsApp, web chat or phone",
-    ["Answers, qualifies and books leads", "WhatsApp", "Web chat", "Phone"],
+    "Custom WhatsApp, support and voice agents that answer your customers.",
+    "Custom WhatsApp, support and voice agents for your customers",
+    ["WhatsApp agents", "Support agents", "Voice agents"],
   ),
   service(
     "Custom software and CRM",

@@ -18,7 +18,7 @@ export function CaseStudyGrid() {
       : caseStudies.filter((study) => study.filters.includes(active));
 
   return (
-    <section className="relative z-10 bg-background px-4 py-14 md:py-20">
+    <section className="relative z-10 bg-background section-pad">
       <div className="mx-auto max-w-6xl">
         <div
           role="group"
@@ -74,10 +74,10 @@ export function CaseStudyGrid() {
                       </li>
                     ))}
                   </ul>
-                  <h2 className="font-dela text-lg uppercase leading-snug text-foreground md:text-xl">
+                  <h2 className="type-label text-foreground">
                     {study.name}
                   </h2>
-                  <p className="mb-5 mt-3 font-bricolage text-base leading-relaxed text-foreground/75">
+                  <p className="type-body-sm mb-5 mt-3 text-foreground/85">
                     {study.cardText}
                   </p>
                   <span className="mt-auto inline-flex items-center gap-2 font-bricolage text-sm font-semibold text-primary md:text-base">

@@ -8,11 +8,21 @@ const MAX_LOOK = 11;
  * The EyeLevel mascot peeking over the enquiry form. Its eye follows the
  * pointer, and looks down at whichever field you are filling in.
  */
-export function PeekingMascot({ className = "" }: { className?: string }) {
+export function PeekingMascot({
+  className = "",
+  gaze,
+}: {
+  className?: string;
+  /** Direction to look in (-1 to 1 each way), instead of at the pointer. */
+  gaze?: { x: number; y: number };
+}) {
   const svgRef = useRef<SVGSVGElement>(null);
   const irisRef = useRef<SVGGElement>(null);
 
+  const isGuided = Boolean(gaze);
+
   useEffect(() => {
+    if (isGuided) return;
     let frame = 0;
 
     const lookAt = (x: number, y: number) => {
@@ -43,7 +53,7 @@ export function PeekingMascot({ className = "" }: { className?: string }) {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("focusin", onFocusIn);
     };
-  }, []);
+  }, [isGuided]);
 
   return (
     <svg
@@ -66,7 +76,14 @@ export function PeekingMascot({ className = "" }: { className?: string }) {
         <circle cx="70" cy="62" r="29" fill="#fff" stroke="#0a0a0a" strokeWidth="4" />
         <g
           ref={irisRef}
-          className="motion-safe:transition-transform motion-safe:duration-150 motion-safe:ease-out"
+          style={
+            gaze && {
+              transform: `translate(${gaze.x * MAX_LOOK}px, ${gaze.y * MAX_LOOK}px)`,
+            }
+          }
+          className={`motion-safe:transition-transform motion-safe:ease-out ${
+            gaze ? "motion-safe:duration-500" : "motion-safe:duration-150"
+          }`}
         >
           <circle cx="70" cy="62" r="15" fill="#5B3417" />
           <circle cx="70" cy="62" r="9" fill="#0a0a0a" />

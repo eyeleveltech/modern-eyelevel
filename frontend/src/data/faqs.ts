@@ -23,7 +23,7 @@ const faqs = {
     {
       id: 5,
       question: "Does EyeLevel use AI in its work?",
-      answer: "Yes. At EyeLevel, we use AI to produce videos, draft content, do research and put reports together faster. Our team still makes every strategy decision, checks every claim and approves everything before it goes live. We also build AI agents for clients, for jobs like answering leads on WhatsApp."
+      answer: "Yes. At EyeLevel, we use AI to produce videos, draft content, do research and put reports together faster. Our team still makes every strategy decision, checks every claim and approves everything before it goes live. We also build AI agents for clients, for jobs like answering leads, updating the CRM and sorting CVs."
     },
     {
       id: 6,
@@ -72,7 +72,7 @@ const faqs = {
     {
       id: 1,
       question: "What services does EyeLevel offer?",
-      answer: "EyeLevel Growth Studio offers 11 services: performance marketing, ChatGPT ads, social media management, SEO/AEO/GEO, event management, AI video production, web development, app development, game development, AI agent development, and custom software and CRM. You can take one or combine several under one team."
+      answer: "EyeLevel Growth Studio offers 12 services: AI agents and agentic AI, performance marketing, ChatGPT ads, social media management, SEO/AEO/GEO, event management, AI video production, web development, app development, game development, AI agent development, and custom software and CRM. You can take one or combine several under one team."
     },
     {
       id: 2,
@@ -152,156 +152,6 @@ const faqs = {
       question: "Is there a minimum engagement?",
       answer:
         "EyeLevel doesn't publish a minimum engagement. A one-off video and a full marketing team are very different jobs. On the call, we'll tell you what we'd recommend for your goal. After that, we share the quote and schedule in writing.",
-    },
-  ],
-  "Performance Marketing": [
-    {
-      id: 1,
-      question: "How much does a performance marketing agency charge in India?",
-      answer:
-        "EyeLevel quotes each account on its own scope: how many platforms you advertise on, how much creative you need each month and whether landing pages are part of the job. We charge a flat monthly fee instead of a percentage of your ad spend, and you pay Google, Meta or LinkedIn directly. Book a free 30-minute call and we'll send a quote for your account.",
-    },
-    {
-      id: 2,
-      question: "What is the minimum ad budget to start?",
-      answer:
-        "There's no single minimum that fits every business. It comes down to your market, the platform and what a lead is worth to you. On the first call, EyeLevel will suggest a budget that gives your business a fair test, and tell you if yours is too small.",
-    },
-    {
-      id: 3,
-      question: "How soon will I see results from Google or Meta ads?",
-      answer:
-        "Google Search ads usually bring leads sooner, because they reach people who are already searching for what you sell. Meta ads need a testing period before the cost per lead settles. EyeLevel reviews results every week and shares a realistic plan for your account after the first call.",
-    },
-    {
-      id: 4,
-      question: "Google Ads or Meta ads: which is better for my business?",
-      answer:
-        "Google Ads works better when people already search for what you sell, like a hospital, a lawyer or a product name. Meta ads work better when you need to create demand with strong visuals, like a new D2C brand. Many EyeLevel clients run both: Google catches the demand that exists, Meta creates more.",
-    },
-    {
-      id: 5,
-      question: "Do you run LinkedIn ads for B2B lead generation?",
-      answer:
-        "Yes. EyeLevel runs LinkedIn Lead Gen Form ads, Thought Leader Ads from a founder's profile and Conversation Ads, targeted by job title, company size and industry. Clicks cost more than on Meta, so LinkedIn suits businesses where one customer is worth a lot, such as SaaS, IT services and enterprise sales.",
-    },
-    {
-      id: 6,
-      question: "Will I own my ad accounts and data?",
-      answer:
-        "Yes. Your Google Ads, Meta Business Manager and LinkedIn Campaign Manager accounts stay in your name, and EyeLevel works on them through partner access. If you stop working with us, the accounts, pixels, audiences and data stay with you.",
-    },
-    {
-      id: 7,
-      question: "Do you make the ad creatives too?",
-      answer:
-        "Yes. EyeLevel shoots and edits reels and makes static ads and carousels in-house. We also make AI video ads when a shoot isn't practical. Having our own creative team means we can test new ads every week without waiting on another agency.",
-    },
-    {
-      id: 8,
-      question: "Do you work with clients outside Chennai?",
-      answer:
-        "Yes. EyeLevel is based in Chennai and runs campaigns for brands across India, the UAE and the US. Most of the work happens over calls, shared dashboards and WhatsApp.",
-    },
-  ],
-  "Social Media Management": [
-    {
-      id: 1,
-      question: "What does a social media management agency do?",
-      answer:
-        "A social media management agency takes care of your brand's accounts end to end: strategy, content calendars, shoots, design, captions, posting, replies to comments and DMs, and monthly reporting. EyeLevel does all of it with an in-house team in Chennai, so one team owns the results instead of three freelancers.",
-    },
-    {
-      id: 2,
-      question: "How much does social media management cost in India?",
-      answer:
-        "EyeLevel quotes each brand after a free 30-minute call and a look at your accounts. The quote comes down to how many platforms you want managed, how many posts and reels you need, how many shoot days a month, and whether community management and influencer work are included. Paid boosts are separate and paid directly to the platform.",
-    },
-    {
-      id: 3,
-      question: "How many posts a month does my brand need?",
-      answer:
-        "Three to five posts a week on your main platform works well for most brands, with at least half as reels or short videos. There's no point posting more if the quality drops. EyeLevel sets the number at the strategy stage, based on your audience and how much good content we can make for you.",
-    },
-    {
-      id: 4,
-      question: "Do you shoot the content or do we send it?",
-      answer:
-        "We shoot it. EyeLevel has its own camera crew and editors, and we plan shoots so a single day covers a large batch of posts. If you already have photos or videos, we'll use those too. When a shoot isn't practical, we make AI video.",
-    },
-    {
-      id: 5,
-      question: "Will you reply to comments and DMs?",
-      answer:
-        "Yes. EyeLevel replies to comments and DMs during working hours as part of community management. We agree how to respond with you at the start. Any sales enquiry or complaint goes to your team with the full conversation.",
-    },
-    {
-      id: 6,
-      question: "Can you manage LinkedIn for our founder?",
-      answer:
-        "Yes. A founder's LinkedIn profile often reaches more buyers than the company page. EyeLevel sits down with the founder, turns those conversations into posts that sound like them, and handles posting and replies. The founder approves every post before it goes out.",
-    },
-    {
-      id: 7,
-      question: "When does social media start bringing enquiries?",
-      answer:
-        "Organic social takes time. We start by getting the strategy right and building a bank of content, and enquiries grow as your audience does. Boosting your best posts can bring enquiries sooner. EyeLevel reviews results with you every month and gives you a realistic plan after the first call.",
-    },
-    {
-      id: 8,
-      question: "Do you also run ads on our posts?",
-      answer:
-        "Yes. EyeLevel's performance marketing team can run your best posts as Meta and LinkedIn ads, with tracking set up so you can see what each boost brings in. Ad spend is paid directly to the platform, separately from the management fee.",
-    },
-  ],
-  "Event Management": [
-    {
-      id: 1,
-      question: "What does an event management company do?",
-      answer:
-        "An event management company plans, books and runs your event. It takes care of the concept, budget, venue, vendors, branding, staffing and the schedule on the day. EyeLevel also handles the marketing, from pitching to sponsors and running ticket campaigns to producing photos, videos and recap content after the event.",
-    },
-    {
-      id: 2,
-      question: "How much does event management cost?",
-      answer:
-        "The cost of event management depends on the type of event, the guest count, the venue, the production you want and whether you need sponsorship or promotion. Every event is different, so EyeLevel quotes per event after a short call. Share your event type, guest count and city, and we'll send you a quote.",
-    },
-    {
-      id: 3,
-      question: "When should I start planning an event?",
-      answer:
-        "Start planning as soon as you're discussing the date and venue. Larger events with sponsors, travel or a public audience need more preparation than an internal meet. On the first call, EyeLevel will tell you what's possible for your date and what needs to be locked first.",
-    },
-    {
-      id: 4,
-      question: "How do you get sponsors for an event?",
-      answer:
-        "You get sponsors by showing brands who will attend your event and what they'll get in return. EyeLevel creates sponsorship tiers, prepares a deck with audience and reach details, and pitches to brands that fit. We also share a report after the event, so sponsors have a reason to come back next time.",
-    },
-    {
-      id: 5,
-      question: "What is the difference between an event planner and an event management company?",
-      answer:
-        "An event planner usually looks after the ideas, budget and bookings. An event management company also has its own team to run the event on the day and deal with any problems that come up. EyeLevel does both, and takes care of the marketing and content too.",
-    },
-    {
-      id: 6,
-      question: "Do you manage sports leagues and tournaments?",
-      answer:
-        "Yes. EyeLevel ran TNPPL Season 2, a 12-team pickleball league at Express Avenue Mall in Chennai. We handled league branding, sponsors, venue operations, live production and fan content. We also take on tournaments, corporate sports days and full-season leagues.",
-    },
-    {
-      id: 7,
-      question: "Can you promote the event and sell tickets or registrations?",
-      answer:
-        "Yes. EyeLevel runs paid campaigns on Meta, Google and LinkedIn, sets up your registration or ticket page, and posts on social media in the lead-up. We cover the event live on the day, then turn the footage into a highlight reel and recap posts.",
-    },
-    {
-      id: 8,
-      question: "Do you only do events in Chennai?",
-      answer:
-        "No. EyeLevel is based in Chennai, but we work with clients across India. When we run events outside Chennai, our core team travels and works with trusted local vendors.",
     },
   ],
 };

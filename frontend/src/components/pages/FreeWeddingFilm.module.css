@@ -2,7 +2,7 @@
  * Scoped styles for the AI wedding-film application page. Class names are
  * hashed by CSS Modules, so nothing here leaks into the rest of the app.
  * The palette and type deliberately diverge from the site theme — near-black
- * ground, cream wizard card — per the design brief for this page.
+ * ground, dark green wizard card — per the design brief for this page.
  */
 
 .page {
@@ -12,8 +12,8 @@
   --cream: #f8ffe6;
   --lime: #e6fda5;
   --white: #fff;
-  --card-light: #f8f5ec;
-  --card-ink: #14231d;
+  --card-light: #0e201a;
+  --card-ink: #f8ffe6;
   --danger: #ff8066;
   --muted: rgba(248, 255, 230, 0.6);
   --hairline: rgba(255, 255, 255, 0.12);
@@ -135,29 +135,29 @@
 .stepBody fieldset { display: flex; flex-direction: column; gap: 18px; }
 .stepHead { margin: 0 0 4px; }
 .stepHead h3 { font-family: var(--dela); font-weight: 400; text-transform: uppercase; font-size: 1.15rem; color: var(--card-ink); margin: 0 0 6px; }
-.stepHead p { font-family: var(--bric); font-size: .88rem; color: rgba(20,35,29,.55); margin: 0; }
+.stepHead p { font-family: var(--bric); font-size: .88rem; color: rgba(248,255,230,.75); margin: 0; }
 
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
 .field { margin: 0; }
-.stepBody label { display: block; font-family: var(--bric); font-size: .84rem; font-weight: 600; color: rgba(20,35,29,.85); margin-bottom: 8px; }
+.stepBody label { display: block; font-family: var(--bric); font-size: .84rem; font-weight: 600; color: rgba(248,255,230,.9); margin-bottom: 8px; }
 .req { color: var(--danger); margin-left: 2px; }
-.hint { font-family: var(--bric); font-size: .78rem; font-weight: 400; color: rgba(20,35,29,.45); margin-left: 4px; }
+.hint { font-family: var(--bric); font-size: .78rem; font-weight: 400; color: rgba(248,255,230,.7); margin-left: 4px; }
 .stepBody input[type=text], .stepBody input[type=email], .stepBody input[type=tel], .stepBody input[type=date], .stepBody textarea, .stepBody select {
   width: 100%; font-family: var(--bric); font-size: .98rem; color: var(--card-ink);
-  background: #fff; border: 1px solid rgba(20,35,29,.16); border-radius: 12px;
+  background-color: var(--bg); color-scheme: dark; border: 1px solid rgba(248,255,230,.25); border-radius: 12px;
   padding: 13px 15px; transition: border-color .15s, box-shadow .15s;
 }
-.stepBody input::placeholder, .stepBody textarea::placeholder { color: rgba(20,35,29,.32); }
-.stepBody input:focus, .stepBody textarea:focus, .stepBody select:focus { outline: none; border-color: var(--bg); box-shadow: 0 0 0 3px rgba(23,50,41,.1); }
+.stepBody input::placeholder, .stepBody textarea::placeholder { color: rgba(248,255,230,.55); }
+.stepBody input:focus, .stepBody textarea:focus, .stepBody select:focus { outline: none; border-color: var(--lime); box-shadow: 0 0 0 3px rgba(230,253,165,.2); }
 .stepBody textarea { resize: vertical; min-height: 100px; }
-.stepBody select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='rgba(20,35,29,0.5)' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+.stepBody select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='rgba(248,255,230,0.8)' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
 
 .fieldIconWrap { position: relative; }
-.fieldIconWrap .fi { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: rgba(20,35,29,.4); }
+.fieldIconWrap .fi { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: rgba(248,255,230,.7); }
 .fieldIconWrap input { padding-left: 40px; }
 
-.noteSmall { font-family: var(--bric); font-size: .85rem; color: rgba(20,35,29,.55); margin: 14px 0 0; }
+.noteSmall { font-family: var(--bric); font-size: .85rem; color: rgba(248,255,230,.75); margin: 14px 0 0; }
 
 /* ---------- collapsed steps ---------- */
 .collapsedList { margin-top: 14px; }

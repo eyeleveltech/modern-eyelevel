@@ -1,29 +1,28 @@
 import { FounderPortrait } from "@/components/shared/FounderPortrait";
+import type { ServiceFounderNoteContent } from "@/types/serviceLanding";
+import type { Surface } from "./surfaces";
 
-interface ServiceFounderQuoteProps {
-  label: string;
-  quote: string;
-  attribution: string;
-}
-
-/** The founder standing on the section's bottom edge, in front of the brand star. */
+/** The founder on the left in a green panel, beside a quote. */
 export function ServiceFounderQuote({
-  label,
-  quote,
-  attribution,
-}: ServiceFounderQuoteProps) {
+  note,
+  surface,
+}: {
+  note: ServiceFounderNoteContent;
+  surface: Surface;
+}) {
   return (
-    <section className="relative z-10 overflow-hidden bg-background px-4 pt-16 md:pt-24">
-      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14">
-        <figure className="lg:order-2 lg:col-span-7 lg:self-center lg:pb-24">
-          <p className="font-dela text-lg uppercase text-primary md:text-xl">
-            {label}
-          </p>
-          <blockquote className="mt-5 font-bricolage text-xl leading-relaxed text-foreground md:text-[1.7rem] md:leading-[1.5]">
-            {quote}
+    <section
+      id={note.id}
+      className={`section-pad relative z-10 scroll-mt-20 overflow-hidden ${surface}`}
+    >
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <figure className="min-w-0 lg:order-2 lg:col-span-7">
+          <h2 className="type-label text-primary">{note.heading}</h2>
+          <blockquote className="type-quote mt-5 text-foreground">
+            {note.quote}
           </blockquote>
-          <figcaption className="mt-6 font-bricolage text-base font-semibold text-primary md:text-lg">
-            {attribution}
+          <figcaption className="type-body mt-6 font-semibold text-primary">
+            {note.attribution}
           </figcaption>
         </figure>
 

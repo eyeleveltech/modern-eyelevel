@@ -25,7 +25,7 @@ export default function BookingClient() {
 
           <p
             className="text-sm sm:text-base md:text-lg font-bricolage max-w-md sm:max-w-xl mx-auto leading-relaxed"
-            style={{ color: "rgba(248, 255, 232, 0.7)" }}
+            style={{ color: "rgba(248, 255, 232, 0.85)" }}
           >
             Pick a slot that works for you. We&apos;ll ask about your business, tell you
             what we see, and say honestly whether we&apos;re the right fit. No pitch deck.
@@ -37,10 +37,7 @@ export default function BookingClient() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="rounded-[2rem] overflow-hidden border-3 border-brand-black shadow-neo-md"
-          style={{
-            backgroundColor: "#F8FFE8",
-          }}
+          className="rounded-[2rem] overflow-hidden border-3 border-brand-black bg-background shadow-neo-md"
         >
           <ErrorBoundary>
             <CustomCalendarBooking />
@@ -49,7 +46,7 @@ export default function BookingClient() {
 
         <p
           className="mt-8 text-center text-sm sm:text-base font-bricolage"
-          style={{ color: "rgba(248, 255, 232, 0.7)" }}
+          style={{ color: "rgba(248, 255, 232, 0.85)" }}
         >
           Can&apos;t find a time? Call{" "}
           <a href="tel:+919789099499" className="text-primary underline underline-offset-4">

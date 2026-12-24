@@ -102,6 +102,7 @@ export const homeServicesSchema = {
     "@type": "OfferCatalog",
     name: "Services",
     itemListElement: [
+      { "@type": "Service", name: "AI agents and agentic AI", url: "https://theeyelevelstudio.com/services/agentic-ai" },
       { "@type": "Service", name: "Performance marketing", url: "https://theeyelevelstudio.com/services/performance-marketing" },
       { "@type": "Service", name: "ChatGPT ads", url: "https://theeyelevelstudio.com/services/chatgpt-ads" },
       { "@type": "Service", name: "Social media management", url: "https://theeyelevelstudio.com/services/social-media-management" },
@@ -121,19 +122,20 @@ export const servicesListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
   name: "EyeLevel Growth Studio services",
-  description: "11 services in three groups: marketing, AI and video, and technology.",
+  description: "12 services: AI agents and agentic AI, plus three groups covering marketing, AI and video, and technology.",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Performance marketing", url: "https://theeyelevelstudio.com/services/performance-marketing" },
-    { "@type": "ListItem", position: 2, name: "ChatGPT ads", url: "https://theeyelevelstudio.com/services/chatgpt-ads" },
-    { "@type": "ListItem", position: 3, name: "Social media management", url: "https://theeyelevelstudio.com/services/social-media-management" },
-    { "@type": "ListItem", position: 4, name: "SEO, AEO and GEO", url: "https://theeyelevelstudio.com/services/seo-aeo-geo" },
-    { "@type": "ListItem", position: 5, name: "Event management", url: "https://theeyelevelstudio.com/services/event-management" },
-    { "@type": "ListItem", position: 6, name: "AI video production", url: "https://theeyelevelstudio.com/services/ai-video-production" },
-    { "@type": "ListItem", position: 7, name: "Web development", url: "https://theeyelevelstudio.com/services/web-development" },
-    { "@type": "ListItem", position: 8, name: "App development", url: "https://theeyelevelstudio.com/services/app-development" },
-    { "@type": "ListItem", position: 9, name: "Game development", url: "https://theeyelevelstudio.com/services/game-development" },
-    { "@type": "ListItem", position: 10, name: "AI agent development", url: "https://theeyelevelstudio.com/services/ai-agent-development" },
-    { "@type": "ListItem", position: 11, name: "Custom software and CRM", url: "https://theeyelevelstudio.com/services/custom-software-development" },
+    { "@type": "ListItem", position: 1, name: "AI agents and agentic AI", url: "https://theeyelevelstudio.com/services/agentic-ai" },
+    { "@type": "ListItem", position: 2, name: "Performance marketing", url: "https://theeyelevelstudio.com/services/performance-marketing" },
+    { "@type": "ListItem", position: 3, name: "ChatGPT ads", url: "https://theeyelevelstudio.com/services/chatgpt-ads" },
+    { "@type": "ListItem", position: 4, name: "Social media management", url: "https://theeyelevelstudio.com/services/social-media-management" },
+    { "@type": "ListItem", position: 5, name: "SEO, AEO and GEO", url: "https://theeyelevelstudio.com/services/seo-aeo-geo" },
+    { "@type": "ListItem", position: 6, name: "Event management", url: "https://theeyelevelstudio.com/services/event-management" },
+    { "@type": "ListItem", position: 7, name: "AI video production", url: "https://theeyelevelstudio.com/services/ai-video-production" },
+    { "@type": "ListItem", position: 8, name: "Web development", url: "https://theeyelevelstudio.com/services/web-development" },
+    { "@type": "ListItem", position: 9, name: "App development", url: "https://theeyelevelstudio.com/services/app-development" },
+    { "@type": "ListItem", position: 10, name: "Game development", url: "https://theeyelevelstudio.com/services/game-development" },
+    { "@type": "ListItem", position: 11, name: "AI agent development", url: "https://theeyelevelstudio.com/services/ai-agent-development" },
+    { "@type": "ListItem", position: 12, name: "Custom software and CRM", url: "https://theeyelevelstudio.com/services/custom-software-development" },
   ],
 };
 
@@ -346,35 +348,5 @@ export const breadcrumbSchema = (items: Array<{ name: string; url: string }>) =>
     "@type": "BreadcrumbList",
     itemListElement,
   };
-};
-
-export const performanceMarketingSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Paid & Performance Marketing",
-  description: "EyeLevel runs Google, Meta and LinkedIn ads for brands in India, the UAE and the US. Flat monthly fee, tracking set up first, leads traced to sales.",
-  provider: { "@id": ORG_ID },
-  areaServed: "India",
-  url: "https://theeyelevelstudio.com/services/performance-marketing",
-};
-
-export const socialMediaManagementSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Social Media Management",
-  description: "Strategy, shoots, reels, posting, replies and reports. EyeLevel runs social media for brands in India, the UAE and the US. You approve, we do the rest.",
-  provider: { "@id": ORG_ID },
-  areaServed: "India",
-  url: "https://theeyelevelstudio.com/services/social-media-management",
-};
-
-export const eventManagementSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Event Management",
-  description: "Sports leagues, corporate events, launches and summits, planned and run by one team in Chennai. Sponsors, branding and content too. Ask for a quote.",
-  provider: { "@id": ORG_ID },
-  areaServed: "India",
-  url: "https://theeyelevelstudio.com/services/event-management",
 };
 

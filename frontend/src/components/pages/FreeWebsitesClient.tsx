@@ -92,7 +92,7 @@ const FreeWebsites = () => {
   };
 
   const fieldClass =
-    "w-full rounded-xl border-2 border-background/15 bg-card px-4 py-3 font-bricolage text-background placeholder:text-brand-black/35 focus:border-background focus:outline-none";
+    "w-full rounded-xl border-2 border-white/20 bg-background px-4 py-3 font-bricolage text-foreground placeholder:text-foreground/55 focus:border-primary focus:outline-none";
 
   return (
     <div className="min-h-screen bg-background">
@@ -134,7 +134,7 @@ const FreeWebsites = () => {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.18 }}
-            className="mx-auto mt-8 max-w-[54ch] font-bricolage text-lg leading-relaxed text-foreground/75 md:text-xl"
+            className="type-lead mx-auto mt-8 max-w-[54ch] text-foreground/85"
           >
             No funding round. No discount code. Just 3 real startups getting a
             real website, on us.
@@ -158,12 +158,12 @@ const FreeWebsites = () => {
       </section>
 
       {/* WHAT YOU GET */}
-      <section className="bg-card px-5 py-20 md:px-10 md:py-28">
+      <section className="bg-forest-deep section-pad">
         <div className="mx-auto max-w-5xl">
-          <h2 className="max-w-[24ch] font-dela text-3xl uppercase leading-tight text-background md:text-4xl">
+          <h2 className="type-section max-w-[24ch] text-primary">
             A full website. Designed, built, and launched.
           </h2>
-          <p className="mt-5 max-w-[60ch] font-bricolage text-lg text-brand-black/65">
+          <p className="type-body mt-5 max-w-[60ch] text-foreground/85">
             Not a template with your logo slapped on it.
           </p>
 
@@ -171,13 +171,13 @@ const FreeWebsites = () => {
             {DELIVERABLES.map((d) => (
               <li
                 key={d.title}
-                className="rounded-2xl border-2 border-background/10 bg-background/[0.03] p-6"
+                className="rounded-2xl border-2 border-white/15 bg-background p-6"
               >
-                <Check className="h-5 w-5 text-background" strokeWidth={3} />
-                <h3 className="mt-4 font-bricolage font-semibold text-background">
+                <Check className="h-5 w-5 text-primary" strokeWidth={3} />
+                <h3 className="mt-4 font-bricolage font-semibold text-foreground">
                   {d.title}
                 </h3>
-                <p className="mt-1.5 font-bricolage text-sm leading-relaxed text-brand-black/60">
+                <p className="mt-1.5 font-bricolage text-sm leading-relaxed text-foreground/80">
                   {d.detail}
                 </p>
               </li>
@@ -185,13 +185,13 @@ const FreeWebsites = () => {
           </ul>
 
           {/* The honest exclusion, stated plainly rather than buried */}
-          <div className="mt-10 flex gap-4 rounded-2xl border-2 border-background/15 bg-background/[0.04] p-6 md:p-8">
-            <X className="mt-0.5 h-5 w-5 shrink-0 text-background" strokeWidth={3} />
+          <div className="mt-10 flex gap-4 rounded-2xl border-2 border-white/15 bg-background p-6 md:p-8">
+            <X className="mt-0.5 h-5 w-5 shrink-0 text-primary" strokeWidth={3} />
             <div>
-              <h3 className="font-bricolage font-semibold text-background">
+              <h3 className="font-bricolage font-semibold text-foreground">
                 What this isn't: an e-commerce store
               </h3>
-              <p className="mt-2 max-w-[70ch] font-bricolage leading-relaxed text-brand-black/65">
+              <p className="mt-2 max-w-[70ch] font-bricolage leading-relaxed text-foreground/80">
                 If you're selling products online and need a cart, checkout, and
                 inventory system, this specific build isn't the right fit this
                 round — we'll tell you honestly rather than string you along.
@@ -204,12 +204,12 @@ const FreeWebsites = () => {
       </section>
 
       {/* THE CATCH */}
-      <section className="px-5 py-20 md:px-10 md:py-28">
+      <section className="section-pad">
         <div className="mx-auto max-w-5xl">
-          <h2 className="font-dela text-3xl uppercase leading-tight text-primary md:text-4xl">
+          <h2 className="type-section text-primary">
             The catch
           </h2>
-          <p className="mt-5 max-w-[60ch] font-bricolage text-lg text-foreground/70">
+          <p className="type-body mt-5 max-w-[60ch] text-foreground/85">
             Here's exactly what it takes to win. No fine print, no surprise later.
           </p>
 
@@ -248,12 +248,12 @@ const FreeWebsites = () => {
       </section>
 
       {/* WHY WE'RE DOING THIS */}
-      <section className="bg-secondary px-5 py-20 md:px-10 md:py-28">
+      <section className="bg-secondary section-pad">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-dela text-3xl uppercase leading-tight text-primary md:text-4xl">
+          <h2 className="type-section text-primary">
             Why we're doing this
           </h2>
-          <blockquote className="mt-8 space-y-6 font-bricolage text-lg leading-relaxed text-foreground/80 md:text-xl">
+          <blockquote className="type-quote mt-8 space-y-6 text-foreground/80">
             <p>
               I've sat on the other side of the marketing table. I know what it's
               like to need a website and not have the budget for one yet.
@@ -268,10 +268,10 @@ const FreeWebsites = () => {
       </section>
 
       {/* HOW TO APPLY */}
-      <section id="apply" className="px-5 py-20 md:px-10 md:py-28">
+      <section id="apply" className="section-pad">
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
-            <h2 className="font-dela text-3xl uppercase leading-tight text-primary md:text-4xl">
+            <h2 className="type-section text-primary">
               How to apply
             </h2>
 
@@ -320,16 +320,16 @@ const FreeWebsites = () => {
           </div>
 
           {/* Form */}
-          <div className="rounded-3xl bg-card p-7 md:p-10">
+          <div className="rounded-3xl bg-forest-deep p-7 md:p-10">
             {submitted ? (
               <div className="flex min-h-[22rem] flex-col items-center justify-center text-center">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-background">
-                  <Check className="h-6 w-6 text-card" strokeWidth={3} />
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary">
+                  <Check className="h-6 w-6 text-forest-deep" strokeWidth={3} />
                 </span>
-                <h3 className="mt-6 font-dela text-2xl uppercase text-background">
+                <h3 className="type-item mt-6 text-primary">
                   You're in
                 </h3>
-                <p className="mt-3 max-w-[36ch] font-bricolage text-brand-black/60">
+                <p className="mt-3 max-w-[36ch] font-bricolage text-foreground/80">
                   Now go get your network behind you. That's what gets you
                   shortlisted.
                 </p>
@@ -339,7 +339,7 @@ const FreeWebsites = () => {
                 <div>
                   <label
                     htmlFor="fw-name"
-                    className="font-bricolage text-sm font-semibold text-background"
+                    className="font-bricolage text-sm font-semibold text-foreground"
                   >
                     Your name
                   </label>
@@ -350,7 +350,7 @@ const FreeWebsites = () => {
                     placeholder="Jane Doe"
                   />
                   {errors.name && (
-                    <p className="mt-1.5 font-bricolage text-sm text-red-700">
+                    <p className="mt-1.5 font-bricolage text-sm text-red-300">
                       {errors.name.message}
                     </p>
                   )}
@@ -359,7 +359,7 @@ const FreeWebsites = () => {
                 <div>
                   <label
                     htmlFor="fw-startup"
-                    className="font-bricolage text-sm font-semibold text-background"
+                    className="font-bricolage text-sm font-semibold text-foreground"
                   >
                     Startup
                   </label>
@@ -370,7 +370,7 @@ const FreeWebsites = () => {
                     placeholder="What it's called"
                   />
                   {errors.startup && (
-                    <p className="mt-1.5 font-bricolage text-sm text-red-700">
+                    <p className="mt-1.5 font-bricolage text-sm text-red-300">
                       {errors.startup.message}
                     </p>
                   )}
@@ -379,7 +379,7 @@ const FreeWebsites = () => {
                 <div>
                   <label
                     htmlFor="fw-post"
-                    className="font-bricolage text-sm font-semibold text-background"
+                    className="font-bricolage text-sm font-semibold text-foreground"
                   >
                     Post link
                   </label>
@@ -390,7 +390,7 @@ const FreeWebsites = () => {
                     placeholder="https://linkedin.com/posts/..."
                   />
                   {errors.postLink && (
-                    <p className="mt-1.5 font-bricolage text-sm text-red-700">
+                    <p className="mt-1.5 font-bricolage text-sm text-red-300">
                       {errors.postLink.message}
                     </p>
                   )}
@@ -399,7 +399,7 @@ const FreeWebsites = () => {
                 <div>
                   <label
                     htmlFor="fw-need"
-                    className="font-bricolage text-sm font-semibold text-background"
+                    className="font-bricolage text-sm font-semibold text-foreground"
                   >
                     One line on what you need
                   </label>
@@ -411,7 +411,7 @@ const FreeWebsites = () => {
                     placeholder="We're launching in September and have nothing to point people at."
                   />
                   {errors.need && (
-                    <p className="mt-1.5 font-bricolage text-sm text-red-700">
+                    <p className="mt-1.5 font-bricolage text-sm text-red-300">
                       {errors.need.message}
                     </p>
                   )}
@@ -420,7 +420,7 @@ const FreeWebsites = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-background px-8 py-4 font-bricolage font-semibold text-card transition hover:brightness-110 disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 font-bricolage font-semibold text-primary-foreground transition hover:brightness-110 disabled:opacity-60"
                 >
                   {isSubmitting ? "Submitting…" : "Submit my application"}
                   {!isSubmitting && <ArrowRight className="h-4 w-4" />}
@@ -432,9 +432,9 @@ const FreeWebsites = () => {
       </section>
 
       {/* FAQ */}
-      <section className="bg-card px-5 py-20 md:px-10 md:py-28">
+      <section className="bg-forest-deep section-pad">
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-dela text-3xl uppercase leading-tight text-background md:text-4xl">
+          <h2 className="type-section text-primary">
             FAQ
           </h2>
 
@@ -443,12 +443,12 @@ const FreeWebsites = () => {
               <AccordionItem
                 key={f.q}
                 value={`faq-${i}`}
-                className="border-background/12"
+                className="border-white/15"
               >
-                <AccordionTrigger className="text-left font-bricolage font-semibold text-background hover:no-underline">
+                <AccordionTrigger className="text-left font-bricolage font-semibold text-foreground hover:no-underline">
                   {f.q}
                 </AccordionTrigger>
-                <AccordionContent className="font-bricolage leading-relaxed text-brand-black/65">
+                <AccordionContent className="font-bricolage leading-relaxed text-foreground/80">
                   {f.a}
                 </AccordionContent>
               </AccordionItem>
@@ -459,7 +459,7 @@ const FreeWebsites = () => {
 
       {/* FOOTER */}
       <footer className="px-5 py-20 text-center md:px-10 md:py-24">
-        <p className="mx-auto max-w-[52ch] font-dela text-xl uppercase leading-snug text-primary md:text-2xl">
+        <p className="type-item mx-auto max-w-[52ch] text-primary">
           {SPOTS} spots. {remaining} days left. Not e-commerce. Everything else,
           we want to hear from you.
         </p>

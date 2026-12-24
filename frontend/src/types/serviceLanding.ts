@@ -1,5 +1,12 @@
 import type { ClientBrand } from "@/data/clientBrands";
+import type { AgentIconName } from "@/data/serviceCatalog";
 import type { FaqEntry } from "@/hooks/schemas";
+
+/**
+ * Content for the 12 service pages. Each page is a hero, a list of sections in
+ * the order they appear on screen, the FAQs and a closing form.
+ * Text may contain `[label](href)` links.
+ */
 
 export type ServiceIconName =
   | "sparkles"
@@ -17,12 +24,21 @@ export type ServiceIconName =
   | "zap"
   | "shield"
   | "bar-chart"
-  | "check";
+  | "check"
+  | "message"
+  | "phone"
+  | "users"
+  | "map-pin"
+  | "pen"
+  | "image"
+  | "award"
+  | "graduation"
+  | "cart"
+  | "refresh";
 
 export interface ServiceIdentityContent {
   slug: string;
   name: string;
-  category: string;
   eyebrow: string;
 }
 
@@ -30,29 +46,34 @@ export interface ServiceSeoContent {
   title: string;
   description: string;
   canonicalPath: string;
-  keywords?: string[];
-  ogImage?: string;
-  datePublished?: string;
-  dateModified?: string;
+  keywords: string[];
+  /** For the page's Service data in search results. */
+  serviceTypes: string[];
+  areaServed: string[];
+  /** Listed as an offer catalogue in the page's Service data. */
+  offers?: string[];
 }
 
-export interface ServiceSchemaContent {
-  serviceName: string;
-  serviceDescription: string;
-  serviceTypes?: string[];
-  areaServed?: string | string[];
+export interface ServiceCta {
+  label: string;
+  href: string;
 }
 
 export interface ServiceHeroContent {
   heading: string;
   headingUnderline?: string;
-  /** Concise 40–60 word direct-answer summary rendered verbatim in server HTML. */
   directAnswer: string;
-  highlights?: string[];
+  highlights: string[];
   ctaLabel: string;
+  /** Where the button goes. The form beside the heading by default. */
   ctaHref?: string;
-  secondaryLink?: { label: string; href: string };
-  /** Short line under the button. May contain `[label](href)` links. */
+  /**
+   * "agents" shows the ring of agents beside the heading instead of the short
+   * form. The full form stays at the bottom of the page.
+   */
+  visual?: "agents";
+  secondaryLink?: ServiceCta;
+  /** Short line beside the button. */
   ctaNote?: string;
 }
 
@@ -64,151 +85,205 @@ export interface ServiceClientStripContent {
 export interface ServiceMobileBarContent {
   whatsappMessage: string;
   ctaLabel: string;
+  /** Where the button goes. The form at the top of the page by default. */
+  ctaHref?: string;
 }
 
-export interface ServiceDeliverableItem {
-  title: string;
-  description?: string;
-  /** Shown as a checklist when the item covers several things. */
-  points?: string[];
-  icon?: ServiceIconName;
-  tags?: string[];
+export interface ServicePoint {
+  title?: string;
+  description: string;
 }
 
-export interface ServiceDeliverablesContent {
+interface SectionBase {
+  id: string;
   heading: string;
   headingUnderline?: string;
+}
+
+/** A heading with its story, and an optional list. */
+export interface ServiceStoryContent extends SectionBase {
+  paragraphs: string[];
+  /** Line just above the list. */
+  pointsIntro?: string;
+  points?: ServicePoint[];
+  /** Paragraphs below the list. */
+  after?: string[];
+  quote?: { text: string; by: string };
+  /** "columns" lays the list out side by side under the heading. */
+  layout?: "split" | "columns";
+  /** Mascot animation shown under the heading. */
+  mascot?: string;
+  /** Photo shown under the heading. */
+  image?: string;
+}
+
+export interface ServiceExplorerContent extends SectionBase {
   intro?: string;
-  items: ServiceDeliverableItem[];
-  /** Paragraph shown below the items. May contain `[label](href)` links. */
+  items: { title: string; description: string; icon: ServiceIconName }[];
+}
+
+export interface ServiceChecklistContent extends SectionBase {
+  items: string[];
   outro?: string;
 }
 
-export interface ServiceProcessStep {
-  stepNumber?: number | string;
-  title?: string;
-  description: string;
+export interface ServiceFeature extends SectionBase {
+  paragraphs: string[];
+  details?: { title: string; description: string }[];
+  image?: string;
+  /** Landscape version of a tall image, for phones and tablets. */
+  wideImage?: string;
 }
 
 export interface ServiceProcessContent {
   heading: string;
   headingUnderline?: string;
   intro?: string;
-  steps: ServiceProcessStep[];
+  steps: { title?: string; description: string }[];
   closingCopy?: string;
   ctaText?: string;
   ctaHref?: string;
 }
 
-export interface ServiceClientLogo {
-  name: string;
-  src: string;
-  alt: string;
+export interface ServiceTableContent extends SectionBase {
+  intro?: string;
+  columns: string[];
+  rows: string[][];
+  footerNote?: string;
+  variant?: "match" | "versus";
+  emphasis?: "first" | "last";
+  startWith?: number;
 }
 
-export interface ServiceResultItem {
-  value: string;
-  label: string;
-  clientName?: string;
-  context?: string;
-}
-
-export interface ServiceTestimonialItem {
-  quote: string;
-  author: string;
-  role?: string;
-  company: string;
-}
-
-export interface ServiceProofContent {
-  eyebrow?: string;
-  heading?: string;
-  headingUnderline?: string;
-  logos?: ServiceClientLogo[];
-  results?: ServiceResultItem[];
-  testimonials?: ServiceTestimonialItem[];
-}
-
-export interface ServiceQuoteFactor {
+export interface ServiceWorkItem {
   title: string;
   description: string;
+  image?: string;
+  /** Its case study. */
+  href?: string;
 }
 
-export interface ServiceQuoteFactorsContent {
-  eyebrow?: string;
-  heading: string;
-  headingUnderline?: string;
+export interface ServiceWorkContent extends SectionBase {
+  items: ServiceWorkItem[];
+}
+
+/** One project told in full. */
+export interface ServiceCaseContent extends SectionBase {
+  paragraphs: string[];
+  image: string;
+  othersIntro?: string;
+  others?: ServicePoint[];
+}
+
+export interface ServiceShowcaseContent extends SectionBase {
+  items: { title: string; description: string; image: string }[];
+}
+
+export interface ServiceCostContent extends SectionBase {
+  paragraphs: string[];
+  /** What changes the quote. */
+  factors?: string[];
+  /** Paragraphs shown above the button when there is a list. */
+  after?: string[];
+  cta: ServiceCta;
+}
+
+export interface ServiceFounderNoteContent extends SectionBase {
+  quote: string;
+  attribution: string;
+}
+
+/** Cards that jump to each agent's section. */
+export interface ServiceAgentIndexContent extends SectionBase {
+  items: {
+    targetId: string;
+    name: string;
+    icon: AgentIconName;
+    description: string;
+  }[];
+}
+
+export interface ServiceAgentsContent {
+  items: {
+    id: string;
+    name: string;
+    icon: AgentIconName;
+    intro: string;
+    points: string[];
+    after?: string[];
+    whoDecides: string;
+  }[];
+}
+
+/** A process that passes between agents and people. */
+export interface ServiceRelayContent extends SectionBase {
   intro: string;
-  /** The intro already names every factor, so they are not listed again. */
-  factorsInIntro?: boolean;
-  factors: ServiceQuoteFactor[];
-  closingCopy?: string;
-  ctaText: string;
-  ctaHref?: string;
+  steps: { text: string; icon: AgentIconName | "person" }[];
+  outro: string;
 }
 
-export type ServiceOptionalSectionPlacement =
-  | "after-hero"
-  | "after-deliverables"
-  | "after-process"
-  | "after-proof"
-  | "after-quote-factors";
+export type ServiceSection =
+  | ({ kind: "agentIndex" } & ServiceAgentIndexContent)
+  | ({ kind: "agents" } & ServiceAgentsContent)
+  | ({ kind: "relay" } & ServiceRelayContent)
+  | ({ kind: "story" } & ServiceStoryContent)
+  | { kind: "pair"; stories: [ServiceStoryContent, ServiceStoryContent] }
+  | ({ kind: "explorer" } & ServiceExplorerContent)
+  | ({ kind: "checklist" } & ServiceChecklistContent)
+  | { kind: "features"; features: ServiceFeature[] }
+  | ({ kind: "process" } & ServiceProcessContent)
+  | ({ kind: "table" } & ServiceTableContent)
+  | ({ kind: "work" } & ServiceWorkContent)
+  | ({ kind: "case" } & ServiceCaseContent)
+  | ({ kind: "showcase" } & ServiceShowcaseContent)
+  | ({ kind: "cost" } & ServiceCostContent)
+  | ({ kind: "founder" } & ServiceFounderNoteContent);
 
-export interface ServiceOptionalSectionItem {
-  title?: string;
-  description: string;
-  badge?: string;
-}
-
-export interface ServiceOptionalSection {
-  id: string;
-  placement: ServiceOptionalSectionPlacement;
-  eyebrow?: string;
-  heading: string;
-  headingUnderline?: string;
-  intro?: string;
-  /** Line shown just above the items. */
-  itemsIntro?: string;
-  layout?: "grid" | "split" | "checklist";
-  items: ServiceOptionalSectionItem[];
-  /** Paragraphs shown below the items. May contain `[label](href)` links. */
-  outro?: string[];
-}
-
-export interface ServiceFormQuestion {
+export interface ServiceFormField {
   label: string;
-  options: readonly string[];
+  type: "text" | "select" | "multi";
+  options?: string[];
+  placeholder?: string;
+  /** Also asked in the short form beside the page heading. */
+  inShortForm?: boolean;
 }
 
 export interface ServiceFormConfig {
-  messagePlaceholder: string;
   submitLabel: string;
   leadSource: string;
-  needQuestion?: ServiceFormQuestion;
+  /** The page's own questions, after name, phone and email. All optional. */
+  fields?: ServiceFormField[];
+  /** Set when the page does not ask for a company name. */
+  hideCompany?: boolean;
+  /**
+   * Shows a message box. It is required on pages that have no questions of
+   * their own.
+   */
+  messagePlaceholder?: string;
 }
 
 export interface ServiceFinalCtaContent {
-  eyebrow?: string;
   heading: string;
   headingUnderline?: string;
-  description: string;
-  founderLine?: string;
+  /** One paragraph per entry. */
+  description: string[];
 }
 
-export interface ServiceLandingContent {
+export interface ServiceLinkGroup {
+  label: string;
+  links: ServiceCta[];
+}
+
+export interface ServicePageContent {
   identity: ServiceIdentityContent;
   seo: ServiceSeoContent;
-  schema: ServiceSchemaContent;
   hero: ServiceHeroContent;
-  deliverables: ServiceDeliverablesContent;
-  process: ServiceProcessContent;
   clients?: ServiceClientStripContent;
-  mobileBar?: ServiceMobileBarContent;
-  proof?: ServiceProofContent;
-  quoteFactors: ServiceQuoteFactorsContent;
-  faqHeading?: string;
+  sections: ServiceSection[];
+  faqHeading: string;
   faqs: FaqEntry[];
   form: ServiceFormConfig;
   finalCta: ServiceFinalCtaContent;
-  optionalSections?: ServiceOptionalSection[];
+  mobileBar: ServiceMobileBarContent;
+  related: ServiceLinkGroup[];
 }

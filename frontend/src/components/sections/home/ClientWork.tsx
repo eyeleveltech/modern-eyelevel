@@ -79,7 +79,7 @@ function ProjectCard({ client, slug, text }: (typeof projects)[number]) {
         />
       </span>
       <span className="mt-6 flex items-start justify-between gap-6">
-        <span className="font-dela text-xl uppercase leading-snug text-primary md:text-2xl">
+        <span className="type-item text-primary">
           {client}
         </span>
         <ArrowRight
@@ -87,7 +87,7 @@ function ProjectCard({ client, slug, text }: (typeof projects)[number]) {
           className="mt-1 h-6 w-6 shrink-0 text-primary motion-safe:transition-transform motion-safe:duration-300 group-hover:translate-x-1.5"
         />
       </span>
-      <span className="mt-3 block max-w-[55ch] font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
+      <span className="type-body mt-3 block max-w-[55ch] text-foreground/85">
         {text}
       </span>
     </Link>
@@ -98,7 +98,7 @@ const ClientWork = () => {
   return (
     <section
       id="our-work"
-      className="relative scroll-mt-8 bg-forest-deep px-4 py-16 md:py-28"
+      className="relative scroll-mt-8 bg-forest-deep section-pad"
     >
       <div className="mx-auto max-w-6xl">
         <ServiceSectionHeading

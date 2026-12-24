@@ -1,5 +1,7 @@
 # Eyelevel Studio Brand Guidelines
 
+> For the website, follow [DESIGN.md](DESIGN.md). It has the current text sizes, colours and layout rules, and it wins where the two differ.
+
 Welcome to the definitive guide for Eyelevel Studio's visual identity. This document outlines the core principles, colors, typography, and UI patterns that define our premium, growth-focused digital presence.
 
 ---

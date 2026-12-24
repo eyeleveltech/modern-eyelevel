@@ -5,16 +5,16 @@ import { Button } from "@/components/ui/button";
 
 const AISearchSection = () => {
   return (
-    <section className="relative overflow-hidden bg-forest-deep px-4 py-16 md:py-28">
+    <section className="relative overflow-hidden bg-forest-deep section-pad">
       <div className="mx-auto grid max-w-6xl gap-24 lg:grid-cols-12 lg:items-center lg:gap-14">
-        <h2 className="text-balance font-dela text-[1.7rem] uppercase leading-[1.12] text-primary sm:text-3xl md:text-4xl lg:col-span-6 lg:text-5xl">
+        <h2 className="type-section text-primary lg:col-span-6">
           Can customers find you on Google and in AI answers?
         </h2>
 
         <div className="relative lg:col-span-6 lg:mt-20">
           <PeekingMascot className="absolute bottom-[calc(100%-8px)] right-8 w-32 md:w-40" />
-          <div className="relative rounded-[2rem] bg-card p-7 text-forest-deep md:p-10">
-            <p className="font-bricolage text-lg leading-relaxed md:text-xl md:leading-relaxed">
+          <div className="relative rounded-[2rem] bg-secondary p-7 text-foreground md:p-10">
+            <p className="type-lead">
               A lot of buyers now ask ChatGPT, Gemini or Google&rsquo;s AI
               Overviews before they ever visit a website. If those tools
               don&rsquo;t know you, you&rsquo;re not on the shortlist. We work on

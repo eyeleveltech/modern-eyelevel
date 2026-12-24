@@ -89,7 +89,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
 
             <div
               className="flex flex-wrap items-center gap-4 text-sm font-bricolage"
-              style={{ color: "rgba(248, 255, 232, 0.7)" }}
+              style={{ color: "rgba(248, 255, 232, 0.85)" }}
             >
               <span className="flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
@@ -160,12 +160,12 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 border: "1px solid rgba(226, 254, 165, 0.1)",
               }}
             >
-              <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+              <h2 className="type-item mb-4 text-primary">
                 About the role
               </h2>
               <p
                 className="font-bricolage whitespace-pre-line"
-                style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                style={{ color: "rgba(248, 255, 232, 0.85)" }}
               >
                 {[job.shortDescription, job.aboutCompany]
                   .filter(Boolean)
@@ -182,7 +182,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 border: "1px solid rgba(226, 254, 165, 0.1)",
               }}
             >
-              <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+              <h2 className="type-item mb-4 text-primary">
                 What you&apos;ll do
               </h2>
               <ul className="space-y-3">
@@ -190,7 +190,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                   <li
                     key={index}
                     className="flex items-start gap-3 font-bricolage"
-                    style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                    style={{ color: "rgba(248, 255, 232, 0.85)" }}
                   >
                     <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
                     {item}
@@ -208,7 +208,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                   border: "1px solid rgba(226, 254, 165, 0.1)",
                 }}
               >
-                <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+                <h2 className="type-item mb-4 text-primary">
                   What you get
                 </h2>
                 <ul className="space-y-3">
@@ -216,7 +216,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                     <li
                       key={index}
                       className="flex items-start gap-3 font-bricolage"
-                      style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                      style={{ color: "rgba(248, 255, 232, 0.85)" }}
                     >
                       <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
                       {item}
@@ -234,7 +234,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 border: "1px solid rgba(226, 254, 165, 0.1)",
               }}
             >
-              <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+              <h2 className="type-item mb-4 text-primary">
                 What we look for
               </h2>
               <ul className="space-y-3">
@@ -242,7 +242,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                   <li
                     key={index}
                     className="flex items-start gap-3 font-bricolage"
-                    style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                    style={{ color: "rgba(248, 255, 232, 0.85)" }}
                   >
                     <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
                     {item}
@@ -260,7 +260,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                   border: "1px solid rgba(226, 254, 165, 0.1)",
                 }}
               >
-                <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+                <h2 className="type-item mb-4 text-primary">
                   Qualifications
                 </h2>
                 <ul className="space-y-3">
@@ -268,7 +268,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                     <li
                       key={index}
                       className="flex items-start gap-3 font-bricolage"
-                      style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                      style={{ color: "rgba(248, 255, 232, 0.85)" }}
                     >
                       <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
                       {item}
@@ -286,7 +286,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 border: "1px solid rgba(226, 254, 165, 0.1)",
               }}
             >
-              <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+              <h2 className="type-item mb-4 text-primary">
                 How you work
               </h2>
               <ul className="space-y-3">
@@ -294,7 +294,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                   <li
                     key={index}
                     className="flex items-start gap-3 font-bricolage"
-                    style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                    style={{ color: "rgba(248, 255, 232, 0.85)" }}
                   >
                     <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
                     {item}
@@ -314,7 +314,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                     border: "1px solid rgba(226, 254, 165, 0.1)",
                   }}
                 >
-                  <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+                  <h2 className="type-item mb-4 text-primary">
                     {section.heading}
                   </h2>
                   <ul className="space-y-3">
@@ -322,7 +322,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                       <li
                         key={index}
                         className="flex items-start gap-3 font-bricolage"
-                        style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                        style={{ color: "rgba(248, 255, 232, 0.85)" }}
                       >
                         <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
                         {item}
@@ -340,7 +340,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                 border: "1px solid rgba(226, 254, 165, 0.1)",
               }}
             >
-              <h2 className="font-dela text-2xl mb-4 uppercase text-primary">
+              <h2 className="type-item mb-4 text-primary">
                 Why work with us?
               </h2>
               <ul className="space-y-3">
@@ -348,7 +348,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
                   <li
                     key={index}
                     className="flex items-start gap-3 font-bricolage"
-                    style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                    style={{ color: "rgba(248, 255, 232, 0.85)" }}
                   >
                     <CheckCircle className="w-5 h-5 shrink-0 mt-0.5 text-primary" />
                     {item}
@@ -361,17 +361,17 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
             <div
               className="rounded-2xl p-8 text-center"
               style={{
-                backgroundColor: "#F8FFE8",
+                backgroundColor: "hsl(var(--forest-deep))",
                 border: "3px solid #0a0a0a",
                 boxShadow: "0 6px 0 #0a0a0a",
               }}
             >
-              <h2 className="font-dela text-2xl mb-4 uppercase text-primary-foreground">
+              <h2 className="type-item mb-4 text-primary">
                 How to apply
               </h2>
               <p
                 className="font-bricolage mb-6"
-                style={{ color: "rgba(10, 10, 10, 0.7)" }}
+                style={{ color: "rgba(248, 255, 232, 0.85)" }}
               >
                 Include your CV and links to two or three pieces of work
                 you&apos;ve done. We review every application and get in touch

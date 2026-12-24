@@ -83,7 +83,7 @@ const BlogPostClient = ({
     <div className="min-h-screen bg-secondary">
       <Header />
 
-      <section className="relative py-[100px]">
+      <section className="section-pad relative">
         <div className="relative h-[50vh] md:h-[60vh] overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-[#253e35]/50 via-transparent to-[#253e35]" />
           <img
@@ -113,7 +113,7 @@ const BlogPostClient = ({
         </div>
       </section>
 
-      <section className="px-4 border-b border-[rgba(226,254,165,0.1)] py-[100px]">
+      <section className="section-pad border-b border-[rgba(226,254,165,0.1)]">
         <div className="container mx-auto">
           <div className="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
             <motion.button
@@ -175,12 +175,12 @@ const BlogPostClient = ({
                     border: "1px solid rgba(226, 254, 165, 0.18)",
                   }}
                 >
-                  <h3 className="font-dela text-xl md:text-2xl text-foreground uppercase mb-3">
+                  <h3 className="type-item text-foreground mb-3">
                     {post.ctaHeading}
                   </h3>
                   <p
-                    className="font-bricolage text-base mb-6"
-                    style={{ color: "rgba(248, 255, 232, 0.78)" }}
+                    className="type-body-sm mb-6"
+                    style={{ color: "rgba(248, 255, 232, 0.85)" }}
                   >
                     {post.ctaDescription}
                   </p>
@@ -230,7 +230,7 @@ const BlogPostClient = ({
                     border: "1px solid rgba(226, 254, 165, 0.1)",
                   }}
                 >
-                  <p className="font-dela text-lg text-foreground mb-4">
+                  <p className="type-label-sm normal-case text-foreground mb-4">
                     Categories
                   </p>
                   <div className="flex flex-col gap-2">
@@ -266,7 +266,7 @@ const BlogPostClient = ({
                     border: "1px solid rgba(226, 254, 165, 0.1)",
                   }}
                 >
-                  <p className="font-dela text-lg text-foreground mb-4 flex items-center gap-2">
+                  <p className="type-label-sm normal-case text-foreground mb-4 flex items-center gap-2">
                     <Share2 className="w-5 h-5 text-primary" />
                     Share Article
                   </p>
@@ -344,7 +344,7 @@ const BlogPostClient = ({
       </article>
 
       {relatedPosts.length > 0 && (
-        <section className="px-4 bg-background py-[100px]">
+        <section className="section-pad bg-background">
           <div className="container mx-auto">
             <div className="max-w-6xl mx-auto">
               <motion.div
@@ -356,7 +356,7 @@ const BlogPostClient = ({
                 <p className="uppercase tracking-[0.3em] text-sm mb-4 font-bricolage text-primary">
                   Keep Reading
                 </p>
-                <h2 className="text-3xl md:text-4xl font-dela text-foreground">
+                <h2 className="type-section normal-case text-foreground">
                   Related Articles
                 </h2>
               </motion.div>
@@ -405,7 +405,7 @@ const BlogPostClient = ({
                             {formatBlogDate(relatedPost.publishedAt)} |{" "}
                             {relatedPost.readTime}
                           </p>
-                          <h3 className="font-dela text-lg text-foreground group-hover:text-primary transition-colors">
+                          <h3 className="type-label-sm normal-case text-foreground group-hover:text-primary transition-colors">
                             {relatedPost.title}
                           </h3>
                         </div>
@@ -419,7 +419,7 @@ const BlogPostClient = ({
         </section>
       )}
 
-      <section className="px-4 bg-secondary py-[100px]">
+      <section className="section-pad bg-secondary">
         <div className="container mx-auto">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div
@@ -427,12 +427,12 @@ const BlogPostClient = ({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="font-dela text-3xl md:text-4xl text-foreground uppercase mb-6">
+              <h2 className="type-section text-foreground mb-6">
                 Ready to Transform Your Brand?
               </h2>
               <p
-                className="text-lg font-bricolage mb-8"
-                style={{ color: "rgba(248, 255, 232, 0.7)" }}
+                className="type-body mb-8"
+                style={{ color: "rgba(248, 255, 232, 0.85)" }}
               >
                 Let's discuss how we can help you achieve your marketing goals.
               </p>

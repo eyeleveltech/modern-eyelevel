@@ -6,9 +6,11 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ServiceProcessContent } from "@/types/serviceLanding";
 import { ServiceSectionHeading } from "./ServiceSectionHeading";
+import type { Surface } from "./surfaces";
 
 interface ServiceProcessSectionProps {
   process: ServiceProcessContent;
+  surface?: Surface;
 }
 
 const COLUMNS: Record<number, string> = {
@@ -20,7 +22,10 @@ const COLUMNS: Record<number, string> = {
 };
 
 /** A timeline that fills in as you scroll. All steps are readable without it. */
-export function ServiceProcessSection({ process }: ServiceProcessSectionProps) {
+export function ServiceProcessSection({
+  process,
+  surface = "bg-secondary",
+}: ServiceProcessSectionProps) {
   const listRef = useRef<HTMLOListElement>(null);
   const [reached, setReached] = useState(0);
   const { scrollYProgress } = useScroll({
@@ -38,14 +43,13 @@ export function ServiceProcessSection({ process }: ServiceProcessSectionProps) {
   return (
     <section
       id="service-process"
-      className="relative z-10 scroll-mt-20 bg-card px-4 py-16 text-forest-deep md:py-28"
+      className={`section-pad relative z-10 scroll-mt-20 text-foreground ${surface}`}
     >
       <div className="mx-auto max-w-6xl">
         <ServiceSectionHeading
           heading={process.heading}
           underline={process.headingUnderline}
           intro={process.intro}
-          tone="light"
         />
 
         <ol
@@ -55,14 +59,14 @@ export function ServiceProcessSection({ process }: ServiceProcessSectionProps) {
           <li
             aria-hidden="true"
             role="presentation"
-            className="absolute bottom-0 left-[1.4rem] top-0 w-0.5 bg-forest-deep/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[1.4rem] lg:h-0.5 lg:w-auto"
+            className="absolute bottom-0 left-[1.4rem] top-0 w-0.5 bg-white/15 lg:bottom-auto lg:left-0 lg:right-0 lg:top-[1.4rem] lg:h-0.5 lg:w-auto"
           >
             <motion.span
-              className="block h-full w-full origin-top bg-forest-deep lg:hidden"
+              className="block h-full w-full origin-top bg-primary lg:hidden"
               style={{ scaleY: scrollYProgress }}
             />
             <motion.span
-              className="hidden h-full w-full origin-left bg-forest-deep lg:block"
+              className="hidden h-full w-full origin-left bg-primary lg:block"
               style={{ scaleX: scrollYProgress }}
             />
           </li>
@@ -73,21 +77,21 @@ export function ServiceProcessSection({ process }: ServiceProcessSectionProps) {
             return (
               <li key={idx} className="relative flex gap-5 lg:block">
                 <span
-                  className={`flex h-[2.8rem] w-[2.8rem] shrink-0 items-center justify-center rounded-full border-2 border-forest-deep font-dela text-base transition-colors duration-500 ${
+                  className={`flex h-[2.8rem] w-[2.8rem] shrink-0 items-center justify-center rounded-full border-2 border-primary font-dela text-base transition-colors duration-500 ${
                     isReached
-                      ? "bg-forest-deep text-primary"
-                      : "bg-card text-forest-deep"
+                      ? "bg-primary text-forest-deep"
+                      : `${surface} text-primary`
                   }`}
                 >
-                  {step.stepNumber ?? idx + 1}
+                  {idx + 1}
                 </span>
                 <div className="pt-1.5 lg:pt-7">
                   {step.title && (
-                    <h3 className="mb-2.5 text-balance font-dela text-lg uppercase leading-snug lg:text-base xl:text-lg">
+                    <h3 className="type-label-sm mb-2.5 text-primary">
                       {step.title}
                     </h3>
                   )}
-                  <p className="max-w-[55ch] font-bricolage text-base leading-relaxed text-forest-deep/80">
+                  <p className="type-body-sm max-w-[55ch] text-foreground/85">
                     {step.description}
                   </p>
                 </div>
@@ -97,9 +101,9 @@ export function ServiceProcessSection({ process }: ServiceProcessSectionProps) {
         </ol>
 
         {(process.closingCopy || process.ctaText) && (
-          <div className="mt-14 flex flex-col items-start gap-6 border-t-2 border-forest-deep/15 pt-8 md:flex-row md:items-center md:justify-between">
+          <div className="mt-14 flex flex-col items-start gap-6 border-t border-white/15 pt-8 md:flex-row md:items-center md:justify-between">
             {process.closingCopy && (
-              <p className="max-w-[60ch] font-bricolage text-lg leading-relaxed">
+              <p className="type-body max-w-[60ch]">
                 {process.closingCopy}
               </p>
             )}

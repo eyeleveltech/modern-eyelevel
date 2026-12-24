@@ -119,7 +119,7 @@ const ContactFormSection = () => {
   };
 
   return (
-    <section className="px-4 py-[100px] bg-forest-deep">
+    <section className="section-pad bg-forest-deep">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-12 gap-10 items-start">
 
@@ -132,7 +132,7 @@ const ContactFormSection = () => {
           >
 
             <div className="mb-6 w-full flex justify-center lg:justify-start">
-              <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela leading-[1.2] uppercase text-center lg:text-left break-words">
+              <h2 className="type-section text-center lg:text-left break-words">
                 <span className="block mb-1 text-primary">30 MINUTES</span>
                 <span className="block mb-1 text-primary">NO PITCH DECK</span>
                 <span className="block mb-1 text-primary">WE&apos;LL TELL YOU</span>
@@ -140,7 +140,7 @@ const ContactFormSection = () => {
               </h2>
             </div>
 
-            <p className="text-white/80 font-bricolage text-sm sm:text-base md:text-lg mb-10 max-w-md mx-auto lg:mx-0 text-center lg:text-left px-2 sm:px-0">
+            <p className="type-body text-foreground/85 mb-10 max-w-md mx-auto lg:mx-0 text-center lg:text-left px-2 sm:px-0">
               A direct conversation about what's working, what's not, and what we would do differently.
             </p>
 
@@ -177,7 +177,7 @@ const ContactFormSection = () => {
             className="flex flex-col h-full mt-12 lg:mt-0 w-full lg:col-span-5"
           >
 
-            <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela mb-8 text-primary uppercase whitespace-normal text-center lg:text-left break-words">
+            <h2 className="type-section mb-8 text-primary whitespace-normal text-center lg:text-left break-words">
               Send us <br className="hidden lg:block" /> <WavyUnderline>a message</WavyUnderline>
             </h2>
             <div
@@ -196,7 +196,7 @@ const ContactFormSection = () => {
                     />
                   </div>
                   <h3
-                    className="text-2xl font-dela mb-4 text-white"
+                    className="type-item normal-case mb-4 text-white"
                   >
                     Thanks. We&apos;ve got your message.
                   </h3>

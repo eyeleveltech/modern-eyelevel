@@ -8,13 +8,13 @@ import WavyUnderline from "@/components/shared/WavyUnderline";
 
 const ContactWhatToExpect = () => {
   return (
-    <section className="px-4 border-t border-white/5 py-[100px] bg-forest-deep">
+    <section className="section-pad bg-secondary">
       <div className="max-w-6xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-4xl lg:text-5xl font-dela text-primary mb-16 text-center uppercase"
+          className="type-section text-primary mb-16 text-center"
         >
           Prefer a call? Here&apos;s what the <WavyUnderline>30 minutes</WavyUnderline> looks like
         </motion.h2>
@@ -63,10 +63,10 @@ const ContactWhatToExpect = () => {
               </motion.div>
 
               <div className="relative z-10 flex flex-col h-full">
-                <h3 className="text-xl md:text-2xl font-dela mb-4 uppercase text-white group-hover:text-primary transition-colors duration-300">
+                <h3 className="type-item mb-4 text-white group-hover:text-primary transition-colors duration-300">
                   {card.title}
                 </h3>
-                <p className="text-sm font-bricolage text-white/60 leading-relaxed flex-1 group-hover:text-white/80 transition-colors duration-300">
+                <p className="type-body-sm flex-1 text-foreground/85">
                   {card.body}
                 </p>
               </div>

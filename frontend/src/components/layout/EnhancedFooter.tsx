@@ -26,7 +26,7 @@ import eyelevelLogoColor from "@/assets/branding/eyelevel-logo-color-new.png";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import GreenButton from "@/components/shared/GreenButton";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
-import { servicesInGroup, type CatalogService } from "@/data/serviceCatalog";
+import { servicesInGroup, starService, type CatalogService } from "@/data/serviceCatalog";
 
 const toLink = (s: CatalogService) => ({ label: s.name, href: s.href });
 
@@ -37,7 +37,10 @@ const footerLinks = [
   },
   {
     title: "AI, video and tech",
-    links: [...servicesInGroup("AI and video"), ...servicesInGroup("Technology")].map(toLink),
+    links: [
+      { label: starService.name, href: starService.href },
+      ...[...servicesInGroup("AI and video"), ...servicesInGroup("Technology")].map(toLink),
+    ],
   },
   {
     title: "Company",

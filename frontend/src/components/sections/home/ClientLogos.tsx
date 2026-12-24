@@ -15,6 +15,8 @@ import logo_14 from "@/assets/global/logos/logo_14.png";
 import logo_15 from "@/assets/global/logos/logo_15.png";
 import logo_16 from "@/assets/global/logos/logo_16.png";
 
+import { LOGO_DETAILED, LOGO_WHITE } from "@/lib/logoTone";
+
 const clientLogos = [
   logo_1,
   logo_2,
@@ -34,12 +36,20 @@ const clientLogos = [
   logo_16,
 ];
 
+const badgeLogos = new Set<string>([
+  logo_11,
+  logo_12,
+  logo_13,
+  logo_14,
+  logo_15,
+]);
+
 /** One slow row of logos. It stops while the pointer is over it. */
 const ClientLogos = () => {
   return (
-    <section className="relative z-10 overflow-hidden bg-card py-8 text-forest-deep md:py-10">
+    <section className="relative z-10 overflow-hidden bg-forest-deep py-8 text-foreground md:py-10">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 lg:flex-row lg:items-center lg:gap-12">
-        <h2 className="max-w-[13rem] shrink-0 text-balance font-dela text-lg uppercase leading-tight">
+        <h2 className="type-label-sm max-w-[13rem] shrink-0">
           Brands we&rsquo;ve worked with
         </h2>
         <div className="group min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
@@ -58,7 +68,9 @@ const ClientLogos = () => {
                       loading="lazy"
                       src={logo}
                       alt={group > 0 ? "" : "Client logo"}
-                      className="max-h-16 max-w-[9rem] object-contain mix-blend-multiply"
+                      className={`max-h-16 max-w-[9rem] object-contain ${
+                        badgeLogos.has(logo) ? LOGO_DETAILED : LOGO_WHITE
+                      }`}
                     />
                   </li>
                 ))}

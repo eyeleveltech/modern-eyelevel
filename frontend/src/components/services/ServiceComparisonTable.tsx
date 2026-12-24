@@ -2,41 +2,36 @@
 
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import type { ServiceTableContent } from "@/types/serviceLanding";
 import { RichText } from "./RichText";
 import { ServiceSectionHeading } from "./ServiceSectionHeading";
+import { panelOn, type Surface } from "./surfaces";
 
-export interface ServiceComparisonTableProps {
-  id?: string;
-  heading: string;
-  intro?: string;
-  caption?: string;
-  columns: string[];
-  rows: string[][];
-  footerNote?: string;
-  bgClass?: string;
-  /**
-   * Two-column tables only. "match" pairs a need with its answer, "versus"
-   * weighs one option against the other.
-   */
-  variant?: "match" | "versus";
-  /** Which side of a "match" is the headline. */
-  emphasis?: "first" | "last";
-  /** Column highlighted at first, when there are several options. */
-  startWith?: number;
+interface TableProps {
+  table: ServiceTableContent;
+  surface: Surface;
 }
 
-type LayoutProps = Pick<
-  ServiceComparisonTableProps,
-  "caption" | "columns" | "rows" | "emphasis" | "startWith"
->;
+const ROW_HOVER: Record<Surface, string> = {
+  "bg-background": "md:hover:bg-forest-deep",
+  "bg-secondary": "md:hover:bg-forest-deep",
+  "bg-forest-deep": "md:hover:bg-secondary",
+};
 
-function MatchTable({ caption, columns, rows, emphasis }: LayoutProps) {
-  const strong = "font-dela text-xl uppercase leading-snug text-primary md:text-2xl";
+const PICKED_COLUMN: Record<Surface, string> = {
+  "bg-background": "md:bg-forest-deep",
+  "bg-secondary": "md:bg-forest-deep",
+  "bg-forest-deep": "md:bg-secondary",
+};
+
+function MatchTable({ table, surface }: TableProps) {
+  const { heading, columns, rows, emphasis } = table;
+  const strong = "type-item text-primary";
   const plain = "font-bricolage text-base leading-relaxed text-foreground/85 md:text-lg";
 
   return (
     <table role="table" className="block w-full text-left md:table md:table-fixed">
-      {caption && <caption className="sr-only">{caption}</caption>}
+      <caption className="sr-only">{heading}</caption>
       <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group">
         <tr role="row">
           {columns.map((column) => (
@@ -56,12 +51,12 @@ function MatchTable({ caption, columns, rows, emphasis }: LayoutProps) {
           <tr
             key={row[0]}
             role="row"
-            className="group block border-b border-white/15 py-5 transition-colors duration-300 md:table-row md:hover:bg-primary"
+            className={`group block border-b border-white/15 py-5 transition-colors duration-300 md:table-row ${ROW_HOVER[surface]}`}
           >
             <th
               role="rowheader"
               scope="row"
-              className={`block font-normal transition-colors duration-300 md:table-cell md:border-b md:border-white/15 md:py-7 md:pr-8 md:align-middle md:group-hover:text-forest-deep ${
+              className={`block font-normal transition-colors duration-300 md:table-cell md:border-b md:border-white/15 md:py-7 md:pr-8 md:align-middle ${
                 emphasis === "first" ? strong : plain
               } md:pl-0 md:group-hover:pl-6 md:[transition-property:color,padding]`}
             >
@@ -69,7 +64,7 @@ function MatchTable({ caption, columns, rows, emphasis }: LayoutProps) {
             </th>
             <td
               role="cell"
-              className={`mt-2 block transition-colors duration-300 md:mt-0 md:table-cell md:border-b md:border-white/15 md:py-7 md:align-middle md:group-hover:text-forest-deep ${
+              className={`mt-2 block transition-colors duration-300 md:mt-0 md:table-cell md:border-b md:border-white/15 md:py-7 md:align-middle ${
                 emphasis === "first" ? plain : strong
               }`}
             >
@@ -88,24 +83,28 @@ function MatchTable({ caption, columns, rows, emphasis }: LayoutProps) {
   );
 }
 
-function VersusPanels({ columns, rows }: LayoutProps) {
+function VersusPanels({ table, surface }: TableProps) {
+  const { columns, rows } = table;
+
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       {columns.map((column, colIdx) => (
         <div
           key={column}
-          className={`rounded-[2rem] p-7 text-forest-deep md:p-10 ${
-            colIdx === 0 ? "bg-card" : "bg-primary"
+          className={`rounded-[2rem] border p-7 text-foreground md:p-10 ${
+            colIdx === 0
+              ? "border-white/20"
+              : `border-transparent ${panelOn(surface)}`
           }`}
         >
-          <h3 className="text-balance font-dela text-xl uppercase leading-snug md:text-2xl">
+          <h3 className="type-item text-primary">
             {column}
           </h3>
-          <ul className="mt-6 divide-y divide-forest-deep/20 border-t border-forest-deep/20">
+          <ul className="mt-6 divide-y divide-white/15 border-t border-white/15">
             {rows.map((row) => (
               <li
                 key={row[colIdx]}
-                className="py-5 font-bricolage text-lg leading-snug last:pb-0"
+                className="type-body py-5 last:pb-0"
               >
                 {row[colIdx]}
               </li>
@@ -118,12 +117,8 @@ function VersusPanels({ columns, rows }: LayoutProps) {
 }
 
 /** Full table on desktop. On phones, pick one option to read at a time. */
-function OptionsTable({
-  caption,
-  columns,
-  rows,
-  startWith = 1,
-}: LayoutProps) {
+function OptionsTable({ table, surface }: TableProps) {
+  const { heading, columns, rows, startWith = 1 } = table;
   const [picked, setPicked] = useState(startWith);
   const options = columns.slice(1);
 
@@ -148,7 +143,7 @@ function OptionsTable({
       </div>
 
       <table className="w-full border-separate border-spacing-0 text-left font-bricolage text-base md:table-fixed">
-        {caption && <caption className="sr-only">{caption}</caption>}
+        <caption className="sr-only">{heading}</caption>
         <thead className="hidden md:table-header-group">
           <tr>
             {columns.map((column, idx) => (
@@ -158,7 +153,7 @@ function OptionsTable({
                 onPointerEnter={() => idx > 0 && setPicked(idx)}
                 className={`px-6 py-6 align-bottom font-dela text-lg font-normal uppercase leading-snug transition-colors duration-300 lg:text-xl ${
                   idx > 0 && picked === idx
-                    ? "rounded-t-3xl bg-primary text-forest-deep"
+                    ? `rounded-t-3xl text-primary ${panelOn(surface)}`
                     : "text-foreground"
                 } ${idx === 0 ? "pl-0" : ""}`}
               >
@@ -188,7 +183,7 @@ function OptionsTable({
                     onPointerEnter={() => setPicked(idx)}
                     className={`border-t py-5 align-top leading-relaxed transition-colors duration-300 md:table-cell md:px-6 md:py-6 ${
                       isPicked
-                        ? `border-white/15 text-foreground md:border-forest-deep/15 md:bg-primary md:font-medium md:text-forest-deep ${
+                        ? `border-white/15 text-foreground md:font-medium ${PICKED_COLUMN[surface]} ${
                             isLast ? "md:rounded-b-3xl" : ""
                           }`
                         : "hidden border-white/15 text-foreground/80"
@@ -206,45 +201,31 @@ function OptionsTable({
   );
 }
 
-export function ServiceComparisonTable({
-  id,
-  heading,
-  intro,
-  caption,
-  columns,
-  rows,
-  footerNote,
-  bgClass = "bg-forest-deep",
-  variant = "match",
-  emphasis = "last",
-  startWith,
-}: ServiceComparisonTableProps) {
+export function ServiceComparisonTable({ table, surface }: TableProps) {
   const Layout =
-    columns.length > 2
+    table.columns.length > 2
       ? OptionsTable
-      : variant === "versus"
+      : table.variant === "versus"
         ? VersusPanels
         : MatchTable;
 
   return (
     <section
-      id={id}
-      className={`relative z-10 scroll-mt-20 px-4 py-16 md:py-28 ${bgClass}`}
+      id={table.id}
+      className={`section-pad relative z-10 scroll-mt-20 ${surface}`}
     >
       <div className="mx-auto max-w-6xl">
-        <ServiceSectionHeading heading={heading} intro={intro} />
+        <ServiceSectionHeading
+          heading={table.heading}
+          underline={table.headingUnderline}
+          intro={table.intro}
+        />
         <div className="mt-10 md:mt-14">
-          <Layout
-            caption={caption}
-            columns={columns}
-            rows={rows}
-            emphasis={emphasis}
-            startWith={startWith}
-          />
+          <Layout table={table} surface={surface} />
         </div>
-        {footerNote && (
-          <p className="mt-8 max-w-[65ch] font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
-            <RichText text={footerNote} />
+        {table.footerNote && (
+          <p className="type-body mt-8 max-w-[65ch] text-foreground/85">
+            <RichText text={table.footerNote} />
           </p>
         )}
       </div>

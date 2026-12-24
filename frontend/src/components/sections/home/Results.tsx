@@ -9,17 +9,17 @@ const testimonials = [
 
 const Results = () => {
   return (
-    <section className="relative bg-background px-4 py-16 md:py-28">
+    <section className="relative bg-background section-pad">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-dela text-lg uppercase text-primary md:text-xl">
+        <h2 className="type-label text-primary">
           What do clients say?
         </h2>
         {testimonials.map((testimonial) => (
           <figure key={testimonial.company} className="mt-6">
-            <blockquote className="max-w-[24em] text-pretty font-bricolage text-2xl font-medium leading-[1.35] text-foreground md:text-4xl md:leading-[1.3] lg:text-5xl lg:leading-[1.25]">
+            <blockquote className="max-w-[24em] type-section font-bricolage font-medium normal-case text-foreground">
               &ldquo;{testimonial.quote}&rdquo;
             </blockquote>
-            <figcaption className="mt-8 font-dela text-xl text-primary md:text-2xl">
+            <figcaption className="type-item normal-case mt-8 text-primary">
               {testimonial.company}
             </figcaption>
           </figure>

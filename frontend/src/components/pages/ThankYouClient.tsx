@@ -153,7 +153,7 @@ const ThankYou = () => {
             {position && type === "application" && (
               <p
                 className="text-lg mb-4 font-bricolage"
-                style={{ color: "rgba(248, 255, 232, 0.8)" }}
+                style={{ color: "rgba(248, 255, 232, 0.85)" }}
               >
                 Position: <span className="text-primary">{position}</span>
               </p>
@@ -161,7 +161,7 @@ const ThankYou = () => {
 
             <p
               className="text-lg md:text-xl max-w-2xl mx-auto mb-10 font-bricolage"
-              style={{ color: "rgba(248, 255, 232, 0.7)" }}
+              style={{ color: "rgba(248, 255, 232, 0.85)" }}
             >
               {content.description}
             </p>

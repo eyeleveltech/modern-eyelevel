@@ -1,85 +1,61 @@
-"use client";
-
-import { motion } from "framer-motion";
+import { Mascot } from "@/components/shared/Mascot";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 
-const pillars = [
+const beliefs = [
   {
-    number: "01",
     title: "The person who plans it has sat in your chair",
-    body: "We've been on the client side. We know what your boss will ask when you present the marketing plan.",
+    body: "We\u2019ve been on the client side. We know what your boss will ask when you present the marketing plan.",
+    // Spins round in an office chair.
+    mascot: "read",
+    mascotClassName: "aspect-square w-[17rem] md:w-[25rem] lg:w-[31rem] -mr-9 md:-mr-4 lg:-mr-2",
+    // Each panel pins a little lower, so the ones before it stay in view.
+    panelClassName: "top-20 bg-background md:top-24",
   },
   {
-    number: "02",
     title: "The same people plan it and do it",
     body: "The team that puts your strategy together also handles the shoots, ads and development work.",
+    // Builds the wall himself, brick by brick.
+    mascot: "home/execute",
+    mascotClassName: "aspect-square w-[15rem] md:w-[22rem] lg:w-[26rem] -mb-5 mr-3 md:-mb-8 md:mr-6 lg:-mb-9 lg:mr-8",
+    panelClassName: "top-[5.75rem] bg-secondary md:top-28",
   },
   {
-    number: "03",
     title: "We count what you count",
-    body: "Leads, sales and cost per lead. Reach and impressions are on the report too, but they're not the score.",
+    body: "Leads, sales and cost per lead. Reach and impressions are on the report too, but they\u2019re not the score.",
+    // Suited up, keeping every number in the air.
+    mascot: "expert",
+    mascotClassName: "aspect-[3/2] w-[19rem] md:w-[28rem] lg:w-[34rem] -mr-10 md:-mr-14",
+    panelClassName: "top-[6.5rem] bg-[#34594b] md:top-32",
   },
 ];
 
+/** Three statements that stack on top of each other as you scroll. */
 const Beliefs = () => {
   return (
-    <section className="px-4 relative bg-background py-[100px]">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mb-12"
-        >
-          <div className="flex justify-center">
+    <section className="section-pad relative bg-forest-deep">
+      <div className="mx-auto max-w-6xl">
+        <h2 className="type-section text-primary">
+          What do we <WavyUnderline>believe?</WavyUnderline>
+        </h2>
+
+        <div className="mt-12 space-y-6 md:mt-16 md:space-y-10">
+          {beliefs.map((belief) => (
             <div
-              className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-6"
-              style={{
-                backgroundColor: "rgba(226, 254, 165, 0.1)",
-                border: "1px solid rgba(226, 254, 165, 0.2)",
-              }}
+              key={belief.title}
+              className={`sticky grid min-h-[33rem] overflow-hidden rounded-3xl border border-white/10 shadow-[0_-18px_40px_-18px_rgba(0,0,0,0.45)] md:min-h-[27rem] lg:min-h-[31rem] md:grid-cols-12 ${belief.panelClassName}`}
             >
-              <span className="text-sm font-medium font-bricolage text-primary">
-                Our Beliefs
-              </span>
-            </div>
-          </div>
-          <h2 className="text-2xl md:text-4xl lg:text-5xl font-dela uppercase text-primary text-center">
-            What do we <WavyUnderline>believe?</WavyUnderline>
-          </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {pillars.map((pillar, index) => (
-            <div key={pillar.number} className="relative flex">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="flex flex-col gap-4 rounded-2xl p-6 md:p-8 h-full min-h-[200px] relative z-10 w-full bg-primary/10 border-2 border-primary/10 hover:border-primary/30 hover:bg-primary/15 transition-all duration-300 group"
-              >
-                <h3 className="text-lg font-dela uppercase text-white leading-snug group-hover:text-primary transition-colors">
-                  {pillar.title}
-                </h3>
-
-                <p
-                  className="text-sm font-bricolage leading-relaxed"
-                  style={{ color: "rgba(248, 255, 232, 0.7)" }}
-                >
-                  {pillar.body}
+              <div className="relative z-10 flex flex-col gap-4 p-7 pb-0 md:col-span-7 md:justify-between md:gap-10 md:p-10 lg:p-12">
+                <h3 className="type-feature text-primary">{belief.title}</h3>
+                <p className="type-lead max-w-[38ch] font-medium text-foreground">
+                  {belief.body}
                 </p>
-              </motion.div>
-
-              {index < pillars.length - 1 && (
-                <>
-                  {/* Mobile connector */}
-                  <div className="md:hidden absolute left-1/2 top-full -translate-x-1/2 w-[2px] h-5 bg-primary" />
-
-                  {/* Desktop connector */}
-                  <div className="hidden md:block absolute top-1/2 left-full -translate-y-1/2 w-5 h-[2px] bg-primary" />
-                </>
-              )}
+              </div>
+              <div className="relative flex items-end justify-end self-end md:col-span-5">
+                <Mascot
+                  name={belief.mascot}
+                  className={`shrink-0 ${belief.mascotClassName}`}
+                />
+              </div>
             </div>
           ))}
         </div>

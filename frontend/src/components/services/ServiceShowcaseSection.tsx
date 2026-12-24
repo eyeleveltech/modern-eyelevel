@@ -1,53 +1,34 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import type { ServiceShowcaseContent } from "@/types/serviceLanding";
 import { ServiceSectionHeading } from "./ServiceSectionHeading";
+import { panelOn, type Surface } from "./surfaces";
 
-export interface ServiceShowcaseItem {
-  title: string;
-  /** Small line under the title. */
-  subtitle?: string;
-  description: string;
-  /** Closing line, set apart from the description. */
-  note?: string;
-  image: string;
-}
-
-interface ServiceShowcaseSectionProps {
-  id: string;
-  heading: string;
-  headingUnderline?: string;
-  intro?: string;
-  items: ServiceShowcaseItem[];
-  link?: { label: string; href: string };
-}
 
 /**
  * Desktop: a row of photos where the one you point at opens up.
  * Phone: swipe through the same photos as cards.
  */
 export function ServiceShowcaseSection({
-  id,
-  heading,
-  headingUnderline,
-  intro,
-  items,
-  link,
-}: ServiceShowcaseSectionProps) {
+  showcase,
+  surface,
+}: {
+  showcase: ServiceShowcaseContent;
+  surface: Surface;
+}) {
+  const { id, items } = showcase;
   const [active, setActive] = useState(0);
 
   return (
     <section
       id={id}
-      className="relative z-10 scroll-mt-20 overflow-hidden bg-secondary px-4 py-16 md:py-28"
+      className={`section-pad relative z-10 scroll-mt-20 overflow-hidden ${surface}`}
     >
       <div className="mx-auto max-w-6xl">
         <ServiceSectionHeading
-          heading={heading}
-          underline={headingUnderline}
-          intro={intro}
+          heading={showcase.heading}
+          underline={showcase.headingUnderline}
         />
 
         <ul className="-mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] md:mt-14 lg:mx-0 lg:h-[36rem] lg:overflow-visible lg:px-0 lg:pb-0">
@@ -60,9 +41,9 @@ export function ServiceShowcaseSection({
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") setActive(idx);
                 }}
-                className={`relative flex w-[84%] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] bg-card text-forest-deep sm:w-[26rem] lg:block lg:w-auto lg:min-w-0 lg:shrink lg:basis-0 lg:transition-[flex-grow] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`relative flex w-[84%] shrink-0 snap-center flex-col overflow-hidden rounded-[2rem] text-foreground sm:w-[26rem] lg:block lg:w-auto lg:min-w-0 lg:shrink lg:basis-0 lg:transition-[flex-grow] lg:duration-500 lg:ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isActive ? "lg:grow-[6]" : "lg:grow"
-                }`}
+                } ${panelOn(surface)}`}
               >
                 <img
                   loading="lazy"
@@ -84,7 +65,7 @@ export function ServiceShowcaseSection({
                 >
                   <span
                     aria-hidden="true"
-                    className={`rotate-180 whitespace-nowrap font-dela text-lg uppercase text-foreground transition-opacity duration-300 [writing-mode:vertical-rl] ${
+                    className={`max-h-[30rem] rotate-180 text-balance font-dela text-base uppercase leading-snug text-foreground transition-opacity duration-300 [writing-mode:vertical-rl] ${
                       isActive ? "opacity-0" : "opacity-100"
                     }`}
                   >
@@ -94,46 +75,24 @@ export function ServiceShowcaseSection({
 
                 <div
                   id={`${id}-${idx}`}
-                  className={`flex-1 p-6 lg:absolute lg:bottom-5 lg:left-5 lg:z-20 lg:w-[26rem] lg:rounded-3xl lg:bg-card lg:p-8 lg:transition-[opacity,transform,visibility] lg:ease-out xl:w-[30rem] ${
+                  className={`flex-1 p-6 lg:absolute lg:bottom-5 lg:left-5 lg:z-20 lg:w-[26rem] lg:rounded-3xl lg:bg-forest-deep lg:p-8 lg:transition-[opacity,transform,visibility] lg:ease-out xl:w-[30rem] ${
                     isActive
                       ? "lg:visible lg:translate-y-0 lg:opacity-100 lg:delay-150 lg:duration-500"
                       : "lg:invisible lg:translate-y-4 lg:opacity-0 lg:duration-150"
                   }`}
                 >
-                  <h3 className="text-balance font-dela text-xl uppercase leading-snug md:text-2xl">
+                  <h3 className="type-item text-primary">
                     {item.title}
                   </h3>
-                  {item.subtitle && (
-                    <p className="mt-1 font-bricolage text-base font-semibold">
-                      {item.subtitle}
-                    </p>
-                  )}
-                  <p className="mt-3 font-bricolage text-base leading-relaxed text-forest-deep/80">
+                  <p className="type-body-sm mt-3 text-foreground/85">
                     {item.description}
                   </p>
-                  {item.note && (
-                    <p className="mt-4 border-t border-forest-deep/20 pt-4 font-bricolage text-base font-semibold leading-snug">
-                      {item.note}
-                    </p>
-                  )}
                 </div>
               </li>
             );
           })}
         </ul>
 
-        {link && (
-          <Link
-            href={link.href}
-            className="group mt-8 inline-flex items-center gap-2 font-bricolage text-base font-semibold text-primary underline-offset-4 hover:underline md:text-lg"
-          >
-            {link.label}
-            <ArrowRight
-              className="h-5 w-5 shrink-0 motion-safe:transition-transform group-hover:translate-x-1"
-              aria-hidden="true"
-            />
-          </Link>
-        )}
       </div>
     </section>
   );

@@ -11,8 +11,9 @@ import {
   webPageSchema,
 } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
-import FAQSection from "@/components/sections/shared/FAQSection";
+import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import ServicesHero from "@/components/sections/services/ServicesHero";
+import StarService from "@/components/sections/services/StarService";
 import ServicesList from "@/components/sections/services/ServicesList";
 import HowItConnects from "@/components/sections/services/HowItConnects";
 import ServicesCTA from "@/components/sections/services/ServicesCTA";
@@ -20,7 +21,7 @@ import ServicesCTA from "@/components/sections/services/ServicesCTA";
 export const metadata: Metadata = buildMetadata({
   title: "Marketing, AI Video & Tech Services | EyeLevel Studio",
   description:
-    "All 11 EyeLevel services in one place: ads, ChatGPT ads, social media, SEO and AI search, events, AI video, websites, apps, games, AI agents and CRM.",
+    "All 12 EyeLevel services in one place: AI agents, ads, ChatGPT ads, social media, SEO and AI search, events, AI video, websites, apps, games and CRM.",
   keywords: [
     "digital marketing services Chennai",
     "marketing agency services Chennai",
@@ -44,7 +45,7 @@ export default function ServicesPage() {
             url: "https://theeyelevelstudio.com/services",
             name: "Marketing, AI Video & Tech Services | EyeLevel Studio",
             description:
-              "All 11 EyeLevel services in one place: ads, ChatGPT ads, social media, SEO and AI search, events, AI video, websites, apps, games, AI agents and CRM.",
+              "All 12 EyeLevel services in one place: AI agents, ads, ChatGPT ads, social media, SEO and AI search, events, AI video, websites, apps, games and CRM.",
             type: "CollectionPage",
           }),
           servicesListSchema,
@@ -59,11 +60,12 @@ export default function ServicesPage() {
       />
       <Header />
       <ServicesHero />
+      <StarService />
       <ServicesList />
       <HowItConnects />
       <ServicesCTA />
-      <FAQSection faqs={faqs["Services"]} bgClass="bg-forest-deep" />
-      <EnhancedFooter mascotBgClass="bg-forest-deep" showCTA={false} />
+      <ServiceFaqSection faqs={faqs["Services"]} />
+      <EnhancedFooter mascotBgClass="bg-background" showCTA={false} />
     </div>
   );
 }

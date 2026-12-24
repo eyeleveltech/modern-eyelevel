@@ -243,31 +243,31 @@ export default function CustomCalendarBooking() {
   };
 
   return (
-    <div className="w-full text-[#173229] p-4 sm:p-6 md:p-8">
+    <div className="w-full text-foreground p-4 sm:p-6 md:p-8">
       {/* Sleek Horizontal Progress Bar */}
-      <div className="flex items-center justify-between border-b border-[#173229]/10 pb-6 mb-8 font-bricolage">
+      <div className="flex items-center justify-between border-b border-white/15 pb-6 mb-8 font-bricolage">
         <div className="flex items-center gap-2">
           <span
             className={`flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold transition-colors ${
-              step === "schedule" ? "bg-[#173229] text-[#F8FFE8]" : "bg-[#173229]/20 text-[#173229]"
+              step === "schedule" ? "bg-primary text-forest-deep" : "bg-white/10 text-foreground/80"
             }`}
           >
             1
           </span>
-          <span className={`text-sm font-bold transition-colors ${step === "schedule" ? "text-[#173229]" : "text-[#173229]/45"}`}>
+          <span className={`text-sm font-bold transition-colors ${step === "schedule" ? "text-foreground" : "text-foreground/70"}`}>
             Select Date & Time
           </span>
         </div>
-        <div className="flex-grow mx-4 border-t border-dashed border-[#173229]/20" />
+        <div className="flex-grow mx-4 border-t border-dashed border-white/25" />
         <div className="flex items-center gap-2">
           <span
             className={`flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold transition-colors ${
-              step === "details" ? "bg-[#173229] text-[#F8FFE8]" : "bg-[#173229]/20 text-[#173229]"
+              step === "details" ? "bg-primary text-forest-deep" : "bg-white/10 text-foreground/80"
             }`}
           >
             2
           </span>
-          <span className={`text-sm font-bold transition-colors ${step === "details" ? "text-[#173229]" : "text-[#173229]/45"}`}>
+          <span className={`text-sm font-bold transition-colors ${step === "details" ? "text-foreground" : "text-foreground/70"}`}>
             Your Information
           </span>
         </div>
@@ -285,17 +285,17 @@ export default function CustomCalendarBooking() {
           >
             {/* Calendar Selection (Left Column) */}
             <div className="lg:col-span-7 flex flex-col">
-              <h3 className="font-dela text-base uppercase tracking-wide text-[#173229] mb-1">
+              <h3 className="font-dela text-base uppercase tracking-wide text-foreground mb-1">
                 Choose a Date
               </h3>
-              <p className="font-bricolage text-sm text-[#173229]/60 mb-4">
+              <p className="font-bricolage text-sm text-foreground/80 mb-4">
                 Select a business day that works best for your team.
               </p>
 
               <div
-                className="border rounded-2xl p-2 sm:p-4 flex justify-center items-center shadow-sm bg-white"
+                className="border rounded-2xl p-2 sm:p-4 flex justify-center items-center shadow-sm bg-forest-deep"
                 style={{
-                  borderColor: "rgba(23, 50, 41, 0.08)",
+                  borderColor: "rgba(248, 255, 232, 0.2)",
                 }}
               >
                 <Calendar
@@ -308,23 +308,23 @@ export default function CustomCalendarBooking() {
                     months: "flex flex-col space-y-4",
                     month: "space-y-4 w-full",
                     caption: "flex justify-center pt-1 relative items-center mb-4 w-full",
-                    caption_label: "text-base font-bold font-bricolage text-[#173229]",
+                    caption_label: "text-base font-bold font-bricolage text-foreground",
                     nav: "space-x-1 flex items-center",
                     nav_button:
-                      "h-8 w-8 sm:h-9 sm:w-9 bg-white border border-[#173229]/15 text-[#173229] rounded-xl hover:bg-[#E2FEA5]/10 hover:border-[#173229]/30 hover:scale-105 active:scale-95 flex items-center justify-center transition-all absolute top-0",
+                      "h-8 w-8 sm:h-9 sm:w-9 bg-secondary border border-white/20 text-foreground rounded-xl hover:bg-[#E2FEA5]/10 hover:border-white/40 hover:scale-105 active:scale-95 flex items-center justify-center transition-all absolute top-0",
                     nav_button_previous: "left-0",
                     nav_button_next: "right-0",
                     table: "w-full border-collapse mx-auto",
                     head_row: "grid grid-cols-7 w-full mb-2",
-                    head_cell: "text-[#173229]/50 rounded-md font-medium text-[10px] sm:text-xs uppercase font-bricolage tracking-wider text-center flex items-center justify-center w-full",
+                    head_cell: "text-foreground/70 rounded-md font-medium text-[10px] sm:text-xs uppercase font-bricolage tracking-wider text-center flex items-center justify-center w-full",
                     row: "grid grid-cols-7 w-full mt-1 sm:mt-2",
                     cell: "text-center text-sm p-0 relative [&:has([aria-selected])]:bg-transparent focus-within:relative focus-within:z-20 flex items-center justify-center w-full",
-                    day: "h-8 w-8 sm:h-10 sm:w-10 p-0 font-normal font-bricolage text-[#173229] aria-selected:opacity-100 hover:bg-[#E2FEA5]/30 rounded-xl transition-all flex items-center justify-center mx-auto",
+                    day: "h-8 w-8 sm:h-10 sm:w-10 p-0 font-normal font-bricolage text-foreground aria-selected:opacity-100 hover:bg-primary/20 rounded-xl transition-all flex items-center justify-center mx-auto",
                     day_selected:
-                      "bg-[#E2FEA5] text-[#173229] font-bold hover:bg-[#E2FEA5] hover:text-[#173229] focus:bg-[#E2FEA5] focus:text-[#173229] border border-[#173229]/20 shadow-sm",
-                    day_today: "bg-[#173229]/5 text-[#173229] font-bold border border-[#173229]/10",
-                    day_outside: "text-[#173229]/30 opacity-50",
-                    day_disabled: "text-[#173229]/30 opacity-50 cursor-not-allowed line-through",
+                      "bg-[#E2FEA5] !text-forest-deep font-bold hover:bg-[#E2FEA5] hover:text-[#173229] focus:bg-[#E2FEA5] focus:text-[#173229] border border-[#173229]/20 shadow-sm",
+                    day_today: "bg-white/10 text-foreground font-bold border border-white/15",
+                    day_outside: "text-foreground/40 opacity-50",
+                    day_disabled: "text-foreground/40 opacity-50 cursor-not-allowed line-through",
                   }}
                 />
               </div>
@@ -333,18 +333,18 @@ export default function CustomCalendarBooking() {
             {/* Time Slot Selection (Right Column) */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <h3 className="font-dela text-base uppercase tracking-wide text-[#173229] mb-1">
+                <h3 className="font-dela text-base uppercase tracking-wide text-foreground mb-1">
                   Select a Time
                 </h3>
-                <p className="font-bricolage text-sm text-[#173229]/60 mb-4">
+                <p className="font-bricolage text-sm text-foreground/80 mb-4">
                   Select a 30-minute availability window.
                 </p>
 
                 {selectedDate ? (
                   <div className="flex flex-col gap-4">
-                    <p className="font-bricolage text-sm text-[#173229]/75">
+                    <p className="font-bricolage text-sm text-foreground/80">
                       Available times for{" "}
-                      <span className="text-[#173229] font-bold underline decoration-brand-lime decoration-2">
+                      <span className="text-foreground font-bold underline decoration-brand-lime decoration-2">
                         {format(selectedDate, "EEEE, MMMM dd")}
                       </span>
                       :
@@ -360,9 +360,9 @@ export default function CustomCalendarBooking() {
                             onClick={() => setSelectedTime(slot)}
                             className="py-3 px-2 border rounded-xl font-bricolage text-xs sm:text-sm font-semibold text-center transition-all"
                             style={{
-                              backgroundColor: isSelected ? "#173229" : "rgba(23, 50, 41, 0.03)",
-                              borderColor: isSelected ? "#173229" : "rgba(23, 50, 41, 0.12)",
-                              color: isSelected ? "#F8FFE8" : "#173229",
+                              backgroundColor: isSelected ? "#E2FEA5" : "hsl(var(--forest-deep))",
+                              borderColor: isSelected ? "#E2FEA5" : "rgba(248, 255, 232, 0.2)",
+                              color: isSelected ? "#0E201A" : "#F8FFE8",
                             }}
                           >
                             <Clock className={`w-3.5 h-3.5 inline-block mr-1.5 -mt-0.5 ${isSelected ? "opacity-90" : "opacity-50"}`} />
@@ -376,12 +376,12 @@ export default function CustomCalendarBooking() {
                   <div
                     className="h-64 border border-dashed rounded-3xl flex flex-col items-center justify-center p-6 text-center"
                     style={{
-                      backgroundColor: "rgba(23, 50, 41, 0.02)",
-                      borderColor: "rgba(23, 50, 41, 0.12)",
+                      backgroundColor: "hsl(var(--forest-deep))",
+                      borderColor: "rgba(248, 255, 232, 0.2)",
                     }}
                   >
-                    <CalendarIcon className="w-8 h-8 text-[#173229]/30 mb-2" />
-                    <p className="font-bricolage text-sm text-[#173229]/50 max-w-[200px]">
+                    <CalendarIcon className="w-8 h-8 text-foreground/40 mb-2" />
+                    <p className="font-bricolage text-sm text-foreground/70 max-w-[200px]">
                       Select a date on the calendar to see available consultation slots.
                     </p>
                   </div>
@@ -395,8 +395,8 @@ export default function CustomCalendarBooking() {
                   disabled={!selectedDate || !selectedTime}
                   className="w-full flex items-center justify-center gap-2 font-bricolage font-semibold text-sm tracking-wider uppercase group rounded-full hover:translate-y-0.5 hover:shadow-none transition-all duration-150 py-6 disabled:opacity-50 disabled:pointer-events-none"
                   style={{
-                    backgroundColor: "#173229",
-                    color: "#F8FFE8",
+                    backgroundColor: "#FCFAC2",
+                    color: "#0a0a0a",
                     border: "3px solid #0a0a0a",
                     boxShadow: "0 4px 0 #0a0a0a",
                   }}
@@ -422,16 +422,16 @@ export default function CustomCalendarBooking() {
                 type="button"
                 onClick={handleBackToSchedule}
                 disabled={isBooking}
-                className="flex items-center text-xs font-bold text-[#173229]/70 hover:text-[#173229] mb-4 font-bricolage uppercase tracking-wider disabled:opacity-50 disabled:pointer-events-none"
+                className="flex items-center text-xs font-bold text-foreground/80 hover:text-foreground mb-4 font-bricolage uppercase tracking-wider disabled:opacity-50 disabled:pointer-events-none"
               >
                 <ChevronLeft className="w-4 h-4 mr-1" />
                 Back to Select Date & Time
               </button>
 
-              <h3 className="font-dela text-base uppercase tracking-wide text-[#173229] mb-1">
+              <h3 className="font-dela text-base uppercase tracking-wide text-foreground mb-1">
                 Your Details
               </h3>
-              <p className="font-bricolage text-sm text-[#173229]/60 mb-6">
+              <p className="font-bricolage text-sm text-foreground/80 mb-6">
                 Tell us about your organization and growth goals.
               </p>
 
@@ -440,7 +440,7 @@ export default function CustomCalendarBooking() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Name */}
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="name" className="text-sm font-bold text-[#173229] flex items-center gap-1.5">
+                    <label htmlFor="name" className="text-sm font-bold text-foreground flex items-center gap-1.5">
                       <User className="w-4 h-4 opacity-65" />
                       Full Name *
                     </label>
@@ -454,19 +454,19 @@ export default function CustomCalendarBooking() {
                       placeholder="John Doe"
                       className="w-full border rounded-xl px-4 py-3 font-bricolage text-sm focus:outline-none transition-all disabled:opacity-60"
                       style={{
-                        backgroundColor: "rgba(23, 50, 41, 0.04)",
-                        borderColor: errors.name ? "rgb(239, 68, 68)" : "rgba(23, 50, 41, 0.15)",
-                        color: "#173229",
+                        backgroundColor: "hsl(var(--forest-deep))",
+                        borderColor: errors.name ? "rgb(252, 165, 165)" : "rgba(248, 255, 232, 0.2)",
+                        color: "#F8FFE8",
                       }}
                     />
                     {errors.name && (
-                      <span className="text-red-600 text-xs font-semibold mt-0.5">{errors.name}</span>
+                      <span className="text-red-300 text-xs font-semibold mt-0.5">{errors.name}</span>
                     )}
                   </div>
 
                   {/* Email */}
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="email" className="text-sm font-bold text-[#173229] flex items-center gap-1.5">
+                    <label htmlFor="email" className="text-sm font-bold text-foreground flex items-center gap-1.5">
                       <Mail className="w-4 h-4 opacity-65" />
                       Email Address *
                     </label>
@@ -480,19 +480,19 @@ export default function CustomCalendarBooking() {
                       placeholder="john@company.com"
                       className="w-full border rounded-xl px-4 py-3 font-bricolage text-sm focus:outline-none transition-all disabled:opacity-60"
                       style={{
-                        backgroundColor: "rgba(23, 50, 41, 0.04)",
-                        borderColor: errors.email ? "rgb(239, 68, 68)" : "rgba(23, 50, 41, 0.15)",
-                        color: "#173229",
+                        backgroundColor: "hsl(var(--forest-deep))",
+                        borderColor: errors.email ? "rgb(252, 165, 165)" : "rgba(248, 255, 232, 0.2)",
+                        color: "#F8FFE8",
                       }}
                     />
                     {errors.email && (
-                      <span className="text-red-600 text-xs font-semibold mt-0.5">{errors.email}</span>
+                      <span className="text-red-300 text-xs font-semibold mt-0.5">{errors.email}</span>
                     )}
                   </div>
 
                   {/* Phone */}
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="phone" className="text-sm font-bold text-[#173229] flex items-center gap-1.5">
+                    <label htmlFor="phone" className="text-sm font-bold text-foreground flex items-center gap-1.5">
                       <Phone className="w-4 h-4 opacity-65" />
                       Phone Number *
                     </label>
@@ -518,21 +518,21 @@ export default function CustomCalendarBooking() {
                       placeholder="+91 98765 43210"
                       className="w-full border rounded-xl px-4 py-3 font-bricolage text-sm focus:outline-none transition-all disabled:opacity-60"
                       style={{
-                        backgroundColor: "rgba(23, 50, 41, 0.04)",
-                        borderColor: errors.phone ? "rgb(239, 68, 68)" : "rgba(23, 50, 41, 0.15)",
-                        color: "#173229",
+                        backgroundColor: "hsl(var(--forest-deep))",
+                        borderColor: errors.phone ? "rgb(252, 165, 165)" : "rgba(248, 255, 232, 0.2)",
+                        color: "#F8FFE8",
                       }}
                     />
                     {errors.phone && (
-                      <span className="text-red-600 text-xs font-semibold mt-0.5">{errors.phone}</span>
+                      <span className="text-red-300 text-xs font-semibold mt-0.5">{errors.phone}</span>
                     )}
                   </div>
 
                   {/* Company */}
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="company" className="text-sm font-bold text-[#173229] flex items-center gap-1.5">
+                    <label htmlFor="company" className="text-sm font-bold text-foreground flex items-center gap-1.5">
                       <Building2 className="w-4 h-4 opacity-65" />
-                      Company Name <span className="text-[#173229]/50 text-xs font-normal">(Optional)</span>
+                      Company Name <span className="text-foreground/70 text-xs font-normal">(Optional)</span>
                     </label>
                     <input
                       type="text"
@@ -544,9 +544,9 @@ export default function CustomCalendarBooking() {
                       placeholder="Acme Corp"
                       className="w-full border rounded-xl px-4 py-3 font-bricolage text-sm focus:outline-none transition-all disabled:opacity-60"
                       style={{
-                        backgroundColor: "rgba(23, 50, 41, 0.04)",
-                        borderColor: "rgba(23, 50, 41, 0.15)",
-                        color: "#173229",
+                        backgroundColor: "hsl(var(--forest-deep))",
+                        borderColor: "rgba(248, 255, 232, 0.2)",
+                        color: "#F8FFE8",
                       }}
                     />
                   </div>
@@ -554,9 +554,9 @@ export default function CustomCalendarBooking() {
 
                 {/* Business Goal */}
                 <div className="flex flex-col gap-1 mt-2">
-                  <label htmlFor="goal" className="text-sm font-bold text-[#173229] flex items-center gap-1.5">
+                  <label htmlFor="goal" className="text-sm font-bold text-foreground flex items-center gap-1.5">
                     <Target className="w-4 h-4 opacity-65" />
-                    Growth Objective <span className="text-[#173229]/50 text-xs font-normal">(Optional)</span>
+                    Growth Objective <span className="text-foreground/70 text-xs font-normal">(Optional)</span>
                   </label>
                   <textarea
                     id="goal"
@@ -568,9 +568,9 @@ export default function CustomCalendarBooking() {
                     placeholder="Tell us about your goals (e.g., scale paid acquisition, rebuild brand design system)..."
                     className="w-full border rounded-xl px-4 py-3 font-bricolage text-sm focus:outline-none resize-none transition-all disabled:opacity-60"
                     style={{
-                      backgroundColor: "rgba(23, 50, 41, 0.04)",
-                      borderColor: "rgba(23, 50, 41, 0.15)",
-                      color: "#173229",
+                      backgroundColor: "hsl(var(--forest-deep))",
+                      borderColor: "rgba(248, 255, 232, 0.2)",
+                      color: "#F8FFE8",
                     }}
                   />
                 </div>
@@ -580,36 +580,36 @@ export default function CustomCalendarBooking() {
             {/* Summary & Redirection (Right Column) */}
             <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <h3 className="font-dela text-base uppercase tracking-wide text-[#173229] mb-1">
+                <h3 className="font-dela text-base uppercase tracking-wide text-foreground mb-1">
                   Booking Summary
                 </h3>
-                <p className="font-bricolage text-sm text-[#173229]/60 mb-6">
+                <p className="font-bricolage text-sm text-foreground/80 mb-6">
                   Review selected session parameters.
                 </p>
 
                 {/* Modern Receipt Style Summary Card */}
                 <div
-                  className="border rounded-2xl p-6 flex flex-col gap-5 font-bricolage shadow-sm bg-white"
+                  className="border rounded-2xl p-6 flex flex-col gap-5 font-bricolage shadow-sm bg-forest-deep"
                   style={{
-                    borderColor: "rgba(23, 50, 41, 0.08)",
+                    borderColor: "rgba(248, 255, 232, 0.2)",
                   }}
                 >
-                  <div className="flex items-start gap-3 border-b border-[#173229]/10 pb-4">
+                  <div className="flex items-start gap-3 border-b border-white/15 pb-4">
                     <div
                       className="border p-2.5 rounded-xl mt-0.5 flex items-center justify-center"
                       style={{
                         backgroundColor: "#E2FEA5",
-                        borderColor: "rgba(23, 50, 41, 0.12)",
+                        borderColor: "rgba(248, 255, 232, 0.2)",
                         color: "#173229",
                       }}
                     >
                       <CheckCircle className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm text-[#173229] uppercase">
+                      <h4 className="font-bold text-sm text-foreground uppercase">
                         Free Growth Consultation
                       </h4>
-                      <p className="text-xs text-[#173229]/65 font-semibold mt-0.5">
+                      <p className="text-xs text-foreground/80 font-semibold mt-0.5">
                         Duration: 30 Minutes
                       </p>
                     </div>
@@ -619,12 +619,12 @@ export default function CustomCalendarBooking() {
                   <div className="flex flex-col gap-4">
                     {/* Meeting Account */}
                     <div className="flex items-center gap-3.5">
-                      <User className="w-4 h-4 text-[#173229]/60" />
+                      <User className="w-4 h-4 text-foreground/80" />
                       <div>
-                        <p className="text-[10px] text-[#173229]/45 font-bold uppercase tracking-wider">
+                        <p className="text-[10px] text-foreground/70 font-bold uppercase tracking-wider">
                           Meeting Account
                         </p>
-                        <p className="text-sm font-bold text-[#173229]">
+                        <p className="text-sm font-bold text-foreground">
                           EyeLevel Growth Studio
                         </p>
                       </div>
@@ -633,12 +633,12 @@ export default function CustomCalendarBooking() {
                     {/* Date */}
                     {selectedDate && (
                       <div className="flex items-center gap-3.5">
-                        <CalendarIcon className="w-4 h-4 text-[#173229]/60" />
+                        <CalendarIcon className="w-4 h-4 text-foreground/80" />
                         <div>
-                          <p className="text-[10px] text-[#173229]/45 font-bold uppercase tracking-wider">
+                          <p className="text-[10px] text-foreground/70 font-bold uppercase tracking-wider">
                             Date
                           </p>
-                          <p className="text-sm font-bold text-[#173229]">
+                          <p className="text-sm font-bold text-foreground">
                             {format(selectedDate, "EEEE, MMMM dd, yyyy")}
                           </p>
                         </div>
@@ -648,32 +648,32 @@ export default function CustomCalendarBooking() {
                     {/* Time */}
                     {selectedTime && (
                       <div className="flex items-center gap-3.5">
-                        <Clock className="w-4 h-4 text-[#173229]/60" />
+                        <Clock className="w-4 h-4 text-foreground/80" />
                         <div>
-                          <p className="text-[10px] text-[#173229]/45 font-bold uppercase tracking-wider">
+                          <p className="text-[10px] text-foreground/70 font-bold uppercase tracking-wider">
                             Selected Time
                           </p>
-                          <p className="text-sm font-bold text-[#173229]">{selectedTime}</p>
+                          <p className="text-sm font-bold text-foreground">{selectedTime}</p>
                         </div>
                       </div>
                     )}
 
                     {/* Platform */}
                     <div className="flex items-center gap-3.5">
-                      <Video className="w-4 h-4 text-[#173229]/60" />
+                      <Video className="w-4 h-4 text-foreground/80" />
                       <div>
-                        <p className="text-[10px] text-[#173229]/45 font-bold uppercase tracking-wider">
+                        <p className="text-[10px] text-foreground/70 font-bold uppercase tracking-wider">
                           Platform
                         </p>
-                        <p className="text-sm font-bold text-[#173229]">
+                        <p className="text-sm font-bold text-foreground">
                           Google Meet Video Call
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  <div className="mt-2 text-xs border-t border-[#173229]/10 pt-4 text-[#173229]/50 flex items-start gap-2 leading-relaxed">
-                    <HelpCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#173229]/70" />
+                  <div className="mt-2 text-xs border-t border-white/15 pt-4 text-foreground/70 flex items-start gap-2 leading-relaxed">
+                    <HelpCircle className="w-4 h-4 shrink-0 mt-0.5 text-foreground/80" />
                     <span>
                       After booking, you will receive calendar invitations and joining details directly in your inbox.
                     </span>
@@ -688,8 +688,8 @@ export default function CustomCalendarBooking() {
                   disabled={isBooking}
                   className="w-full flex items-center justify-center gap-2 font-bricolage font-semibold text-sm tracking-wider uppercase group rounded-full hover:translate-y-0.5 hover:shadow-none transition-all duration-150 py-6 disabled:opacity-50 disabled:pointer-events-none"
                   style={{
-                    backgroundColor: "#173229",
-                    color: "#F8FFE8",
+                    backgroundColor: "#FCFAC2",
+                    color: "#0a0a0a",
                     border: "3px solid #0a0a0a",
                     boxShadow: "0 4px 0 #0a0a0a",
                   }}
@@ -706,7 +706,7 @@ export default function CustomCalendarBooking() {
                     </>
                   )}
                 </Button>
-                <p className="text-[10px] sm:text-xs text-center text-[#173229]/50 font-bricolage leading-relaxed">
+                <p className="text-[10px] sm:text-xs text-center text-foreground/70 font-bricolage leading-relaxed">
                   Your request will be processed securely. A confirmation email will be sent immediately.
                 </p>
               </div>

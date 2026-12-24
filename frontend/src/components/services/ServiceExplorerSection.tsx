@@ -2,32 +2,42 @@
 
 import { useState, type CSSProperties } from "react";
 import {
+  Award,
   BarChart3,
   Bot,
   Calendar,
-  Check,
   CheckCircle2,
   Code2,
   Database,
   Gamepad2,
+  GraduationCap,
+  Image as ImageIcon,
   Layers,
+  MapPin,
+  MessageCircle,
+  PenLine,
+  Phone,
   Plus,
+  RefreshCw,
   Search,
   Share2,
   ShieldCheck,
+  ShoppingCart,
   Smartphone,
   Sparkles,
   Target,
+  Users,
   Video,
   Zap,
   type LucideIcon,
 } from "lucide-react";
 import type {
-  ServiceDeliverablesContent,
+  ServiceExplorerContent,
   ServiceIconName,
 } from "@/types/serviceLanding";
 import { RichText } from "./RichText";
 import { ServiceSectionHeading } from "./ServiceSectionHeading";
+import { panelOn, type Surface } from "./surfaces";
 
 const iconMap: Record<ServiceIconName, LucideIcon> = {
   sparkles: Sparkles,
@@ -46,25 +56,37 @@ const iconMap: Record<ServiceIconName, LucideIcon> = {
   shield: ShieldCheck,
   "bar-chart": BarChart3,
   check: CheckCircle2,
+  message: MessageCircle,
+  phone: Phone,
+  users: Users,
+  "map-pin": MapPin,
+  pen: PenLine,
+  image: ImageIcon,
+  award: Award,
+  graduation: GraduationCap,
+  cart: ShoppingCart,
+  refresh: RefreshCw,
 };
 
-interface ServiceDeliverablesSectionProps {
-  deliverables: ServiceDeliverablesContent;
+interface ServiceExplorerSectionProps {
+  explorer: ServiceExplorerContent;
+  surface: Surface;
 }
 
 /**
  * Desktop: a list of titles that drives one large panel (hover, focus or click).
  * Phone: the same list opens in place. Every description stays in the HTML.
  */
-export function ServiceDeliverablesSection({
-  deliverables,
-}: ServiceDeliverablesSectionProps) {
+export function ServiceExplorerSection({
+  explorer,
+  surface,
+}: ServiceExplorerSectionProps) {
   const [active, setActive] = useState(0);
   const [openOnPhone, setOpenOnPhone] = useState<ReadonlySet<number>>(
     () => new Set([0]),
   );
 
-  if (!deliverables.items.length) return null;
+  if (!explorer.items.length) return null;
 
   const togglePhone = (idx: number) =>
     setOpenOnPhone((current) => {
@@ -73,42 +95,39 @@ export function ServiceDeliverablesSection({
       return next;
     });
 
-  // With only a few titles, each one gets a taller row and larger type.
-  const isShortList = deliverables.items.length <= 4;
-
   const panelCell =
     "lg:col-start-2 lg:self-start lg:sticky lg:top-28 lg:h-[30rem] lg:[grid-row:var(--panel-row)]";
 
   return (
     <section
-      id="service-deliverables"
-      className="relative z-10 scroll-mt-20 bg-background px-4 py-16 md:py-28"
+      id={explorer.id}
+      className={`section-pad relative z-10 scroll-mt-20 ${surface}`}
     >
       <div className="mx-auto max-w-6xl">
         <ServiceSectionHeading
-          heading={deliverables.heading}
-          underline={deliverables.headingUnderline}
-          intro={deliverables.intro}
+          heading={explorer.heading}
+          underline={explorer.headingUnderline}
+          intro={explorer.intro}
         />
 
         <div
           className="mt-10 md:mt-14 lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-x-14"
           style={
             {
-              "--panel-row": `1 / span ${deliverables.items.length}`,
+              "--panel-row": `1 / span ${explorer.items.length}`,
             } as CSSProperties
           }
         >
           <div
             aria-hidden="true"
-            className={`hidden rounded-[2rem] bg-card lg:block ${panelCell}`}
+            className={`hidden rounded-[2rem] lg:block ${panelOn(surface)} ${panelCell}`}
           />
 
-          {deliverables.items.map((item, idx) => {
-            const Icon = item.icon ? iconMap[item.icon] : Layers;
+          {explorer.items.map((item, idx) => {
+            const Icon = iconMap[item.icon];
             const isActive = active === idx;
             const isOpenOnPhone = openOnPhone.has(idx);
-            const panelId = `deliverable-${idx}`;
+            const panelId = `${explorer.id}-${idx}`;
 
             return (
               <div key={item.title} className="border-b border-white/15 lg:contents">
@@ -127,9 +146,7 @@ export function ServiceDeliverablesSection({
                       setActive(idx);
                       togglePhone(idx);
                     }}
-                    className={`group flex w-full items-center justify-between gap-4 rounded-sm py-5 text-left font-dela text-lg uppercase leading-snug text-foreground outline-none transition-[color,padding] duration-300 ease-out focus-visible:ring-2 focus-visible:ring-primary md:text-xl ${
-                      isShortList ? "lg:h-full lg:text-3xl" : "lg:py-[1.15rem]"
-                    } ${
+                    className={`group flex w-full items-center justify-between gap-4 rounded-sm py-5 type-label text-left text-foreground outline-none transition-[color,padding] duration-300 ease-out focus-visible:ring-2 focus-visible:ring-primary lg:py-[1.15rem] ${
                       isActive
                         ? "lg:pl-4 lg:text-primary"
                         : "lg:text-foreground/60 lg:hover:text-foreground"
@@ -166,44 +183,17 @@ export function ServiceDeliverablesSection({
                   <div className="overflow-hidden lg:flex lg:flex-col lg:justify-between lg:p-10">
                     <span
                       aria-hidden="true"
-                      className={`hidden shrink-0 items-center justify-center rounded-full bg-primary text-forest-deep lg:flex ${
-                        item.points ? "h-24 w-24" : "h-40 w-40"
+                      className="hidden h-36 w-36 shrink-0 items-center justify-center rounded-full bg-primary text-forest-deep lg:flex"
+                    >
+                      <Icon className="h-[4.5rem] w-[4.5rem]" strokeWidth={1.25} />
+                    </span>
+                    <p
+                      className={`type-body-sm max-w-[60ch] pb-6 text-foreground/85 lg:pb-0 lg:font-medium lg:leading-[1.45] lg:text-foreground ${
+                        item.description.length > 190 ? "lg:text-xl" : "lg:text-2xl"
                       }`}
                     >
-                      <Icon
-                        className={item.points ? "h-12 w-12" : "h-20 w-20"}
-                        strokeWidth={1.25}
-                      />
-                    </span>
-                    <div className="pb-6 lg:pb-0">
-                      {item.description && (
-                        <p
-                          className={`max-w-[60ch] font-bricolage text-base leading-relaxed text-foreground/80 lg:font-medium lg:leading-snug lg:text-forest-deep ${
-                            item.description.length > 190 ? "lg:text-xl" : "lg:text-2xl"
-                          }`}
-                        >
-                          {item.description}
-                        </p>
-                      )}
-                      {item.points && (
-                        <ul className="space-y-3 font-bricolage text-base leading-relaxed text-foreground/80 lg:text-lg lg:font-medium lg:leading-snug lg:text-forest-deep">
-                          {item.points.map((point) => (
-                            <li key={point} className="flex items-start gap-3">
-                              <Check
-                                aria-hidden="true"
-                                className="mt-0.5 h-5 w-5 shrink-0 text-primary lg:text-forest-deep"
-                              />
-                              {point}
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                      {item.tags && item.tags.length > 0 && (
-                        <p className="mt-4 font-bricolage text-sm text-foreground/70 lg:text-base lg:text-forest-deep/70">
-                          {item.tags.join(" · ")}
-                        </p>
-                      )}
-                    </div>
+                      <RichText text={item.description} />
+                    </p>
                   </div>
                 </div>
               </div>
@@ -211,11 +201,6 @@ export function ServiceDeliverablesSection({
           })}
         </div>
 
-        {deliverables.outro && (
-          <p className="mt-10 max-w-[65ch] font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
-            <RichText text={deliverables.outro} />
-          </p>
-        )}
       </div>
     </section>
   );

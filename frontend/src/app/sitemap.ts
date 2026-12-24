@@ -16,6 +16,7 @@ const ORIGIN = "https://theeyelevelstudio.com";
 const staticRoutes = [
   "/",
   "/services",
+  "/services/agentic-ai",
   "/services/performance-marketing",
   "/services/chatgpt-ads",
   "/services/social-media-management",

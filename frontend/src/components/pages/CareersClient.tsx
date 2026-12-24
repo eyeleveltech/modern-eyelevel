@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from "react";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
 import { openPositions, type OpenPosition } from "@/data/careers";
 import faqs from "@/data/faqs";
-import FAQSection from "@/components/sections/shared/FAQSection";
+import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 
 const benefits = [
   {
@@ -243,8 +243,8 @@ export default function CareersClient({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl max-w-3xl mx-auto font-bricolage"
-            style={{ color: "rgba(248, 255, 232, 0.7)" }}
+            className="type-lead max-w-3xl mx-auto"
+            style={{ color: "rgba(248, 255, 232, 0.85)" }}
           >
             EyeLevel Growth Studio is hiring marketers, video editors, designers
             and developers in Chennai. You&apos;ll work on real client brands,
@@ -256,7 +256,7 @@ export default function CareersClient({
       </section>
 
       {/* Why Join Us */}
-      <section className="px-4 relative bg-background py-[100px]">
+      <section className="section-pad relative bg-background">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -265,12 +265,12 @@ export default function CareersClient({
             className="text-center mb-12"
           >
             <GreenButton>Why join us</GreenButton>
-            <h2 className="text-3xl md:text-5xl font-dela uppercase text-primary">
+            <h2 className="type-section text-primary">
               What is it like to work at <WavyUnderline>EyeLevel?</WavyUnderline>
             </h2>
             <p
-              className="mt-6 text-base md:text-lg font-bricolage"
-              style={{ color: "rgba(248, 255, 232, 0.7)" }}
+              className="type-body mt-6"
+              style={{ color: "rgba(248, 255, 232, 0.85)" }}
             >
               You&apos;ll work closely with the founders and the rest of the team.
               The person planning a campaign usually sits in the same room as
@@ -285,7 +285,7 @@ export default function CareersClient({
             viewport={{ once: true }}
             className="rounded-[40px] md:rounded-[60px] p-8 md:p-12"
             style={{
-              backgroundColor: "#F8FFE8",
+              backgroundColor: "hsl(var(--forest-deep))",
               border: "3px solid #0a0a0a",
               boxShadow: "0 6px 0 #0a0a0a",
             }}
@@ -303,18 +303,18 @@ export default function CareersClient({
                   <div
                     className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 mx-auto"
                     style={{
-                      backgroundColor: "#e8f0d8",
+                      backgroundColor: "hsl(var(--secondary))",
                       border: "2px solid #0a0a0a",
                     }}
                   >
-                    <benefit.icon className="w-7 h-7 text-forest-dark" />
+                    <benefit.icon className="w-7 h-7 text-primary" />
                   </div>
-                  <h3 className="text-lg font-dela mb-2 uppercase text-primary-foreground">
+                  <h3 className="type-label-sm mb-2 text-primary">
                     {benefit.title}
                   </h3>
                   <p
-                    className="text-sm font-bricolage"
-                    style={{ color: "rgba(10, 10, 10, 0.7)" }}
+                    className="type-body-sm"
+                    style={{ color: "rgba(248, 255, 232, 0.85)" }}
                   >
                     {benefit.description}
                   </p>
@@ -322,8 +322,8 @@ export default function CareersClient({
               ))}
             </div>
             <p
-              className="mt-10 border-t border-black/10 pt-6 text-center text-sm md:text-base font-bricolage"
-              style={{ color: "rgba(10, 10, 10, 0.75)" }}
+              className="type-body-sm mt-10 border-t border-white/15 pt-6 text-center"
+              style={{ color: "rgba(248, 255, 232, 0.85)" }}
             >
               <strong>Work setup:</strong> On-site at our office in Ekkatuthangal,
               Chennai.
@@ -334,7 +334,7 @@ export default function CareersClient({
 
       {/* Open Positions */}
       <section
-        className="px-4 relative border-t border-b py-[100px]"
+        className="section-pad relative border-t border-b"
         style={{
           backgroundColor: "#253e35",
           borderColor: "rgba(248, 255, 232, 0.15)",
@@ -348,7 +348,7 @@ export default function CareersClient({
             className="text-center mb-12"
           >
             <GreenButton>Now hiring</GreenButton>
-            <h2 className="text-3xl md:text-5xl font-dela uppercase text-primary">
+            <h2 className="type-section text-primary">
               Open <WavyUnderline>roles</WavyUnderline>
             </h2>
           </motion.div>
@@ -360,27 +360,27 @@ export default function CareersClient({
             viewport={{ once: true }}
             className="rounded-[40px] p-8 md:p-10"
             style={{
-              backgroundColor: "#F8FFE8",
+              backgroundColor: "hsl(var(--forest-deep))",
               border: "3px solid #0a0a0a",
               boxShadow: "0 6px 0 #0a0a0a",
             }}
           >
             <div className="space-y-4">
               {loadError ? (
-                <div className="rounded-2xl border-2 border-[#0a0a0a] bg-white/70 p-8 text-center font-bricolage text-[#173229]">
+                <div className="rounded-2xl border border-white/15 bg-secondary p-8 text-center font-bricolage text-foreground">
                   <p className="font-semibold mb-1">
                     Open roles are temporarily unavailable.
                   </p>
-                  <p className="text-sm opacity-75">
+                  <p className="type-body-sm opacity-85">
                     Please refresh in a moment or send us a general application below.
                   </p>
                 </div>
               ) : activePositions.length === 0 ? (
-                <div className="rounded-2xl border-2 border-[#0a0a0a] bg-white/70 p-8 text-center font-bricolage text-[#173229]">
+                <div className="rounded-2xl border border-white/15 bg-secondary p-8 text-center font-bricolage text-foreground">
                   <p className="font-semibold mb-1">
                     No open roles right now.
                   </p>
-                  <p className="text-sm opacity-75">
+                  <p className="type-body-sm opacity-85">
                     Send a general application and we&apos;ll keep it on file.
                   </p>
                 </div>
@@ -395,11 +395,7 @@ export default function CareersClient({
                   className="group"
                 >
                   <div
-                    className="rounded-2xl p-6 transition-all duration-300 hover:bg-[#e8f0d8]"
-                    style={{
-                      backgroundColor: "rgba(23, 50, 41, 0.05)",
-                      border: "2px solid #0a0a0a",
-                    }}
+                    className="rounded-2xl border border-white/15 bg-secondary p-6 transition-all duration-300 hover:border-primary/60"
                   >
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="flex-1">
@@ -418,19 +414,19 @@ export default function CareersClient({
                           href={`/careers/${position.slug}`}
                           className="inline-block"
                         >
-                          <h3 className="text-xl font-dela mb-2 transition-colors uppercase hover:text-forest-dark text-primary-foreground">
+                          <h3 className="type-label mb-2 transition-colors hover:text-primary/80 text-primary">
                             {position.title}
                           </h3>
                         </Link>
                         <p
-                          className="text-sm mb-3 font-bricolage"
-                          style={{ color: "rgba(10, 10, 10, 0.7)" }}
+                          className="type-body-sm mb-3"
+                          style={{ color: "rgba(248, 255, 232, 0.85)" }}
                         >
                           {position.description}
                         </p>
                         <div
-                          className="flex items-center gap-4 text-sm font-bricolage"
-                          style={{ color: "rgba(10, 10, 10, 0.5)" }}
+                          className="type-body-sm flex items-center gap-4"
+                          style={{ color: "rgba(248, 255, 232, 0.85)" }}
                         >
                           <span className="flex items-center gap-1">
                             <Clock className="w-4 h-4" />
@@ -460,7 +456,7 @@ export default function CareersClient({
       </section>
 
       {/* Hiring steps */}
-      <section className="px-4 relative bg-background pt-[100px] pb-10">
+      <section className="section-pad relative bg-background">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -469,7 +465,7 @@ export default function CareersClient({
             className="text-center mb-12"
           >
             <GreenButton>The process</GreenButton>
-            <h2 className="text-3xl md:text-5xl font-dela uppercase text-primary">
+            <h2 className="type-section text-primary">
               How does <WavyUnderline>hiring work?</WavyUnderline>
             </h2>
           </motion.div>
@@ -487,13 +483,13 @@ export default function CareersClient({
                   {index + 1}
                 </span>
                 <div className={step.description ? "" : "self-center"}>
-                  <h3 className="text-lg font-dela uppercase text-white">
+                  <h3 className="type-label-sm text-white">
                     {step.title}
                   </h3>
                   {step.description && (
                     <p
-                      className="mt-2 text-sm md:text-base font-bricolage leading-relaxed"
-                      style={{ color: "rgba(248, 255, 232, 0.7)" }}
+                      className="type-body-sm mt-2"
+                      style={{ color: "rgba(248, 255, 232, 0.85)" }}
                     >
                       {step.description}
                     </p>
@@ -506,22 +502,22 @@ export default function CareersClient({
       </section>
 
       {/* faqs */}
-      <FAQSection faqs={faqs["Careers"]} />
+      <ServiceFaqSection faqs={faqs["Careers"]} className="bg-forest-deep" />
 
-      <section className="px-4 relative overflow-hidden bg-secondary py-[100px]">
+      <section className="section-pad relative overflow-hidden bg-secondary">
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-dela mb-6 uppercase text-primary">
+            <h2 className="type-section mb-6 text-primary">
               DON'T SEE YOUR <WavyUnderline>ROLE?</WavyUnderline>
             </h2>
 
             <p
-              className="text-lg mb-8 font-bricolage"
-              style={{ color: "rgba(248, 255, 232, 0.7)" }}
+              className="type-body mb-8"
+              style={{ color: "rgba(248, 255, 232, 0.85)" }}
             >
               We&apos;re always happy to meet good people. Send us your CV, a few
               pieces of work and a short note on what you&apos;d like to do here.

@@ -10,12 +10,15 @@ import { ServiceSectionHeading } from "./ServiceSectionHeading";
 interface ServiceFaqSectionProps {
   faqs: FaqEntry[];
   heading?: string;
+  /** Background green, so it differs from the section above. */
+  className?: string;
 }
 
 /** Answers stay in the HTML so search engines and AI tools can read them. */
 export function ServiceFaqSection({
   faqs,
   heading = "Here\u2019s what people want to know",
+  className = "bg-background",
 }: ServiceFaqSectionProps) {
   const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set([0]));
 
@@ -31,17 +34,17 @@ export function ServiceFaqSection({
   return (
     <section
       id="service-faqs"
-      className="relative z-10 scroll-mt-20 bg-background px-4 py-16 md:py-28"
+      className={`section-pad relative z-10 scroll-mt-20 ${className}`}
     >
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <h2 className="text-balance font-dela text-[1.7rem] uppercase leading-[1.12] text-primary sm:text-3xl md:text-4xl">
+            <h2 className="type-feature text-primary">
               {heading}
             </h2>
             <Link
               href="/contact"
-              className="group mt-6 inline-flex flex-wrap items-center gap-x-2 font-bricolage text-base text-foreground/80"
+              className="type-body-sm group mt-6 inline-flex flex-wrap items-center gap-x-2 text-foreground/85"
             >
               Still have questions?
               <span className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 group-hover:underline">
@@ -64,7 +67,7 @@ export function ServiceFaqSection({
                     aria-expanded={isOpen}
                     aria-controls={`service-faq-${idx}`}
                     onClick={() => toggle(idx)}
-                    className={`group flex w-full items-start justify-between gap-6 rounded-sm py-6 text-left font-bricolage text-lg font-semibold leading-snug outline-none transition-colors duration-300 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary md:text-xl ${
+                    className={`group flex w-full items-start justify-between gap-6 rounded-sm py-6 text-left type-lead font-semibold leading-snug outline-none transition-colors duration-300 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary ${
                       isOpen ? "text-primary" : "text-foreground"
                     }`}
                   >
@@ -86,7 +89,7 @@ export function ServiceFaqSection({
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[65ch] pb-7 font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
+                    <p className="type-body max-w-[65ch] pb-7 text-foreground/85">
                       <RichText text={faq.answer} />
                     </p>
                   </div>

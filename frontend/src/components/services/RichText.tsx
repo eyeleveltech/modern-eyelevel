@@ -2,14 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 const LINK_PATTERN = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-const LINK_CLASS = {
-  dark: "font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary/80",
-  light:
-    "font-semibold text-forest-deep underline underline-offset-4 transition-colors hover:text-forest-deep/70",
-} as const;
-
-/** Background the text sits on: dark green, or a cream/lime panel. */
-export type RichTextTone = keyof typeof LINK_CLASS;
+const LINK_CLASS =
+  "font-medium text-primary underline underline-offset-4 transition-colors hover:text-primary/80";
 
 /** Removes `[label](href)` markup, for places that need plain text (JSON-LD). */
 export function stripLinks(text: string): string {
@@ -17,14 +11,7 @@ export function stripLinks(text: string): string {
 }
 
 /** Renders copy that may contain `[label](href)` links. */
-export function RichText({
-  text,
-  tone = "dark",
-}: {
-  text: string;
-  tone?: RichTextTone;
-}) {
-  const linkClass = LINK_CLASS[tone];
+export function RichText({ text }: { text: string }) {
   const nodes: ReactNode[] = [];
   let cursor = 0;
 
@@ -35,7 +22,7 @@ export function RichText({
 
     nodes.push(
       href.startsWith("/") || href.startsWith("#") ? (
-        <Link key={start} href={href} className={linkClass}>
+        <Link key={start} href={href} className={LINK_CLASS}>
           {label}
         </Link>
       ) : (
@@ -44,7 +31,7 @@ export function RichText({
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className={linkClass}
+          className={LINK_CLASS}
         >
           {label}
         </a>

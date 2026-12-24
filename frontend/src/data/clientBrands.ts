@@ -7,6 +7,8 @@ export interface ClientBrand {
   name: string;
   /** Left out when we don't have the logo file yet; the name is shown instead. */
   logo?: string;
+  /** A badge with lettering inside, which needs its shading kept on green. */
+  isBadge?: boolean;
 }
 
 export const clientBrands = {
@@ -14,8 +16,15 @@ export const clientBrands = {
   herWill: { name: "Her Will" },
   vertx: { name: "VERTX" },
   pickabuuu: { name: "Pickabuuu" },
-  tnpa: { name: "Tamil Nadu Pickleball Association", logo: tnpaLogo },
-  tnppl: { name: "TNPPL", logo: tnpplLogo },
+  voso: { name: "VOSO Sports" },
+  dinamalar: { name: "Dinamalar" },
+  cavins: { name: "Cavin’s" },
+  tnpa: {
+    name: "Tamil Nadu Pickleball Association",
+    logo: tnpaLogo,
+    isBadge: true,
+  },
+  tnppl: { name: "TNPPL", logo: tnpplLogo, isBadge: true },
   daOne: { name: "Da One Sports", logo: daOneLogo },
   vilaasa: { name: "Vilaasa Estates", logo: vilaasaLogo },
 } satisfies Record<string, ClientBrand>;

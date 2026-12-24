@@ -8,7 +8,7 @@ import WavyUnderline from "@/components/shared/WavyUnderline";
 
 const ServicesCTA = () => {
   return (
-    <section className="px-4 relative overflow-hidden bg-[#1a2f28] py-[100px]">
+    <section className="section-pad relative overflow-hidden bg-[#1a2f28]">
       <div className="max-w-4xl mx-auto relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -16,20 +16,20 @@ const ServicesCTA = () => {
           viewport={{ once: true }}
           className="text-center"
         >
-          <h2 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-dela mb-6 uppercase text-primary">
+          <h2 className="type-section mb-6 text-primary">
             What shapes <WavyUnderline>the price?</WavyUnderline>
           </h2>
 
           <p
-            className="text-base md:text-lg max-w-3xl mx-auto mb-6 font-bricolage"
-            style={{ color: "rgba(248, 255, 232, 0.7)" }}
+            className="type-body max-w-3xl mx-auto mb-6"
+            style={{ color: "rgba(248, 255, 232, 0.85)" }}
           >
             Every quote is built from what you need. The main things that change it are the number of services, how many channels or platforms, how much content each month, whether there&rsquo;s a build (a site, an app, an agent), and how many markets you sell in. We don&rsquo;t publish packages. Tell us what you need and we&rsquo;ll share the quote and schedule after a quick call.
           </p>
 
           <p
-            className="text-base md:text-lg max-w-3xl mx-auto mb-10 font-bricolage"
-            style={{ color: "rgba(248, 255, 232, 0.7)" }}
+            className="type-body max-w-3xl mx-auto mb-10"
+            style={{ color: "rgba(248, 255, 232, 0.85)" }}
           >
             If you&rsquo;re unsure where to start, book a call. We&rsquo;ll tell you what we&rsquo;d focus on first.
           </p>

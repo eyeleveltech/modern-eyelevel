@@ -5,7 +5,7 @@ import {
   CheckCircle2,
   ChevronDown,
 } from "lucide-react";
-import FAQSection from "@/components/sections/shared/FAQSection";
+import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { ServiceCampaignShell } from "@/components/services/ServiceCampaignShell";
 import { ServiceFinalCTA } from "@/components/services/ServiceFinalCTA";
 import { ServiceLeadForm } from "@/components/services/ServiceLeadForm";
@@ -28,8 +28,7 @@ import type {
 import type { ServiceFormConfig } from "@/types/serviceLanding";
 import { OpenTranscriptOnHash } from "./OpenTranscriptOnHash";
 
-const H2_CLASS =
-  "font-dela text-2xl uppercase leading-tight text-primary md:text-4xl lg:text-5xl";
+const H2_CLASS = "type-section text-primary";
 
 function VideoPlayer({
   video,
@@ -54,7 +53,7 @@ function VideoPlayer({
           <source src={video.src} type="video/mp4" />
         </video>
       </div>
-      <figcaption className="mt-4 text-center font-bricolage text-sm leading-relaxed text-foreground/70 md:text-base">
+      <figcaption className="type-body-sm mt-4 text-center text-foreground/85">
         {video.caption}
       </figcaption>
     </figure>
@@ -83,7 +82,7 @@ function DataTable({ table }: { table: CaseStudyTable }) {
   return (
     <div>
       {table.title && (
-        <h3 className="mb-5 font-dela text-lg uppercase text-foreground md:text-xl">
+        <h3 className="type-label mb-5 text-foreground">
           {table.title}
         </h3>
       )}
@@ -144,10 +143,10 @@ function DataTable({ table }: { table: CaseStudyTable }) {
 function TextBlock({ block }: { block: CaseStudyText }) {
   return (
     <div>
-      <h2 className="mb-5 font-dela text-2xl uppercase leading-tight text-primary sm:text-3xl md:text-4xl">
+      <h2 className="type-section mb-5 text-primary">
         {block.heading}
       </h2>
-      <div className="space-y-4 font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
+      <div className="type-body space-y-4 text-foreground/85">
         {block.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -230,14 +229,14 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
 
             <div className="mx-auto my-6 h-1 w-20 rounded-full bg-primary opacity-50" />
 
-            <p className="mx-auto max-w-3xl font-bricolage text-base leading-relaxed text-foreground/85 md:text-xl">
+            <p className="type-lead mx-auto max-w-3xl text-foreground/85">
               {study.summary}
             </p>
           </div>
         </section>
 
         {/* Full video */}
-        <section className="relative z-10 bg-background px-4 py-14 md:py-20">
+        <section className="relative z-10 bg-background section-pad">
           <div className="mx-auto max-w-5xl">
             <VideoPlayer video={study.fullVideo} />
             <p className="mt-3 text-center">
@@ -253,18 +252,18 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
 
         {/* At a glance */}
         <section className="relative z-10 bg-background px-4 pb-16 md:pb-[100px]">
-          <div className="mx-auto max-w-5xl rounded-[2rem] border-[3px] border-brand-black bg-card p-6 text-brand-black shadow-neo-md md:p-10">
-            <h2 className="mb-6 font-dela text-2xl uppercase leading-tight md:text-3xl">
+          <div className="mx-auto max-w-5xl rounded-[2rem] bg-forest-deep p-6 text-foreground md:p-10">
+            <h2 className="type-section mb-6 text-primary">
               At a glance
             </h2>
-            <dl className="divide-y divide-brand-black/15 font-bricolage">
+            <dl className="divide-y divide-white/15 font-bricolage">
               {study.glance.map((item) => (
                 <div
                   key={item.label}
                   className="grid gap-1 py-4 first:pt-0 last:pb-0 md:grid-cols-[220px_1fr] md:gap-6"
                 >
                   <dt className="font-semibold">{item.label}</dt>
-                  <dd className="leading-relaxed text-brand-black/80">
+                  <dd className="leading-relaxed text-foreground/80">
                     {item.href ? (
                       <a
                         href={item.href}
@@ -289,7 +288,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
         </section>
 
         {/* What the client needed */}
-        <section className="relative z-10 bg-forest-deep px-4 py-16 md:py-[100px]">
+        <section className="relative z-10 bg-forest-deep section-pad">
           <div
             className={
               study.challenge
@@ -303,7 +302,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
         </section>
 
         {/* What we did, with the short video alongside */}
-        <section className="relative z-10 bg-secondary px-4 py-16 md:py-[100px]">
+        <section className="relative z-10 bg-secondary section-pad">
           <div className="mx-auto max-w-6xl">
             <h2 className={`mb-10 text-center md:mb-14 ${H2_CLASS}`}>
               {study.work.heading}
@@ -325,11 +324,11 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
                       </span>
                       <div className="min-w-0 flex-1">
                         {step.title && (
-                          <h3 className="mb-2 font-dela text-lg uppercase leading-snug text-foreground">
+                          <h3 className="type-label-sm mb-2 text-foreground">
                             {step.title}
                           </h3>
                         )}
-                        <p className="font-bricolage text-base leading-relaxed text-foreground/80">
+                        <p className="type-body-sm text-foreground/85">
                           {step.description}
                         </p>
                         {step.image && <Picture image={step.image} />}
@@ -349,11 +348,11 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
 
         {/* Results: only where the client's own account backs the numbers */}
         {study.results && (
-          <section className="relative z-10 bg-forest-deep px-4 py-16 md:py-[100px]">
+          <section className="relative z-10 bg-forest-deep section-pad">
             <div className="mx-auto max-w-5xl">
               <div className="mb-10 text-center md:mb-12">
                 <h2 className={H2_CLASS}>Results</h2>
-                <p className="mx-auto mt-5 max-w-3xl font-bricolage text-base leading-relaxed text-foreground/80 md:text-lg">
+                <p className="type-body mx-auto mt-5 max-w-3xl text-foreground/85">
                   {study.results.intro}
                 </p>
               </div>
@@ -362,7 +361,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
                   <DataTable key={table.caption} table={table} />
                 ))}
               </div>
-              <div className="mt-8 space-y-4 font-bricolage text-sm leading-relaxed text-foreground/70 md:text-base">
+              <div className="type-body-sm mt-8 space-y-4 text-foreground/85">
                 {study.results.notes.map((note) => (
                   <p key={note}>{note}</p>
                 ))}
@@ -372,7 +371,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
         )}
 
         {study.outcome && (
-          <section className="relative z-10 bg-forest-deep px-4 py-16 md:py-[100px]">
+          <section className="relative z-10 bg-forest-deep section-pad">
             <div className="mx-auto max-w-4xl">
               <TextBlock block={study.outcome} />
             </div>
@@ -380,7 +379,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
         )}
 
         {/* Key takeaways */}
-        <section className="relative z-10 bg-background px-4 pt-16 pb-8 md:pt-[100px] md:pb-12">
+        <section className="relative z-10 bg-background section-pad">
           <div className="mx-auto max-w-6xl">
             <h2 className={`mb-10 text-center md:mb-14 ${H2_CLASS}`}>
               {renderHeadingWithUnderline("Key takeaways", "takeaways")}
@@ -395,7 +394,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
                     className="mt-1 h-5 w-5 shrink-0 text-primary"
                     aria-hidden="true"
                   />
-                  <p className="font-bricolage text-base leading-relaxed text-foreground/85">
+                  <p className="type-body-sm text-foreground/85">
                     {takeaway}
                   </p>
                 </li>
@@ -404,12 +403,12 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
           </div>
         </section>
 
-        <FAQSection faqs={study.faqs} bgClass="bg-background" />
+        <ServiceFaqSection faqs={study.faqs} className="bg-secondary" />
 
         {/* Services used */}
         <section className="relative z-10 border-t border-white/10 bg-forest-deep px-4 py-12">
           <div className="mx-auto max-w-6xl">
-            <h2 className="mb-6 text-center font-dela text-lg uppercase text-primary md:text-xl">
+            <h2 className="type-label mb-6 text-center text-primary">
               Services used
             </h2>
             <ul className="flex flex-wrap items-center justify-center gap-3">
@@ -435,30 +434,22 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
         </section>
 
         <ServiceFinalCTA
-          identity={{
-            slug: `case-study-${study.slug}`,
-            name: study.name,
-            category: study.eyebrow,
-            eyebrow: study.eyebrow,
-          }}
           finalCta={{
-            eyebrow: study.eyebrow,
             heading: study.cta.heading,
-            description: study.cta.line,
+            description: [study.cta.line],
           }}
-          formConfig={formConfig}
-          finalFormSlot={
-            <ServiceLeadForm
-              idPrefix="final"
-              serviceSlug={`case-study-${study.slug}`}
-              config={formConfig}
-              heading={study.cta.button}
-            />
-          }
-        />
+          leadSource={formConfig.leadSource}
+        >
+          <ServiceLeadForm
+            idPrefix="final"
+            serviceSlug={`case-study-${study.slug}`}
+            config={formConfig}
+            heading={study.cta.button}
+          />
+        </ServiceFinalCTA>
 
         {/* Transcript */}
-        <section className="relative z-10 bg-forest-deep px-4 py-14 md:py-20">
+        <section className="relative z-10 bg-forest-deep section-pad">
           <OpenTranscriptOnHash id="video-transcript" />
           <div className="mx-auto max-w-5xl">
             <details
@@ -466,7 +457,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
               className="group scroll-mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h2 className="font-dela text-xl uppercase text-primary md:text-2xl">
+                <h2 className="type-item text-primary">
                   Video transcript
                 </h2>
                 <ChevronDown
@@ -476,7 +467,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
               </summary>
               <div className="mt-6">
                 {study.transcript.note && (
-                  <p className="mb-5 font-bricolage text-base text-foreground/75">
+                  <p className="type-body-sm mb-5 text-foreground/85">
                     {study.transcript.note}
                   </p>
                 )}

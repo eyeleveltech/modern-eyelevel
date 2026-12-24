@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 
+/** Splits on normal spaces only, so a no-break space keeps two words together. */
 export function buildHeroHeadingWords(
   heading: string,
   underline?: string,
@@ -17,14 +18,14 @@ export function buildHeroHeadingWords(
       const after = trimmed.slice(idx + target.length).trim();
 
       const words: ReactNode[] = [];
-      if (before) words.push(...before.split(/\s+/));
+      if (before) words.push(...before.split(/[ \n]+/));
       words.push(<WavyUnderline key="hero-underline">{matched}</WavyUnderline>);
-      if (after) words.push(...after.split(/\s+/));
+      if (after) words.push(...after.split(/[ \n]+/));
       return words;
     }
   }
 
-  return trimmed.split(/\s+/);
+  return trimmed.split(/[ \n]+/);
 }
 
 export function renderHeadingWithUnderline(

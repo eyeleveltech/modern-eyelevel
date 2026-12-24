@@ -126,8 +126,8 @@ const needs: Array<{ need: string; advice: ReactNode }> = [
     need: "Our sales team can\u2019t keep up with enquiries.",
     advice: (
       <>
-        Use an <ServiceLink href="/services/ai-agent-development">AI agent</ServiceLink> to answer and
-        qualify leads, and a <ServiceLink href="/services/custom-software-development">CRM</ServiceLink> to track them.
+        Start with the <ServiceLink href="/services/agentic-ai#lead-generation-agent">lead generation agent</ServiceLink> and
+        the <ServiceLink href="/services/agentic-ai#ai-crm-agent">AI CRM agent</ServiceLink>.
       </>
     ),
   },
@@ -146,7 +146,7 @@ const HowItConnects = () => {
   const radius = 38;
 
   return (
-    <section className="px-4 sm:px-10 md:px-20 relative bg-forest-green text-left z-10 py-[100px] overflow-hidden">
+    <section className="section-pad relative bg-forest-green text-left z-10 overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[160px] pointer-events-none" />
 
@@ -166,19 +166,19 @@ const HowItConnects = () => {
           <div className="lg:col-span-7 flex flex-col justify-center items-start lg:items-start text-center lg:text-left">
 
             {/* Heading */}
-            <h2 className="font-dela text-3xl sm:text-4xl md:text-5xl lg:text-[52px] text-primary mb-6 uppercase tracking-tight leading-[1.1]">
+            <h2 className="type-section text-primary mb-6">
               Which service <WavyUnderline>do you need?</WavyUnderline>
             </h2>
             {/* Subtle Divider */}
             <div className="w-12 h-px bg-white/10 mb-8 mx-auto lg:mx-0" />
 
             {/* Body text */}
-            <p className="text-base sm:text-lg font-bricolage text-white/70 leading-relaxed mb-6 max-w-xl">
+            <p className="type-body text-foreground/85 mb-6 max-w-xl">
               Start with the business problem you need to solve.
             </p>
             <ul className="space-y-4 max-w-xl text-left">
               {needs.map(({ need, advice }) => (
-                <li key={need} className="text-base sm:text-lg font-bricolage text-white/70 leading-relaxed">
+                <li key={need} className="type-body text-foreground/85">
                   <strong className="text-white">&ldquo;{need}&rdquo;</strong> {advice}
                 </li>
               ))}

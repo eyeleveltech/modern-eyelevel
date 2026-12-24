@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
-import FAQSection from "@/components/sections/shared/FAQSection";
+import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
@@ -36,7 +36,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen overflow-hidden bg-secondary">
+    <div className="min-h-screen overflow-x-clip bg-secondary">
       <SiteEntitySchema />
       <JsonLd
         schema={[
@@ -58,8 +58,8 @@ export default function AboutPage() {
       <Numbers />
       <Location />
       <JoinUs />
-      <FAQSection faqs={faqs["About Us"]} bgClass="#1a2f28" />
-      <EnhancedFooter showCTA={false} mascotBgClass="bg-secondary" />
+      <ServiceFaqSection faqs={faqs["About Us"]} />
+      <EnhancedFooter showCTA={false} mascotBgClass="bg-background" />
     </div>
   );
 }

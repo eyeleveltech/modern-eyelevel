@@ -51,7 +51,7 @@ export default function NotFoundClient() {
 
           <p
             className="mb-6 text-lg font-bricolage"
-            style={{ color: "rgba(248, 255, 232, 0.7)" }}
+            style={{ color: "rgba(248, 255, 232, 0.85)" }}
           >
             It may have moved when we rebuilt the site. Try one of these:
           </p>
