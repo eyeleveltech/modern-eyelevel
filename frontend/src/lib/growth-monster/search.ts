@@ -23,7 +23,7 @@ function stem(w: string): string {
 }
 
 export function chunkPage(markdown: string): Chunk[] {
-  const [first = "", ...rest] = markdown.split("\n");
+  const [first = "", ...rest] = markdown.replace(/\r\n/g, "\n").split("\n"); // Windows copies use CRLF
   const page = first.replace(/^#\s*/, "").trim();
   const chunks: Chunk[] = [];
   let heading = page;
