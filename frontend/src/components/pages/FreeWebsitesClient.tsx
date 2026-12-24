@@ -14,9 +14,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
+import { captureAttribution } from "@/lib/attribution";
+import { submitPublicLead } from "@/lib/leadsApi";
 import logo from "@/assets/branding/eyelevel-logo-color-new.png";
 import {
-  APPLY_WEBHOOK_URL,
   DELIVERABLES,
   FAQS,
   HASHTAG,
@@ -42,6 +43,7 @@ type ApplyFormData = z.infer<typeof applySchema>;
 
 const FreeWebsites = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [loadedAt] = useState<number>(() => Date.now());
   const { toast } = useToast();
   const remaining = daysLeft();
 
@@ -53,28 +55,13 @@ const FreeWebsites = () => {
   } = useForm<ApplyFormData>({ resolver: zodResolver(applySchema) });
 
   const onSubmit = async (data: ApplyFormData) => {
-    // The webhook is filled in once the n8n workflow exists; until then, say so
-    // rather than posting into the void and reporting success.
-    if (!APPLY_WEBHOOK_URL) {
-      toast({
-        title: "Applications aren't open yet",
-        description: `Post with ${HASHTAG} and we'll pick it up.`,
-        variant: "destructive",
-      });
-      return;
-    }
-
     try {
-      const response = await fetch(APPLY_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, campaign: "3-websites-free" }),
+      await submitPublicLead({
+        sourceType: "CAMPAIGN_FREE_WEBSITES",
+        ...data,
+        ...captureAttribution(),
+        formLoadedAt: loadedAt,
       });
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok || (result && result.ok === false)) {
-        throw new Error(result?.message || "Failed to submit");
-      }
 
       setSubmitted(true);
       toast({

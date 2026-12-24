@@ -24,6 +24,7 @@ import {
   type ServiceLeadPayload,
 } from "@/lib/leadValidation";
 import { trackServiceLeadGenerated } from "@/lib/tracking";
+import { submitPublicLead } from "@/lib/leadsApi";
 import type { ServiceFormConfig, ServiceFormField } from "@/types/serviceLanding";
 import { useCampaignMode } from "./ServiceCampaignShell";
 
@@ -248,26 +249,12 @@ export function ServiceLeadForm({
     };
 
     try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+      const result = await submitPublicLead({
+        sourceType: serviceSlug.startsWith("case-study-")
+          ? "CASE_STUDY"
+          : "SERVICE",
+        ...payload,
       });
-
-      const result = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        leadId?: string;
-        error?: string;
-      } | null;
-
-      if (!response.ok || !result?.ok) {
-        throw new Error(
-          result?.error ||
-            "Unable to submit your inquiry right now. Please try again.",
-        );
-      }
 
       hasSubmittedSuccessRef.current = true;
       trackServiceLeadGenerated({

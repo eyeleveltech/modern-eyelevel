@@ -27,6 +27,38 @@ enum ApplicationStatus {
   REJECTED
 }
 
+enum LeadSourceType {
+  CONTACT
+  SERVICE
+  CASE_STUDY
+  CHAT
+  CAMPAIGN_FREE_WEBSITES
+  CAMPAIGN_FREE_WEDDING_FILM
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  WON
+  LOST
+}
+
+enum BookingStatus {
+  PENDING_CONFIRMATION
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum WebhookStatus {
+  PENDING
+  SENT
+  FAILED
+  SKIPPED
+}
+
 model AdminUser {
   id                 String              @id @default(cuid())
   email              String              @unique
@@ -34,6 +66,8 @@ model AdminUser {
   name               String
   createdAt          DateTime            @default(now())
   recruitmentApiKeys RecruitmentApiKey[]
+  leadNotes          LeadNote[]
+  bookingNotes       BookingNote[]
 }
 
 model Author {
@@ -154,6 +188,11 @@ model Application {
   resumeSizeBytes      Int?
   status               ApplicationStatus @default(NEW)
   idempotencyKey       String?           @unique
+  webhookStatus        WebhookStatus     @default(SKIPPED)
+  webhookAttempts      Int               @default(0)
+  webhookLastError     String?           @db.Text
+  webhookLastAttemptAt DateTime?
+  webhookSentAt        DateTime?
   createdAt            DateTime          @default(now())
   updatedAt            DateTime          @updatedAt
 
@@ -163,6 +202,115 @@ model Application {
   @@index([updatedAt, id])
   @@index([email])
   @@index([phone])
+}
+
+model Lead {
+  id                   String         @id @default(cuid())
+  referenceCode        String         @unique
+  sourceType           LeadSourceType
+  leadSource           String?
+  serviceSlug          String?
+  campaignMode         Boolean        @default(false)
+  name                 String
+  email                String?
+  phone                String?
+  isWhatsApp           Boolean        @default(false)
+  company              String?
+  budgetRange          String?
+  service              String?
+  message              String?        @db.Text
+  details              Json?
+  utmSource            String?
+  utmMedium            String?
+  utmCampaign          String?
+  utmContent           String?
+  utmTerm              String?
+  gclid                String?
+  fbclid               String?
+  landingPageUrl       String?
+  status               LeadStatus     @default(NEW)
+  webhookStatus        WebhookStatus  @default(PENDING)
+  webhookAttempts      Int            @default(0)
+  webhookLastError     String?        @db.Text
+  webhookLastAttemptAt DateTime?
+  webhookSentAt        DateTime?
+  webhookPayload       Json?
+  idempotencyKey       String?        @unique
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  notes                LeadNote[]
+
+  @@index([sourceType, status])
+  @@index([status])
+  @@index([webhookStatus])
+  @@index([createdAt, id])
+  @@index([email])
+  @@index([phone])
+}
+
+model LeadNote {
+  id         String     @id @default(cuid())
+  leadId     String
+  lead       Lead       @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  authorId   String?
+  author     AdminUser? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorName String
+  body       String     @db.Text
+  createdAt  DateTime   @default(now())
+
+  @@index([leadId, createdAt])
+}
+
+model Booking {
+  id                   String        @id @default(cuid())
+  referenceCode        String        @unique
+  title                String
+  description          String        @db.Text
+  startTime            DateTime
+  endTime              DateTime
+  name                 String
+  email                String
+  phone                String
+  company              String?
+  goal                 String?       @db.Text
+  utmSource            String?
+  utmMedium            String?
+  utmCampaign          String?
+  utmContent           String?
+  utmTerm              String?
+  gclid                String?
+  fbclid               String?
+  landingPageUrl       String?
+  status               BookingStatus @default(PENDING_CONFIRMATION)
+  webhookStatus        WebhookStatus @default(PENDING)
+  webhookAttempts      Int           @default(0)
+  webhookLastError     String?       @db.Text
+  webhookLastAttemptAt DateTime?
+  webhookSentAt        DateTime?
+  webhookPayload       Json?
+  idempotencyKey       String?       @unique
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+  notes                BookingNote[]
+
+  @@index([startTime])
+  @@index([status])
+  @@index([webhookStatus])
+  @@index([createdAt, id])
+  @@index([email])
+}
+
+model BookingNote {
+  id         String     @id @default(cuid())
+  bookingId  String
+  booking    Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  authorId   String?
+  author     AdminUser? @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  authorName String
+  body       String     @db.Text
+  createdAt  DateTime   @default(now())
+
+  @@index([bookingId, createdAt])
 }
 
 model RecruitmentApiKey {

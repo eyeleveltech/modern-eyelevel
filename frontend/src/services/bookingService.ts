@@ -1,3 +1,5 @@
+import { submitPublicBooking, type BookingStatus } from "@/lib/leadsApi";
+
 export interface BookingMeetingData {
   title: string;
   description: string;
@@ -6,73 +8,40 @@ export interface BookingMeetingData {
   email: string;
   name: string;
   phone: string;
+  company?: string;
+  goal?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  utm_term?: string;
+  gclid?: string;
+  fbclid?: string;
+  landingPageUrl?: string;
 }
 
 export interface BookingResponse {
   success: boolean;
+  status?: BookingStatus;
+  referenceCode?: string;
   message: string;
 }
 
-const WEBHOOK_URL =
-  "https://automate.eyelevelstudio.in/webhook/30b0da17-4779-4557-878a-4ef85082c28c";
-
 /**
- * Sends a booking request to the n8n webhook.
- * @param data The booking parameters containing title, description, start/end times, and client details.
+ * Sends a booking request to the Express backend, which synchronously checks
+ * slot availability with n8n and saves the booking in PostgreSQL.
  */
 export async function bookCalendarMeeting(
   data: BookingMeetingData
 ): Promise<BookingResponse> {
   try {
-    const response = await fetch(WEBHOOK_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-
-    const contentType = response.headers.get("content-type");
-    let result: { success?: boolean; message?: string } | null = null;
-
-    if (contentType && contentType.includes("application/json")) {
-      result = await response.json();
-    } else {
-      const text = await response.text();
-      try {
-        result = JSON.parse(text);
-      } catch {
-        // Fallback for non-JSON responses
-        if (response.ok) {
-          return {
-            success: true,
-            message: text || "Booking confirmed",
-          };
-        }
-      }
-    }
-
-    if (!response.ok) {
-      return {
-        success: false,
-        message: result?.message || "Selected slot unavailable",
-      };
-    }
-
-    if (result && typeof result === "object") {
-      return {
-        success: result.success !== false,
-        message: result.message || "Booking confirmed",
-      };
-    }
-
-    return {
-      success: response.ok,
-      message: response.ok ? "Booking confirmed" : "Booking failed",
-    };
+    return await submitPublicBooking({ ...data });
   } catch (error: unknown) {
     console.error("Booking API Error:", error);
-    const message = error instanceof Error ? error.message : "An unexpected error occurred while booking. Please try again.";
+    const message =
+      error instanceof Error
+        ? error.message
+        : "An unexpected error occurred while booking. Please try again.";
     return {
       success: false,
       message,

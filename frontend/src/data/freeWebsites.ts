@@ -12,11 +12,10 @@ export const SOCIAL_HANDLE = "@EyeLevel";
 export const HASHTAG = "#3WebsitesFree";
 
 /**
- * Where the apply form posts. Create the n8n workflow, activate it, and paste
- * the production URL here — note it must be the `/webhook/` path, not
- * `/webhook-test/`, which only accepts data while the editor is listening.
+ * Submissions are sent to the Express backend (`POST /api/leads`), which saves
+ * them to PostgreSQL and forwards to `N8N_FREE_WEBSITES_WEBHOOK_URL`.
  */
-export const APPLY_WEBHOOK_URL = "https://automate.eyelevelstudio.in/webhook/3aeb3331-2651-441c-9f53-fed96ad901a4";
+export const APPLY_WEBHOOK_URL = "";
 
 /** Days remaining, floored at 0 so a passed deadline never shows a negative. */
 export const daysLeft = (from: Date = new Date()): number => {

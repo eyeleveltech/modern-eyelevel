@@ -32,6 +32,18 @@ const envSchema = z.object({
   FRONTEND_URL: z.string().default("http://localhost:3000"),
   REVALIDATION_SECRET: z.string().optional().default(""),
   RECRUITMENT_ADMIN_EMAILS: z.string().optional().default(""),
+  INTERNAL_API_SECRET: z.string().optional().default(""),
+  // n8n hybrid webhook forwarding (server-side only; empty = SKIPPED)
+  N8N_BOOKING_WEBHOOK_URL: z.string().optional().default(""),
+  N8N_CONTACT_WEBHOOK_URL: z.string().optional().default(""),
+  N8N_SERVICE_LEAD_WEBHOOK_URL: z.string().optional().default(""),
+  N8N_SERVICE_LEAD_WEBHOOK_SECRET: z.string().optional().default(""),
+  N8N_CHAT_LEAD_WEBHOOK_URL: z.string().optional().default(""),
+  N8N_CHAT_LEAD_WEBHOOK_SECRET: z.string().optional().default(""),
+  N8N_FREE_WEBSITES_WEBHOOK_URL: z.string().optional().default(""),
+  N8N_FREE_WEDDING_FILM_WEBHOOK_URL: z.string().optional().default(""),
+  N8N_JOB_APPLY_WEBHOOK_URL: z.string().optional().default(""),
+  N8N_WEBHOOK_TIMEOUT_MS: z.coerce.number().int().positive().default(10_000),
 });
 
 export const env = envSchema.parse(process.env);

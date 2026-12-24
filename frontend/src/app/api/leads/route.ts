@@ -85,63 +85,56 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const webhookUrl = process.env.SERVICE_LEAD_WEBHOOK_URL?.trim();
-  if (!webhookUrl) {
-    return NextResponse.json(
-      {
-        ok: false,
-        configured: false,
-        error: "Lead submission destination is pending confirmation.",
-      },
-      { status: 503 },
-    );
-  }
-
+  const backendBase = (
+    process.env.BACKEND_API_URL ||
+    process.env.INTERNAL_API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    "http://localhost:4000/api"
+  ).replace(/\/$/, "");
+  const internalSecret = process.env.INTERNAL_API_SECRET?.trim();
   const leadId = data.eventId || randomUUID();
-  const webhookSecret = process.env.SERVICE_LEAD_WEBHOOK_SECRET?.trim();
-
-  const forwardPayload = {
-    leadId,
-    submittedAt: new Date().toISOString(),
-    name: data.name,
-    phone: data.phone,
-    email: data.email,
-    company: data.company || null,
-    details: data.details.filter((detail) => detail.value),
-    message: data.message || null,
-    serviceSlug: data.serviceSlug,
-    leadSource: data.leadSource,
-    campaignMode: data.campaignMode,
-    attribution: {
-      utm_source: data.utm_source,
-      utm_medium: data.utm_medium,
-      utm_campaign: data.utm_campaign,
-      utm_content: data.utm_content,
-      utm_term: data.utm_term,
-      gclid: data.gclid,
-      fbclid: data.fbclid,
-      landingPageUrl: data.landingPageUrl,
-    },
-  };
+  const sourceType = data.serviceSlug.startsWith("case-study-")
+    ? "CASE_STUDY"
+    : "SERVICE";
 
   try {
-    const upstream = await fetch(webhookUrl, {
+    const upstream = await fetch(`${backendBase}/leads`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(webhookSecret ? { "x-lead-secret": webhookSecret } : {}),
+        ...(internalSecret ? { "x-internal-secret": internalSecret } : {}),
       },
-      body: JSON.stringify(forwardPayload),
+      body: JSON.stringify({
+        sourceType,
+        ...data,
+        eventId: leadId,
+      }),
     });
 
-    if (!upstream.ok) {
+    const result = (await upstream.json().catch(() => null)) as {
+      ok?: boolean;
+      leadId?: string;
+      referenceCode?: string;
+      error?: string;
+    } | null;
+
+    if (!upstream.ok || !result?.ok) {
       return NextResponse.json(
-        { ok: false, error: "Unable to record your inquiry right now. Please try again." },
-        { status: 502 },
+        {
+          ok: false,
+          error:
+            result?.error ||
+            "Unable to record your inquiry right now. Please try again.",
+        },
+        { status: upstream.status >= 400 && upstream.status < 500 ? upstream.status : 502 },
       );
     }
 
-    return NextResponse.json({ ok: true, leadId });
+    return NextResponse.json({
+      ok: true,
+      leadId: result.leadId || leadId,
+      referenceCode: result.referenceCode,
+    });
   } catch {
     return NextResponse.json(
       { ok: false, error: "Unable to reach our lead service right now. Please try again." },

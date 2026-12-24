@@ -5,8 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Briefcase,
+  CalendarClock,
   FileText,
   FolderOpen,
+  Inbox,
   KeyRound,
   LayoutDashboard,
   LogOut,
@@ -24,6 +26,11 @@ const BLOG_NAV_ITEMS = [
   { href: "/admin/posts/new", label: "New Post", icon: PenSquare, exact: true },
   { href: "/admin/categories", label: "Categories", icon: FolderOpen, exact: false },
   { href: "/admin/subscribers", label: "Subscribers", icon: Mail, exact: false },
+];
+
+const LEADS_NAV_ITEMS = [
+  { href: "/admin/leads", label: "Leads", icon: Inbox, exact: false },
+  { href: "/admin/bookings", label: "Bookings", icon: CalendarClock, exact: false },
 ];
 
 const CAREERS_NAV_ITEMS = [
@@ -127,6 +134,33 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 Blog
               </p>
               {BLOG_NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const isActive = item.exact
+                  ? pathname === item.href
+                  : pathname.startsWith(item.href);
+
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-[#E2FEA5] text-[#173229]"
+                        : "text-[#F8FFE8]/80 hover:bg-[#253e35] hover:text-[#F8FFE8]"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </div>
+
+            <div className="space-y-1">
+              <p className="px-3.5 text-[11px] font-semibold uppercase tracking-wider text-[#F8FFE8]/40">
+                Leads &amp; Bookings
+              </p>
+              {LEADS_NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isActive = item.exact
                   ? pathname === item.href

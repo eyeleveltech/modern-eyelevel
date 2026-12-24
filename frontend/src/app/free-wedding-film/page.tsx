@@ -1,26 +1,12 @@
 import type { Metadata } from "next";
-import FreeWeddingFilmClient from "@/components/pages/FreeWeddingFilmClient";
-import { JsonLd } from "@/components/utils/JsonLd";
-import { buildMetadata } from "@/lib/seo";
+import { notFound } from "next/navigation";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Apply — Free AI Wedding Film | EyeLevel Growth Studio",
-  description:
-    "EyeLevel is picking a few couples for our first AI-generated wedding films. Free, real story, real photos, one cinematic film.",
-  canonical: "https://theeyelevelstudio.com/free-wedding-film",
-  url: "https://theeyelevelstudio.com/free-wedding-film",
-  noindex: true,
-});
+export const metadata: Metadata = {
+  title: "Campaign Ended | EyeLevel Growth Studio",
+  robots: { index: false, follow: false },
+};
 
+// Campaign disabled — returns 404 while preserving source files for reference.
 export default function FreeWeddingFilmPage() {
-  return (
-    <>
-      <JsonLd
-        url="https://theeyelevelstudio.com/free-wedding-film"
-        title="Apply — Free AI Wedding Film | EyeLevel Growth Studio"
-        description="EyeLevel is picking a few couples for our first AI-generated wedding films. Free, real story, real photos, one cinematic film."
-      />
-      <FreeWeddingFilmClient />
-    </>
-  );
+  notFound();
 }
