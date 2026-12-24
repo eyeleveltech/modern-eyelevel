@@ -28,6 +28,7 @@ frontend/next-env.d.ts
 
 # Local private applicant resumes (never commit)
 backend/storage/resumes/
+frontend/storage/growth-monster/
 
 # Env files
 .env*

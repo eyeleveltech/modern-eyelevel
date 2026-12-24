@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@anthropic-ai/sdk"],
+  outputFileTracingIncludes: { "/api/chat": ["./content/growth-monster/**"] },
   images: {
     unoptimized: true,
     disableStaticImages: true,

@@ -1,0 +1,157 @@
+import Anthropic from "@anthropic-ai/sdk";
+import { randomUUID } from "node:crypto";
+import { setTimeout as delay } from "node:timers/promises";
+import { z } from "zod";
+import { SYSTEM_PROMPT } from "./prompt.ts";
+import { siteIndex } from "./search.ts";
+import { leadSchema, saveLead, saveUnanswered } from "./store.ts";
+
+type Message = Anthropic.Beta.Messages.BetaMessageParam;
+export type Session = { id: string; messages: Message[]; turns: number; busy: boolean; seen: number };
+
+const IDLE_MS = 2 * 3_600_000;
+const MAX_SESSIONS = 2000;
+const MAX_TOOL_ROUNDS = 5;
+export const MAX_TURNS = 40;
+
+// Chats live in memory only: they end after two idle hours or when the app restarts.
+const sessions = new Map<string, Session>();
+
+export function getSession(id: string | undefined): Session {
+  const now = Date.now();
+  for (const [key, s] of sessions) if (!s.busy && now - s.seen > IDLE_MS) sessions.delete(key);
+  const found = id ? sessions.get(id) : undefined;
+  if (found) {
+    found.seen = now;
+    return found;
+  }
+  if (sessions.size >= MAX_SESSIONS) sessions.delete(sessions.keys().next().value!);
+  const created: Session = { id: randomUUID(), messages: [], turns: 0, busy: false, seen: now };
+  sessions.set(created.id, created);
+  return created;
+}
+
+const text = (description: string) => ({ type: "string" as const, description });
+
+const TOOLS: Anthropic.Beta.Messages.BetaTool[] = [
+  {
+    name: "search_site",
+    description: "Search EyeLevel's approved website content: services, process, FAQs, about, contact, careers and case studies.",
+    input_schema: { type: "object", properties: { query: text("What to look for, in English") }, required: ["query"] },
+  },
+  {
+    name: "save_lead",
+    description: "Save a visitor's contact details for the EyeLevel team. Call it once, after the visitor has confirmed the details. Needs a name, what they need, and a phone number or an email.",
+    input_schema: {
+      type: "object",
+      properties: {
+        name: text("Visitor's name"),
+        phone: text("Phone or WhatsApp number, as typed"),
+        email: text("Email address"),
+        company: text("Company or brand"),
+        service: text("EyeLevel service they are interested in"),
+        need: text("One sentence on what they want to fix, build or grow"),
+      },
+      required: ["name", "need"],
+    },
+  },
+  {
+    name: "note_unanswered",
+    description: "Note a question about EyeLevel that the website content does not answer, so the team can add it.",
+    input_schema: { type: "object", properties: { question: text("The question, in English, without personal details") }, required: ["question"] },
+  },
+];
+
+const querySchema = z.object({ query: z.string().trim().min(1).max(300) });
+const questionSchema = z.object({ question: z.string().trim().min(1).max(500) });
+
+export async function runTool(name: string, input: unknown): Promise<{ content: string; is_error?: boolean }> {
+  try {
+    if (name === "search_site") {
+      const hits = siteIndex().search(querySchema.parse(input).query);
+      if (!hits.length) return { content: "No match in the website content." };
+      return { content: hits.map((h) => `<result page="${h.page}" section="${h.heading}">\n${h.text}\n</result>`).join("\n") };
+    }
+    if (name === "save_lead") {
+      await saveLead(leadSchema.parse(input));
+      return { content: "Saved." };
+    }
+    if (name === "note_unanswered") {
+      await saveUnanswered(questionSchema.parse(input).question);
+      return { content: "Noted." };
+    }
+    return { content: `There is no tool called ${name}.`, is_error: true };
+  } catch (err) {
+    if (err instanceof z.ZodError) return { content: err.issues.map((i) => i.message).join(" "), is_error: true };
+    console.error(`Tool ${name} failed:`, err);
+    return { content: "That did not work because of a server problem.", is_error: true };
+  }
+}
+
+let client: Anthropic | undefined;
+
+/** Answers one visitor message and passes the reply on as it is written. */
+export async function answer(session: Session, userText: string, onText: (t: string) => void, signal: AbortSignal) {
+  if (process.env.NODE_ENV === "development" && process.env.CHAT_MOCK === "1") {
+    onText("Local test reply. ");
+    await delay(250, undefined, { signal });
+    const asksForPrice = /price|cost|charge|evlo/i.test(userText);
+    onText(asksForPrice ? "Pricing depends on the scope. " : "The Growth Monster chat is working. ");
+    onText("Book a call at https://theeyelevelstudio.com/booking");
+    session.turns += 1;
+    return;
+  }
+
+  client ??= new Anthropic({ timeout: 60_000 });
+  const model = process.env.CHAT_MODEL || "claude-haiku-5-5";
+  const start = session.messages.length;
+  let wroteBefore = false;
+  session.messages.push({ role: "user", content: userText });
+  try {
+    for (let round = 0; round < MAX_TOOL_ROUNDS; round++) {
+      let wrote = false;
+      const stream = client.beta.messages.stream(
+        {
+          model,
+          max_tokens: 4000,
+          output_config: { effort: "low" },
+          system: SYSTEM_PROMPT,
+          tools: TOOLS,
+          messages: session.messages,
+          cache_control: { type: "ephemeral" },
+          ...(model !== "claude-haiku-5-5" && {
+            betas: ["server-side-fallback-2026-07-01"],
+            fallbacks: "default",
+          }),
+        },
+        { signal },
+      );
+      for await (const event of stream) {
+        if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+          onText(!wrote && wroteBefore ? "\n\n" + event.delta.text : event.delta.text);
+          wrote = true;
+        }
+      }
+      wroteBefore ||= wrote;
+      const message = await stream.finalMessage();
+      if (message.stop_reason === "refusal") throw new Error("The model declined to answer.");
+      session.messages.push({ role: "assistant", content: message.content });
+      if (message.stop_reason !== "tool_use") {
+        // A cut-off reply can hold a half-written tool call, which can't stay in the history.
+        if (message.content.some((b) => b.type === "tool_use")) throw new Error(`Stopped early: ${message.stop_reason}`);
+        session.turns += 1;
+        return;
+      }
+      const results: Anthropic.Beta.Messages.BetaToolResultBlockParam[] = [];
+      for (const block of message.content) {
+        if (block.type !== "tool_use") continue;
+        results.push({ type: "tool_result", tool_use_id: block.id, ...(await runTool(block.name, block.input)) });
+      }
+      session.messages.push({ role: "user", content: results });
+    }
+    throw new Error("Too many tool rounds.");
+  } catch (err) {
+    session.messages.length = start; // forget the failed turn, so the next message starts clean
+    throw err;
+  }
+}
