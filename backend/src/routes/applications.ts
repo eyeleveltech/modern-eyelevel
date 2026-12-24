@@ -1,7 +1,8 @@
 import { Router } from "express";
-import { JobStatus, Prisma } from "@prisma/client";
+import { JobStatus, Prisma, WebhookStatus } from "@prisma/client";
 import crypto from "node:crypto";
 import multer from "multer";
+import { env } from "../config/env.js";
 import { prisma } from "../lib/prisma.js";
 import {
   applicationPayloadSchema,
@@ -17,6 +18,7 @@ import {
   uploadPrivateResume,
   validateResumeFile,
 } from "../lib/resumeStorage.js";
+import { dispatchApplicationWebhook } from "../lib/webhookDispatcher.js";
 
 const router = Router();
 
@@ -277,6 +279,9 @@ router.post(
           resumeMimeType: validatedResume?.mimeType ?? null,
           resumeSizeBytes: validatedResume?.sizeBytes ?? null,
           idempotencyKey,
+          webhookStatus: env.N8N_JOB_APPLY_WEBHOOK_URL.trim()
+            ? WebhookStatus.PENDING
+            : WebhookStatus.SKIPPED,
         },
         select: {
           id: true,
@@ -285,6 +290,31 @@ router.post(
           createdAt: true,
         },
       });
+
+      if (env.N8N_JOB_APPLY_WEBHOOK_URL.trim()) {
+        // Metadata only — never forward private resume files to third-party webhooks.
+        void dispatchApplicationWebhook(created.id, {
+          applicationId: created.id,
+          referenceCode: created.referenceCode,
+          jobId: resolvedJobId,
+          jobTitle: created.jobTitleSnapshot,
+          isGeneralApplication,
+          firstName: d.firstName,
+          lastName: d.lastName,
+          email: d.email,
+          phone: d.phone,
+          isFresher: d.isFresher,
+          currentJobTitle: d.currentJobTitle,
+          currentSalary: d.currentSalary,
+          expectedSalary: d.expectedSalary,
+          noticePeriod: d.noticePeriod,
+          linkedIn: d.linkedIn,
+          hasResume: Boolean(uploadedObjectKey),
+          submittedAt: created.createdAt.toISOString(),
+        }).catch((err) => {
+          console.error("[applications] optional n8n dispatch failed:", err);
+        });
+      }
 
       res.status(201).json({
         ok: true,

@@ -36,7 +36,6 @@ const staticRoutes = [
   "/contact",
   "/booking",
   "/apply",
-  "/3-websites-free",
   "/privacy-policy",
   "/terms",
 ];

@@ -22,6 +22,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { bookCalendarMeeting } from "@/services/bookingService";
+import { captureAttribution } from "@/lib/attribution";
 import { sanitizePhoneInput, validatePhoneNumber } from "@/lib/phoneValidation";
 
 // Configuration
@@ -199,14 +200,21 @@ export default function CustomCalendarBooking() {
         name: formData.name.trim(),
         email: formData.email.trim(),
         phone: formData.phone.trim(),
+        company: formData.company.trim(),
+        goal: formData.goal.trim(),
+        ...captureAttribution(),
       };
 
       const response = await bookCalendarMeeting(payload);
 
       if (response.success) {
         toast({
-          title: "Booking Confirmed",
-          description: response.message || "Your appointment has been booked successfully.",
+          title:
+            response.status === "PENDING_CONFIRMATION"
+              ? "Call Request Saved"
+              : "Booking Confirmed",
+          description:
+            response.message || "Your appointment has been booked successfully.",
         });
 
         // Clear the form

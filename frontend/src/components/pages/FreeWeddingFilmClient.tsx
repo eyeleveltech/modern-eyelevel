@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import heroImg from "@/assets/content/free-wedding-film/hero.webp";
 import eyelevelLogo from "@/assets/branding/eyelevel-logo-color-new.png";
+import { captureAttribution } from "@/lib/attribution";
+import { submitPublicLead } from "@/lib/leadsApi";
 import s from "./FreeWeddingFilm.module.css";
 
 /*
@@ -14,15 +16,12 @@ import s from "./FreeWeddingFilm.module.css";
  * done manually per step with the browser's own reportValidity, so the form
  * carries noValidate and the hidden steps never block submission.
  *
- * Submission posts JSON to n8n, matching the site's other forms. Set
- * APPLY_WEBHOOK_URL to the PRODUCTION /webhook/ URL (not /webhook-test/) and
- * set Allowed Origins (CORS) on the n8n Webhook node to
- * https://theeyelevelstudio.com, or the browser blocks the cross-origin call.
+ * Submission posts JSON to the Express backend (`POST /api/leads`), which saves
+ * it to PostgreSQL and forwards to `N8N_FREE_WEDDING_FILM_WEBHOOK_URL`.
  *
  * The page is intentionally kept out of the sitemap and marked noindex — it is
  * reachable only by people who are sent the link.
  */
-const APPLY_WEBHOOK_URL = "https://automate.eyelevelstudio.in/webhook/free-shoots";
 
 const STEPS = [
   { title: "About you", sub: "Tell us who you are" },
@@ -51,6 +50,7 @@ const FreeWeddingFilm = () => {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [lockShake, setLockShake] = useState(false);
+  const [loadedAt] = useState<number>(() => Date.now());
 
   const formRef = useRef<HTMLFormElement>(null);
   const wizardRef = useRef<HTMLDivElement>(null);
@@ -115,21 +115,12 @@ const FreeWeddingFilm = () => {
     payload.campaign = "ai-wedding-film";
 
     try {
-      if (APPLY_WEBHOOK_URL) {
-        const res = await fetch(APPLY_WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-        const result = await res.json().catch(() => null);
-        if (!res.ok || (result && result.ok === false)) {
-          throw new Error(result?.message || "Failed to submit");
-        }
-      } else {
-        // No endpoint wired yet — don't pretend to send, but let the couple
-        // reach the success state so the page is testable.
-        console.warn("APPLY_WEBHOOK_URL not set. Submission was not sent.");
-      }
+      await submitPublicLead({
+        sourceType: "CAMPAIGN_FREE_WEDDING_FILM",
+        details: payload,
+        ...captureAttribution(),
+        formLoadedAt: loadedAt,
+      });
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {

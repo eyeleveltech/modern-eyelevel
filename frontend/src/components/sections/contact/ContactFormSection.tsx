@@ -14,6 +14,8 @@ import { useToast } from "@/hooks/use-toast";
 import { ArrowRight, CheckCircle, Calendar, Mail, Send, ShieldCheck } from "lucide-react";
 import WavyUnderline from "@/components/shared/WavyUnderline";
 import { sanitizePhoneInput, validatePhoneNumber } from "@/lib/phoneValidation";
+import { captureAttribution } from "@/lib/attribution";
+import { submitPublicLead } from "@/lib/leadsApi";
 
 const SERVICE_OPTIONS = [
   "Ads",
@@ -71,11 +73,10 @@ const contactSchema = z.object({
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
-const CONTACT_FORM_WEBHOOK_URL =
-  "https://automate.eyelevelstudio.in/webhook/contact-form";
 
 const ContactFormSection = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [loadedAt] = useState<number>(() => Date.now());
   const { toast } = useToast();
 
   const {
@@ -90,18 +91,12 @@ const ContactFormSection = () => {
 
   const onSubmit = async (data: ContactFormData) => {
     try {
-      const response = await fetch(CONTACT_FORM_WEBHOOK_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
+      await submitPublicLead({
+        sourceType: "CONTACT",
+        ...data,
+        ...captureAttribution(),
+        formLoadedAt: loadedAt,
       });
-      const result = await response.json().catch(() => null);
-
-      if (!response.ok || (result && result.ok === false)) {
-        throw new Error(result?.message || "Failed to send message");
-      }
 
       setIsSubmitted(true);
       toast({

@@ -6,11 +6,14 @@ import helmet from "helmet";
 import multer from "multer";
 import { env } from "./config/env.js";
 import adminRoutes from "./routes/admin.js";
+import adminLeadsRoutes from "./routes/adminLeads.js";
 import adminRecruitmentRoutes from "./routes/adminRecruitment.js";
 import applicationsRoutes from "./routes/applications.js";
 import authRoutes from "./routes/auth.js";
+import bookingsRoutes from "./routes/bookings.js";
 import categoriesRoutes from "./routes/categories.js";
 import jobsRoutes from "./routes/jobs.js";
+import leadsRoutes from "./routes/leads.js";
 import newsletterRoutes from "./routes/newsletter.js";
 import postsRoutes from "./routes/posts.js";
 import recruitmentV1Routes from "./routes/recruitmentV1.js";
@@ -35,10 +38,13 @@ app.use("/api/auth", authRoutes);
 app.use("/api/posts", postsRoutes);
 app.use("/api/categories", categoriesRoutes);
 app.use("/api/newsletter", newsletterRoutes);
+app.use("/api/leads", leadsRoutes);
+app.use("/api/bookings", bookingsRoutes);
 app.use("/api/jobs", jobsRoutes);
 app.use("/api/applications", applicationsRoutes);
 app.use("/api/v1/applications", recruitmentV1Routes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/admin", adminLeadsRoutes);
 app.use("/api/admin", adminRecruitmentRoutes);
 
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {

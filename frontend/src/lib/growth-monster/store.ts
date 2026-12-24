@@ -26,21 +26,36 @@ async function append(file: string, record: object) {
 }
 
 export async function saveLead(lead: Lead) {
-  await append("leads.jsonl", lead);
-  const url = process.env.LEAD_WEBHOOK_URL;
-  if (!url) return;
-  // The lead is already on disk, so a failed webhook is logged and doesn't bother the visitor.
+  const backendBase = (
+    process.env.BACKEND_API_URL ||
+    process.env.INTERNAL_API_URL ||
+    process.env.NEXT_PUBLIC_API_URL ||
+    "http://localhost:4000/api"
+  ).replace(/\/$/, "");
+  const internalSecret = process.env.INTERNAL_API_SECRET?.trim();
+
+  // Save to the backend PostgreSQL DB (which also forwards to n8n in the background).
+  // Fall back to local leads.jsonl only if the backend is unreachable.
   try {
-    const res = await fetch(url, {
+    const res = await fetch(`${backendBase}/leads`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ secret: process.env.LEAD_WEBHOOK_SECRET ?? "", ...lead }),
+      headers: {
+        "Content-Type": "application/json",
+        ...(internalSecret ? { "x-internal-secret": internalSecret } : {}),
+      },
+      body: JSON.stringify({
+        sourceType: "CHAT",
+        ...lead,
+      }),
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok) console.error(`Lead webhook answered ${res.status}. The lead is in leads.jsonl.`);
+    if (res.ok) return;
+    console.error(`Backend lead API answered ${res.status}. Saving fallback to leads.jsonl.`);
   } catch (err) {
-    console.error("Lead webhook failed. The lead is in leads.jsonl.", err instanceof Error ? err.message : err);
+    console.error("Backend lead API failed. Saving fallback to leads.jsonl.", err instanceof Error ? err.message : err);
   }
+
+  await append("leads.jsonl", lead);
 }
 
 export const saveUnanswered = (question: string) => append("unanswered.jsonl", { question });
