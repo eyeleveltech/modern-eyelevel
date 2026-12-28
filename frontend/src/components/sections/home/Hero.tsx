@@ -60,12 +60,8 @@ const Hero = () => {
         <Star18 className="h-full w-full" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl">
-        <div className="w-fit">
-          <GreenButton align="start">
-            Full-service AI-powered growth studio, Chennai
-          </GreenButton>
-        </div>
+      <div className="relative z-10 mx-auto w-full max-w-6xl text-center">
+        <GreenButton>Full-service AI-powered growth studio, Chennai</GreenButton>
         {/* Slides in with CSS and never starts hidden, so the text shows
             before the page's scripts have loaded. */}
         <h1
@@ -86,7 +82,7 @@ const Hero = () => {
                 loop={false}
                 onDOMLoaded={play}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-[84%] top-1/2 w-[118%] -translate-y-1/2"
+                className="pointer-events-none absolute left-full top-1/2 ml-2 w-[min(118%,calc(50vw_-_34%_-_1rem))] origin-left -translate-x-[8%] -translate-y-1/2 scale-[1.2] sm:scale-[1.3]"
               />
             ) : null}
           </span>{" "}
@@ -96,13 +92,13 @@ const Hero = () => {
         </h1>
 
         <div
-          className="hero-rise mt-10 flex flex-col items-start gap-8 md:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14"
+          className="hero-rise mt-10 flex flex-col items-center gap-8 md:mt-12"
         >
           <p className="max-w-[36ch] text-balance font-bricolage text-xl font-medium leading-snug text-foreground md:text-2xl lg:text-[1.75rem]">
             Not an agency you manage. Your extended marketing team. Built to
             grow you, not to bill you.
           </p>
-          <Button asChild size="lg" className="group shrink-0">
+          <Button asChild size="lg" className="group max-w-full shrink-0 whitespace-normal px-4 sm:px-8">
             <Link href="/booking">
               Book a free 30-min diagnostic
               <ArrowRight className="ml-2 h-5 w-5 motion-safe:transition-transform group-hover:translate-x-1" />

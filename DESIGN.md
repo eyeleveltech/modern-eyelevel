@@ -106,6 +106,7 @@ Use the class. Do not write your own `text-3xl md:text-5xl leading-…` on headi
 | Person photo | `PersonPanel`, `FounderPortrait` |
 | Mascot | `Mascot` |
 | Client logos on service pages | `components/services/ServiceClientStrip.tsx` |
+| Buttons to the free tools that suit a service | `ServiceFreeTools`, with the names in `src/data/freeTools.ts` |
 
 ## Not finished yet
 

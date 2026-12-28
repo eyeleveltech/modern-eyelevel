@@ -2,10 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { ServiceLinkGroup } from "@/types/serviceLanding";
 
-/**
- * Case studies, services and free tools to open next. The tools run on their
- * own small server, so they need a normal link instead of an in-app one.
- */
+/** Case studies and services to read next. */
 export function ServiceRelatedLinks({ groups }: { groups: ServiceLinkGroup[] }) {
   if (!groups.length) return null;
 
@@ -21,19 +18,16 @@ export function ServiceRelatedLinks({ groups }: { groups: ServiceLinkGroup[] }) 
             >
               <dt className="type-body-sm font-semibold">{group.label}</dt>
               <dd className="flex flex-wrap items-center gap-3">
-                {group.links.map((link) => {
-                  const LinkTag = link.href.startsWith("/tools/") ? "a" : Link;
-                  return (
-                    <LinkTag
-                      key={link.href}
-                      href={link.href}
-                      className="group inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white/5 px-5 py-2.5 font-bricolage text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-primary md:text-base"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowRight className="h-4 w-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1" />
-                    </LinkTag>
-                  );
-                })}
+                {group.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="group inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white/5 px-5 py-2.5 font-bricolage text-sm font-medium text-foreground transition-colors hover:border-primary/60 hover:bg-primary/10 hover:text-primary md:text-base"
+                  >
+                    <span>{link.label}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 motion-safe:transition-transform group-hover:translate-x-1" />
+                  </Link>
+                ))}
               </dd>
             </div>
           ))}

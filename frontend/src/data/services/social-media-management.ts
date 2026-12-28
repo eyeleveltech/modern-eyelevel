@@ -344,6 +344,7 @@ export const socialMediaManagementContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like help with our social media",
     ctaLabel: "Get a free audit",
   },
+  tools: ["social-media-calendar-maker", "reel-safe-zone-checker"],
   related: [
     {
       label: "Case study",
@@ -372,19 +373,6 @@ export const socialMediaManagementContent: ServicePageContent = {
         {
           label: "Performance marketing",
           href: "/services/performance-marketing",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "Social media calendar maker",
-          href: "/tools/social-media-calendar-maker/",
-        },
-        {
-          label: "Reel safe zone checker",
-          href: "/tools/reel-safe-zone-checker/",
         },
       ],
     },

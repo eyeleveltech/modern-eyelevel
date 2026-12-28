@@ -372,6 +372,7 @@ export const agenticAiContent: ServicePageContent = {
     ctaLabel: "Book a call",
     ctaHref: "/booking",
   },
+  tools: ["ai-readiness-check"],
   related: [
     {
       label: "Services",
@@ -404,15 +405,6 @@ export const agenticAiContent: ServicePageContent = {
         {
           label: "Da One Sports",
           href: "/case-studies/da-one-sports",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "AI readiness check",
-          href: "/tools/ai-readiness-check/",
         },
       ],
     },

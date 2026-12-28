@@ -322,6 +322,7 @@ export const webDevelopmentContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like to talk about a website",
     ctaLabel: "Get a quote",
   },
+  tools: ["website-audit", "website-app-cost-calculator"],
   related: [
     {
       label: "Case studies",
@@ -354,19 +355,6 @@ export const webDevelopmentContent: ServicePageContent = {
         {
           label: "Custom software and CRM",
           href: "/services/custom-software-development",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "Website and Shopify audit",
-          href: "/tools/website-audit/",
-        },
-        {
-          label: "Website and app cost calculator",
-          href: "/tools/website-app-cost-calculator/",
         },
       ],
     },

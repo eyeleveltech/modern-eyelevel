@@ -286,6 +286,7 @@ export const appDevelopmentContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like to talk about an app",
     ctaLabel: "Get a quote",
   },
+  tools: ["website-app-cost-calculator"],
   related: [
     {
       label: "Services",
@@ -314,15 +315,6 @@ export const appDevelopmentContent: ServicePageContent = {
         {
           label: "Pickabuuu",
           href: "/case-studies/pickabuuu",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "Website and app cost calculator",
-          href: "/tools/website-app-cost-calculator/",
         },
       ],
     },

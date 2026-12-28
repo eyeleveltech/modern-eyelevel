@@ -1,3 +1,4 @@
+import type { FreeToolSlug } from "@/data/freeTools";
 import type { ClientBrand } from "@/data/clientBrands";
 import type { AgentIconName } from "@/data/serviceCatalog";
 import type { FaqEntry } from "@/hooks/schemas";
@@ -285,5 +286,7 @@ export interface ServicePageContent {
   form: ServiceFormConfig;
   finalCta: ServiceFinalCtaContent;
   mobileBar: ServiceMobileBarContent;
+  /** Free tools that suit this service, best one first. */
+  tools?: FreeToolSlug[];
   related: ServiceLinkGroup[];
 }

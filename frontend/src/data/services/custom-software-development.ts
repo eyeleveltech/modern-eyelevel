@@ -313,6 +313,7 @@ export const customSoftwareDevelopmentContent: ServicePageContent = {
     ctaLabel: "Book a call",
     ctaHref: "/booking",
   },
+  tools: ["crm-requirements-builder"],
   related: [
     {
       label: "Case study",
@@ -341,15 +342,6 @@ export const customSoftwareDevelopmentContent: ServicePageContent = {
         {
           label: "App development",
           href: "/services/app-development",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "CRM requirements builder",
-          href: "/tools/crm-requirements-builder/",
         },
       ],
     },

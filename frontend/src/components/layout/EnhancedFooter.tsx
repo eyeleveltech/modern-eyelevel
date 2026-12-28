@@ -16,6 +16,7 @@ import {
   ArrowRight,
   Facebook,
   Youtube,
+  Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -50,7 +51,6 @@ const footerLinks = [
       { label: "About", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Blog", href: "/blog" },
-      { label: "Free tools", href: "/tools/" },
       { label: "Book a call", href: "/booking" },
       { label: "Contact", href: "/contact" },
     ],
@@ -758,6 +758,26 @@ const EnhancedFooter = ({
                 <p className="font-dela text-xl text-primary uppercase">Fire your ad agency.</p>
               </div>
             </motion.div>
+            </div>
+          )}
+
+          {/* The tools run on their own small server, so this is a normal link. */}
+          {!hideDirectoryLinks && (
+            <div className="flex flex-col items-start gap-5 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-4">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-primary/25 bg-primary/10 text-primary">
+                  <Wrench className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <p className="font-bricolage text-base font-medium text-foreground md:text-lg">
+                  Free tools for your website, ads and social media
+                </p>
+              </div>
+              <Button asChild className="group shrink-0 text-base">
+                <a href="/tools/">
+                  Open free tools
+                  <ArrowRight className="motion-safe:transition-transform group-hover:translate-x-1" />
+                </a>
+              </Button>
             </div>
           )}
 

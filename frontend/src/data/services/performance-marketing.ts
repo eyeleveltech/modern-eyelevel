@@ -361,6 +361,7 @@ export const performanceMarketingContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like a review of my ad account",
     ctaLabel: "Get a free review",
   },
+  tools: ["google-ads-audit", "ads-cost-calculator"],
   related: [
     {
       label: "Case study",
@@ -389,19 +390,6 @@ export const performanceMarketingContent: ServicePageContent = {
         {
           label: "Web development",
           href: "/services/web-development",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "Google Ads audit",
-          href: "/tools/google-ads-audit/",
-        },
-        {
-          label: "Google and Meta ads cost calculator",
-          href: "/tools/ads-cost-calculator/",
         },
       ],
     },

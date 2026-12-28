@@ -354,6 +354,7 @@ export const eventManagementContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like to talk about an event",
     ctaLabel: "Get a quote",
   },
+  tools: ["event-budget-planner"],
   related: [
     {
       label: "Case study",
@@ -378,15 +379,6 @@ export const eventManagementContent: ServicePageContent = {
         {
           label: "Performance marketing",
           href: "/services/performance-marketing",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "Event budget planner",
-          href: "/tools/event-budget-planner/",
         },
       ],
     },

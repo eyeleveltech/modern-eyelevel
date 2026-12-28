@@ -370,6 +370,7 @@ export const aiVideoProductionContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like a quote for an AI video",
     ctaLabel: "Get a quote",
   },
+  tools: ["video-brief-maker", "teleprompter"],
   related: [
     {
       label: "Case studies",
@@ -394,19 +395,6 @@ export const aiVideoProductionContent: ServicePageContent = {
         {
           label: "Social media management",
           href: "/services/social-media-management",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "Video brief maker",
-          href: "/tools/video-brief-maker/",
-        },
-        {
-          label: "Teleprompter",
-          href: "/tools/teleprompter/",
         },
       ],
     },

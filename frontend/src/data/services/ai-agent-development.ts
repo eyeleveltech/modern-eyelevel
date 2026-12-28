@@ -351,6 +351,7 @@ export const aiAgentDevelopmentContent: ServicePageContent = {
     ctaLabel: "Book a call",
     ctaHref: "/booking",
   },
+  tools: ["whatsapp-marketing-cost-calculator", "whatsapp-link-generator"],
   related: [
     {
       label: "Services",
@@ -379,19 +380,6 @@ export const aiAgentDevelopmentContent: ServicePageContent = {
         {
           label: "Da One Sports",
           href: "/case-studies/da-one-sports",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "WhatsApp marketing cost calculator",
-          href: "/tools/whatsapp-marketing-cost-calculator/",
-        },
-        {
-          label: "WhatsApp link and QR generator",
-          href: "/tools/whatsapp-link-generator/",
         },
       ],
     },

@@ -374,6 +374,12 @@ export const seoAeoGeoContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like a free SEO and AI visibility check",
     ctaLabel: "Get a free check",
   },
+  tools: [
+    "ai-search-checker",
+    "google-business-profile-audit",
+    "schema-generator",
+    "ai-robots-txt-generator",
+  ],
   related: [
     {
       label: "Case studies",
@@ -406,27 +412,6 @@ export const seoAeoGeoContent: ServicePageContent = {
         {
           label: "Performance marketing",
           href: "/services/performance-marketing",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "AI search checker",
-          href: "/tools/ai-search-checker/",
-        },
-        {
-          label: "Google Business Profile audit",
-          href: "/tools/google-business-profile-audit/",
-        },
-        {
-          label: "Schema generator",
-          href: "/tools/schema-generator/",
-        },
-        {
-          label: "AI robots.txt generator",
-          href: "/tools/ai-robots-txt-generator/",
         },
       ],
     },

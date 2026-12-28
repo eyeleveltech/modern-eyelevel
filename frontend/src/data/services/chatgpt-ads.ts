@@ -373,6 +373,7 @@ export const chatgptAdsContent: ServicePageContent = {
     whatsappMessage: "Hi, I’d like to know if ChatGPT ads fit my business",
     ctaLabel: "Check eligibility",
   },
+  tools: ["chatgpt-ads-checker"],
   related: [
     {
       label: "Case study",
@@ -397,15 +398,6 @@ export const chatgptAdsContent: ServicePageContent = {
         {
           label: "Web development",
           href: "/services/web-development",
-        },
-      ],
-    },
-    {
-      label: "Free tools",
-      links: [
-        {
-          label: "ChatGPT ads checker",
-          href: "/tools/chatgpt-ads-checker/",
         },
       ],
     },

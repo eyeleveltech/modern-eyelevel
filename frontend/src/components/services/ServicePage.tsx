@@ -21,6 +21,7 @@ import { ServiceFaqSection } from "./ServiceFaqSection";
 import { ServiceFeatureStack } from "./ServiceFeatureStack";
 import { ServiceFinalCTA } from "./ServiceFinalCTA";
 import { ServiceFounderQuote } from "./ServiceFounderQuote";
+import { ServiceFreeTools } from "./ServiceFreeTools";
 import { ServiceHeroSection } from "./ServiceHeroSection";
 import { ServiceIntroSection } from "./ServiceIntroSection";
 import { ServiceLeadForm } from "./ServiceLeadForm";
@@ -32,7 +33,7 @@ import { ServiceShowcaseSection } from "./ServiceShowcaseSection";
 import { ServiceStoryPair, ServiceStorySection } from "./ServiceStorySection";
 import { ServiceCaseSection, ServiceWorkSection } from "./ServiceWorkSection";
 import { ServiceVideoHero } from "./ServiceVideoHero";
-import { surfacesFor, type Surface } from "./surfaces";
+import { panelOn, surfacesFor, type Surface } from "./surfaces";
 
 const ORIGIN = "https://theeyelevelstudio.com";
 
@@ -166,6 +167,11 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
           {sections.map((section, idx) => (
             <Section key={idx} section={section} surface={surfaces[idx]} />
           ))}
+
+          <ServiceFreeTools
+            tools={content.tools}
+            surface={panelOn(surfaces[surfaces.length - 1])}
+          />
 
           <ServiceFaqSection
             faqs={content.faqs}
