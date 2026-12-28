@@ -30,7 +30,7 @@ const Privacy = () => {
                 className="text-sm"
                 style={{ color: "rgba(248, 255, 232, 0.5)" }}
               >
-                Last updated: January 2026
+                Last updated: December 2026
               </p>
 
               <section className="space-y-4 py-6 md:py-8">
@@ -68,6 +68,13 @@ const Privacy = () => {
                   <li>
                     <strong>Technical Data:</strong> IP address, browser type,
                     device information, and cookies.
+                  </li>
+                  <li>
+                    <strong>Free Tools:</strong> Our website audit, AI search
+                    checker and ChatGPT ads checker open the website address
+                    you type so they can check it. We don&apos;t save that
+                    address in a database, but it may appear in our
+                    server&apos;s access logs.
                   </li>
                 </ul>
               </section>

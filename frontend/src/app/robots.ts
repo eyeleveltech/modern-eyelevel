@@ -29,6 +29,9 @@ export default function robots(): MetadataRoute.Robots {
         disallow: PRIVATE_DISALLOW,
       },
     ],
-    sitemap: "https://theeyelevelstudio.com/sitemap.xml",
+    sitemap: [
+      "https://theeyelevelstudio.com/sitemap.xml",
+      "https://theeyelevelstudio.com/tools/sitemap.xml",
+    ],
   };
 }

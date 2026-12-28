@@ -87,4 +87,21 @@ export function createServiceLeadSchema({
 
 export const serverServiceLeadSchema = createServiceLeadSchema();
 
+/** The Contact page form. Keep the limits the same as contactLeadSchema in backend/src/lib/leadSchemas.ts. */
+export const serverContactLeadSchema = z
+  .object({
+    name: z.string().trim().min(1, "Name is required").max(100),
+    company: z.string().trim().min(1, "Company is required").max(100),
+    phone: z.string().trim().min(6, "Enter a valid phone number").max(25),
+    isWhatsApp: z.boolean().optional().default(false),
+    email: z.string().trim().email("Enter a valid email address").max(254),
+    service: z.string().trim().min(1, "Choose what you need").max(120),
+    budgetRange: z.string().trim().max(100).optional().default(""),
+    message: z.string().trim().min(20, "Message must be at least 20 characters").max(1000),
+    eventId: z.string().trim().max(100).optional().default(""),
+    honeypot: z.string().max(255).optional().default(""),
+    formLoadedAt: z.number().optional(),
+  })
+  .merge(attributionSchema);
+
 export type ServiceLeadPayload = z.infer<typeof serverServiceLeadSchema>;

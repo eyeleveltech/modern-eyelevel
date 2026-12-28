@@ -35,19 +35,16 @@ const AboutHero = () => {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.12, ease: EASE }}
-          className="mt-10 grid gap-6 md:mt-14 lg:grid-cols-12 lg:gap-12"
+          className="mt-10 grid gap-6 md:mt-12 lg:grid-cols-12 lg:gap-12"
         >
           <p className="type-feature normal-case text-foreground lg:col-span-5">
             Built from the client side
           </p>
           <div className="lg:col-span-7">
-            <p className="type-body max-w-[62ch] text-foreground/85">
-              EyeLevel Growth Studio is a digital marketing and technology
-              agency in Chennai, India, founded by Mohammad Jameel and Akmal
-              Rahman. Akmal spent 15 years as a client-side marketing head,
-              hiring and firing agencies. EyeLevel runs ads, social media, AI
-              video, SEO and events, and builds websites, apps and AI agents for
-              brands in India and abroad.
+            <p className="type-lead max-w-[60ch] text-foreground/85">
+              A digital marketing and technology agency in Chennai. Our{" "}
+              <span className="whitespace-nowrap">co-founder</span> spent 15
+              years as a client-side marketing head.
             </p>
             <Button asChild size="lg" className="group mt-7 w-full sm:w-auto">
               <Link href="/booking">

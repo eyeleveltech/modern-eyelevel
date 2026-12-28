@@ -30,7 +30,6 @@ export const metadata: Metadata = buildMetadata({
     "AI video production Chennai",
     "social media marketing agency Chennai",
   ],
-  image: "https://theeyelevelstudio.com/og/services-1200x630.png",
   canonical: "https://theeyelevelstudio.com/services",
   url: "https://theeyelevelstudio.com/services",
 });

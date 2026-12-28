@@ -12,9 +12,10 @@ export const brigadeRealEstateShoot: CaseStudy = {
   },
   breadcrumb: "Brigade real estate shoot",
   eyebrow: "Photo and video production",
-  heading: "Brigade Group: shooting luxury homes the way they feel in person",
-  headingUnderline: "luxury homes",
-  summary: "EyeLevel Growth Studio shot interior photography and walkthrough films for Brigade Group's Nebula and Stellaris homes in Chennai. Every room was planned before the crew walked in. Photos were taken as multi-exposure brackets, so the room and the city view outside the window both hold. Video was shot on a gimbal with added light, to match the luxury Brigade sells.",
+  heading: "Brigade Group: a luxury real estate shoot",
+  headingUnderline: "luxury real estate",
+  summary:
+    "We shot interior photos and walkthrough films for Brigade Group's Nebula and Stellaris homes in Chennai, with every room planned before the crew walked in.",
   fullVideo: {
     src: "/case-studies/brigade-real-estate-shoot-16x9.mp4",
     poster: "/case-studies/brigade-real-estate-shoot-thumb.jpg",

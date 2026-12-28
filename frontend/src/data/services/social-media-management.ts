@@ -6,7 +6,7 @@ export const socialMediaManagementContent: ServicePageContent = {
   identity: {
     slug: "social-media-management",
     name: "Social media management",
-    eyebrow: "Social media management · Instagram · LinkedIn · YouTube",
+    eyebrow: "Social media management",
   },
   seo: {
     title: "Social Media Marketing Agency in Chennai | EyeLevel",
@@ -37,13 +37,16 @@ export const socialMediaManagementContent: ServicePageContent = {
   },
   hero: {
     heading: "Social media marketing agency in Chennai",
-    headingUnderline: "agency in Chennai",
-    directAnswer: "EyeLevel Growth Studio is a social media marketing agency and social media management company in Chennai. We run the whole thing for brands in India, the UAE and the US: strategy, content calendars, shoots and reels, design, posting, replies, influencer tie-ups and monthly reports. For the Tamil Nadu Pickleball Association, TNPA’s own reels drew 3.7 million views. You approve the calendar. We handle the rest.",
-    highlights: [
-      "In-house camera crew, editors and designers",
-      "You approve the calendar before the month starts",
-      "Reports that put enquiries ahead of likes",
-    ],
+    headingUnderline: "in Chennai",
+    line: "Strategy, shoots, reels, posting and replies from one Chennai team. You approve the calendar first.",
+    intro: {
+      text: "EyeLevel Growth Studio is a social media marketing agency and social media management company in Chennai. We run the whole thing for brands in India, the UAE and the US: strategy, content calendars, shoots and reels, design, posting, replies, influencer tie-ups and monthly reports. For the Tamil Nadu Pickleball Association, TNPA’s own reels drew 3.7 million views. You approve the calendar. We handle the rest.",
+      points: [
+        "In-house camera crew, editors and designers",
+        "You approve the calendar before the month starts",
+        "Reports that put enquiries ahead of likes",
+      ],
+    },
     ctaLabel: "Get a free social media audit",
   },
   clients: {
@@ -369,6 +372,19 @@ export const socialMediaManagementContent: ServicePageContent = {
         {
           label: "Performance marketing",
           href: "/services/performance-marketing",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "Social media calendar maker",
+          href: "/tools/social-media-calendar-maker/",
+        },
+        {
+          label: "Reel safe zone checker",
+          href: "/tools/reel-safe-zone-checker/",
         },
       ],
     },

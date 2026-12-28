@@ -46,7 +46,7 @@ Use the class. Do not write your own `text-3xl md:text-5xl leading-…` on headi
 | `text-primary` | Lime | Headings, links, small highlights |
 | `text-foreground` | Cream | Main text. Paragraphs use `text-foreground/85` |
 
-- Section and panel backgrounds are always green. Never cream, lime or white.
+- Section and panel backgrounds are always green. Never cream, lime or white. The one exception is the client logo panel, which is cream (`#f5fbe4`) with white cards and logos in their real colours.
 - Two sections next to each other use different greens.
 - Lime may fill small things only: a dot, a step number, a selected date, a hover effect.
 - Yellow is for the main button and the mascot.
@@ -105,7 +105,7 @@ Use the class. Do not write your own `text-3xl md:text-5xl leading-…` on headi
 | One job passed between agents and people | `ServiceRelaySection` |
 | Person photo | `PersonPanel`, `FounderPortrait` |
 | Mascot | `Mascot` |
-| Client logos on green | `lib/logoTone.ts` |
+| Client logos on service pages | `components/services/ServiceClientStrip.tsx` |
 
 ## Not finished yet
 

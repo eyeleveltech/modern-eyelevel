@@ -27,13 +27,14 @@ const ContactHero = () => {
           <GreenButton>Talk to EyeLevel</GreenButton>
           <h1 className="mt-2 md:mt-4 text-3xl md:text-5xl lg:text-7xl font-dela text-primary uppercase leading-tight max-w-4xl text-center mx-auto">
             <span>Contact </span>
-            <span className="block"><WavyUnderline>EyeLevel</WavyUnderline></span>
+            <span className="block"><WavyUnderline>EyeLevel</WavyUnderline></span>{" "}
             <span>Growth Studio</span>
           </h1>
 
           <div className="w-20 h-1 opacity-50 bg-primary my-8 rounded-full mx-auto"></div>
-          <p className="type-lead mb-4 max-w-3xl text-foreground/85 text-center mx-auto px-2">
-            You can reach EyeLevel Growth Studio by phone on +91 97890 99499, by email at hello@eyelevelstudio.in, or with the form below. Our office is in Ekkatuthangal, Chennai. If you'd rather talk it through, book a free 30-minute call about your marketing or your build.
+          <p className="type-lead mx-auto mb-4 max-w-[38rem] text-balance px-2 text-center text-foreground/85">
+            Call, email or use the form below. If you&apos;d rather talk it
+            through, book a free 30-minute call.
           </p>
         </motion.div>
       </div>

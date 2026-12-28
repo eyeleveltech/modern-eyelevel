@@ -5,7 +5,7 @@ export const chatgptAdsContent: ServicePageContent = {
   identity: {
     slug: "chatgpt-ads",
     name: "ChatGPT ads",
-    eyebrow: "ChatGPT ads · Chennai · brands across India",
+    eyebrow: "ChatGPT ads",
   },
   seo: {
     title: "ChatGPT Ads Agency in Chennai and India | EyeLevel",
@@ -33,14 +33,18 @@ export const chatgptAdsContent: ServicePageContent = {
     ],
   },
   hero: {
-    heading: "ChatGPT ads agency in Chennai, for brands across India",
-    headingUnderline: "brands across India",
-    directAnswer: "EyeLevel Growth Studio is a ChatGPT ads agency in Chennai. We help brands across India advertise on ChatGPT: we check if your category is allowed, write the context hints and ad copy, set up OpenAI Pixel tracking and manage bids every week. You get one report that puts ChatGPT next to your Google and Meta numbers. We already run Meta ads that brought Da One Sports 1,283 parent enquiries from one campaign.",
-    highlights: [
-      "India is live on OpenAI’s self-serve Ads Manager",
-      "We run the account, so you don’t learn another ad platform",
-      "We check your eligibility before you spend a rupee",
-    ],
+    heading: "ChatGPT ads agency in Chennai",
+    headingUnderline: "in Chennai",
+    line: "We check if your brand can advertise on ChatGPT, write the ads, set up tracking and run them for you.",
+    video: "chatgpt-ads",
+    intro: {
+      text: "EyeLevel Growth Studio is a ChatGPT ads agency in Chennai. We help brands across India advertise on ChatGPT: we check if your category is allowed, write the context hints and ad copy, set up OpenAI Pixel tracking and manage bids every week. You get one report that puts ChatGPT next to your Google and Meta numbers. We already run Meta ads that brought Da One Sports 1,283 parent enquiries from one campaign.",
+      points: [
+        "India is live on OpenAI’s self-serve Ads Manager",
+        "We run the account, so you don’t learn another ad platform",
+        "We check your eligibility before you spend a rupee",
+      ],
+    },
     ctaLabel: "Check if ChatGPT ads fit your business",
   },
   clients: {
@@ -393,6 +397,15 @@ export const chatgptAdsContent: ServicePageContent = {
         {
           label: "Web development",
           href: "/services/web-development",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "ChatGPT ads checker",
+          href: "/tools/chatgpt-ads-checker/",
         },
       ],
     },

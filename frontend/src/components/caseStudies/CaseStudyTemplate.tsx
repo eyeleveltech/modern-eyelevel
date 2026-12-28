@@ -224,12 +224,12 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
                 study.heading,
                 study.headingUnderline,
               )}
-              className="mt-0 gap-x-3 pt-1 text-2xl leading-[1.15] sm:text-3xl md:mt-0 md:text-4xl lg:text-5xl"
+              className="mt-0 gap-x-3 pt-1 text-[min(1.9rem,8vw)] leading-[1.15] sm:text-4xl md:mt-0 md:text-4xl lg:text-5xl"
             />
 
             <div className="mx-auto my-6 h-1 w-20 rounded-full bg-primary opacity-50" />
 
-            <p className="type-lead mx-auto max-w-3xl text-foreground/85">
+            <p className="type-lead mx-auto max-w-[44rem] text-balance text-foreground/85">
               {study.summary}
             </p>
           </div>

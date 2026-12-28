@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
-import { serverServiceLeadSchema } from "@/lib/leadValidation";
+import { serverContactLeadSchema, serverServiceLeadSchema } from "@/lib/leadValidation";
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 8;
@@ -53,7 +53,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const parsed = serverServiceLeadSchema.safeParse(rawBody);
+  // The Contact page form asks different questions from the service forms.
+  const isContact =
+    (rawBody as { sourceType?: unknown } | null)?.sourceType === "CONTACT";
+  const parsed = isContact
+    ? serverContactLeadSchema.safeParse(rawBody)
+    : serverServiceLeadSchema.safeParse(rawBody);
   if (!parsed.success) {
     return NextResponse.json(
       {
@@ -93,9 +98,11 @@ export async function POST(request: NextRequest) {
   ).replace(/\/$/, "");
   const internalSecret = process.env.INTERNAL_API_SECRET?.trim();
   const leadId = data.eventId || randomUUID();
-  const sourceType = data.serviceSlug.startsWith("case-study-")
-    ? "CASE_STUDY"
-    : "SERVICE";
+  const sourceType = !("serviceSlug" in data)
+    ? "CONTACT"
+    : data.serviceSlug.startsWith("case-study-")
+      ? "CASE_STUDY"
+      : "SERVICE";
 
   try {
     const upstream = await fetch(`${backendBase}/leads`, {

@@ -5,7 +5,7 @@ export const customSoftwareDevelopmentContent: ServicePageContent = {
   identity: {
     slug: "custom-software-development",
     name: "Custom software and CRM",
-    eyebrow: "Custom CRM · Internal tools · Portals and dashboards",
+    eyebrow: "Custom software and CRM",
   },
   seo: {
     title: "Custom Software Development Company in Chennai | EyeLevel",
@@ -35,16 +35,19 @@ export const customSoftwareDevelopmentContent: ServicePageContent = {
     ],
   },
   hero: {
-    heading: "Custom software and CRM development company in Chennai",
-    headingUnderline: "company in Chennai",
-    directAnswer: "EyeLevel Growth Studio is a custom software and CRM development company in Chennai. We build CRMs, internal tools, customer and dealer portals and owner dashboards for businesses across India and abroad. We turn the spreadsheets, WhatsApp groups and paper forms your business runs on into software with logins, history and reports. For Vilaasa Estates we built the admin dashboard, a channel partner portal and an investor area. You own the code and the data.",
-    highlights: [
-      "A clear quote before we write a line of code",
-      "Regular demos, so you see the software take shape",
-      "Connects to Tally, Zoho, Shopify, WhatsApp and your ad accounts",
-    ],
+    heading: "Custom software development company in Chennai",
+    headingUnderline: "in Chennai",
+    line: "CRMs, internal tools, portals and dashboards built around how your team already works.",
+    video: "custom-software-development",
+    intro: {
+      text: "EyeLevel Growth Studio is a custom software and CRM development company in Chennai. We build CRMs, internal tools, customer and dealer portals and owner dashboards for businesses across India and abroad. We turn the spreadsheets, WhatsApp groups and paper forms your business runs on into software with logins, history and reports. For Vilaasa Estates we built the admin dashboard, a channel partner portal and an investor area. You own the code and the data.",
+      points: [
+        "A clear quote before we write a line of code",
+        "Regular demos, so you see the software take shape",
+        "Connects to Tally, Zoho, Shopify, WhatsApp and your ad accounts",
+      ],
+    },
     ctaLabel: "Tell us what you need built",
-    ctaNote: "or WhatsApp us on [+91 97890 99499](https://wa.me/919789099499)",
   },
   clients: {
     heading: "Some of the brands we build for",
@@ -338,6 +341,15 @@ export const customSoftwareDevelopmentContent: ServicePageContent = {
         {
           label: "App development",
           href: "/services/app-development",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "CRM requirements builder",
+          href: "/tools/crm-requirements-builder/",
         },
       ],
     },

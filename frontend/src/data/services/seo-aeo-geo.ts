@@ -5,7 +5,7 @@ export const seoAeoGeoContent: ServicePageContent = {
   identity: {
     slug: "seo-aeo-geo",
     name: "SEO, AEO and GEO",
-    eyebrow: "SEO · AEO · GEO · Chennai, working with brands in India and abroad",
+    eyebrow: "SEO · AEO · GEO",
   },
   seo: {
     title: "SEO Company in Chennai for Google and AI Search | EyeLevel",
@@ -37,19 +37,19 @@ export const seoAeoGeoContent: ServicePageContent = {
     ],
   },
   hero: {
-    heading: "SEO company in Chennai for Google, ChatGPT and AI search",
-    headingUnderline: "ChatGPT and AI search",
-    directAnswer: "EyeLevel Growth Studio is an SEO, AEO and GEO company in Chennai. We help businesses rank on Google and Bing and get named in AI answers from ChatGPT, Gemini, Perplexity and Google AI Overviews. We fix technical issues, rewrite pages so AI tools can quote them, and build your presence on the listings these tools check. For VERTX in the UAE, we built the site, the SEO and the Google Business Profile.",
-    highlights: [
-      "One team for Google, Bing and AI visibility",
-      "Every page rewritten by people, not pasted from a tool",
-      "A monthly report showing where AI tools mention you",
-    ],
-    ctaLabel: "Get a free AI visibility check",
-    secondaryLink: {
-      label: "See what’s included",
-      href: "#services",
+    heading: "SEO company in Chennai",
+    headingUnderline: "in Chennai",
+    line: "Get found on Google and Bing, and named in AI answers from ChatGPT, Gemini and Perplexity.",
+    video: "seo-aeo-geo",
+    intro: {
+      text: "EyeLevel Growth Studio is an SEO, AEO and GEO company in Chennai. We help businesses rank on Google and Bing and get named in AI answers from ChatGPT, Gemini, Perplexity and Google AI Overviews. We fix technical issues, rewrite pages so AI tools can quote them, and build your presence on the listings these tools check. For VERTX in the UAE, we built the site, the SEO and the Google Business Profile.",
+      points: [
+        "One team for Google, Bing and AI visibility",
+        "Every page rewritten by people, not pasted from a tool",
+        "A monthly report showing where AI tools mention you",
+      ],
     },
+    ctaLabel: "Get a free AI visibility check",
   },
   clients: {
     heading: "Brands we’ve worked with",
@@ -406,6 +406,27 @@ export const seoAeoGeoContent: ServicePageContent = {
         {
           label: "Performance marketing",
           href: "/services/performance-marketing",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "AI search checker",
+          href: "/tools/ai-search-checker/",
+        },
+        {
+          label: "Google Business Profile audit",
+          href: "/tools/google-business-profile-audit/",
+        },
+        {
+          label: "Schema generator",
+          href: "/tools/schema-generator/",
+        },
+        {
+          label: "AI robots.txt generator",
+          href: "/tools/ai-robots-txt-generator/",
         },
       ],
     },

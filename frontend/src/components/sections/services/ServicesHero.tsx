@@ -127,12 +127,9 @@ const ServicesHero = () => {
           </button>
         </h1>
 
-        <p className="type-body mx-auto mt-9 max-w-[56rem] text-foreground/85">
-          EyeLevel Growth Studio offers 12 services: our star service, AI agents
-          and agentic AI, plus three groups covering marketing, AI and video,
-          and technology. You can hire us for one, like Meta ads or a Shopify
-          store, or combine several that work together. Our Chennai team plans
-          and does the work for every service.
+        <p className="type-lead mx-auto mt-9 max-w-[38rem] text-balance text-foreground/85">
+          Hire us for one service or combine several. One Chennai team plans and
+          does the work for all 12.
         </p>
         <Button asChild size="lg" className="group mt-6">
           <Link href="/booking">

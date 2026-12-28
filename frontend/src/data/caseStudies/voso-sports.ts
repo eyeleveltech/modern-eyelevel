@@ -12,9 +12,10 @@ export const vosoSports: CaseStudy = {
   },
   breadcrumb: "VOSO Sports",
   eyebrow: "Web development and AI product photography",
-  heading: "VOSO Sports: a Shopify store with AI product photography, built from scratch",
+  heading: "VOSO Sports: a Shopify store with AI product photos",
   headingUnderline: "Shopify store",
-  summary: "EyeLevel Growth Studio designed and built vososports.com, the Shopify store for VOSO Sports, a performance activewear brand made in Tirupur. We photographed the real garments, then used AI to create on-model images for every colour: 16 products in 150 colours. We also set up stock, payments, shipping, policies, SEO and tracking.",
+  summary:
+    "We designed and built the online store for VOSO Sports, a performance activewear brand from Tirupur, with AI on-model images for 16 products in 150 colours.",
   fullVideo: {
     src: "/case-studies/voso-sports-16x9.mp4",
     poster: "/case-studies/voso-sports-thumb.jpg",

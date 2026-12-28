@@ -5,7 +5,7 @@ export const aiVideoProductionContent: ServicePageContent = {
   identity: {
     slug: "ai-video-production",
     name: "AI video production",
-    eyebrow: "AI video production · Chennai · brands across India and the UAE",
+    eyebrow: "AI video production",
   },
   seo: {
     title: "AI Video Production Company in Chennai | EyeLevel",
@@ -37,18 +37,17 @@ export const aiVideoProductionContent: ServicePageContent = {
   },
   hero: {
     heading: "AI video production company in Chennai",
-    headingUnderline: "company in Chennai",
-    directAnswer: "EyeLevel Growth Studio is an AI video production company in Chennai, making AI ad films, product videos and UGC-style ads for brands across India. For Dinamalar’s 75th anniversary, we made a 23-minute AI film on the paper’s founder from a single stamp painting. We write the script, create every shot with AI and edit it for Reels, YouTube and Meta. You see the storyboard before we render anything.",
-    highlights: [
-      "Script, AI production and editing in one Chennai studio",
-      "One project gives you 9:16, 1:1 and 16:9 versions",
-      "We run ads too, so every script is written to sell",
-    ],
-    ctaLabel: "Get a quote for your video",
-    secondaryLink: {
-      label: "Watch our work",
-      href: "#our-work",
+    headingUnderline: "in Chennai",
+    line: "AI ad films, product videos and UGC-style ads, scripted, made and edited in one Chennai studio.",
+    intro: {
+      text: "EyeLevel Growth Studio is an AI video production company in Chennai, making AI ad films, product videos and UGC-style ads for brands across India. For Dinamalar’s 75th anniversary, we made a 23-minute AI film on the paper’s founder from a single stamp painting. We write the script, create every shot with AI and edit it for Reels, YouTube and Meta. You see the storyboard before we render anything.",
+      points: [
+        "Script, AI production and editing in one Chennai studio",
+        "One project gives you 9:16, 1:1 and 16:9 versions",
+        "We run ads too, so every script is written to sell",
+      ],
     },
+    ctaLabel: "Get a quote for your video",
   },
   clients: {
     heading: "Brands we’ve made work for",
@@ -395,6 +394,19 @@ export const aiVideoProductionContent: ServicePageContent = {
         {
           label: "Social media management",
           href: "/services/social-media-management",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "Video brief maker",
+          href: "/tools/video-brief-maker/",
+        },
+        {
+          label: "Teleprompter",
+          href: "/tools/teleprompter/",
         },
       ],
     },

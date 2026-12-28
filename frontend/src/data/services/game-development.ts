@@ -4,7 +4,7 @@ export const gameDevelopmentContent: ServicePageContent = {
   identity: {
     slug: "game-development",
     name: "Game development",
-    eyebrow: "Mobile games · Browser games · Branded games",
+    eyebrow: "Game development",
   },
   seo: {
     title: "Game Development Company in Chennai, India | EyeLevel",
@@ -33,14 +33,18 @@ export const gameDevelopmentContent: ServicePageContent = {
     ],
   },
   hero: {
-    heading: "Game development company in Chennai, India",
-    headingUnderline: "Chennai, India",
-    directAnswer: "EyeLevel Growth Studio is a game development company in Chennai, India. We make casual mobile games for Android and iOS, HTML5 browser games and branded games that businesses use in campaigns to collect leads. We handle the idea, art, code and store launch, and because we’re a marketing studio, our ads team can bring in the players too.",
-    highlights: [
-      "A rough playable prototype before we spend on art",
-      "Unity for mobile, HTML5 for browser games and playable ads",
-      "Player campaigns on Meta and Google from the same team",
-    ],
+    heading: "Game development company in Chennai",
+    headingUnderline: "in Chennai",
+    line: "Mobile, browser and branded games, from the first idea to the store launch.",
+    video: "game-development",
+    intro: {
+      text: "EyeLevel Growth Studio is a game development company in Chennai, India. We make casual mobile games for Android and iOS, HTML5 browser games and branded games that businesses use in campaigns to collect leads. We handle the idea, art, code and store launch, and because we’re a marketing studio, our ads team can bring in the players too.",
+      points: [
+        "A rough playable prototype before we spend on art",
+        "Unity for mobile, HTML5 for browser games and playable ads",
+        "Player campaigns on Meta and Google from the same team",
+      ],
+    },
     ctaLabel: "Tell us about your game",
   },
   sections: [

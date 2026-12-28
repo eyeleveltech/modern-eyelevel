@@ -5,7 +5,7 @@ export const appDevelopmentContent: ServicePageContent = {
   identity: {
     slug: "app-development",
     name: "App development",
-    eyebrow: "Android · iOS · Flutter · React Native",
+    eyebrow: "App development",
   },
   seo: {
     title: "Mobile App Development Company in Chennai | EyeLevel",
@@ -35,13 +35,17 @@ export const appDevelopmentContent: ServicePageContent = {
   },
   hero: {
     heading: "Mobile app development company in Chennai",
-    headingUnderline: "company in Chennai",
-    directAnswer: "EyeLevel Growth Studio is a mobile app development company in Chennai. We design and build Android and iOS apps in Flutter, React Native or native Kotlin and Swift for businesses across India, and publish them on Google Play and the App Store. Getting downloads is where most apps get stuck, so the same studio that builds your app runs the install campaigns after launch. Our Meta campaigns have brought clients like Da One Sports over a thousand leads from a single campaign.",
-    highlights: [
-      "A clickable prototype on your phone before any code",
-      "One codebase for Android and iOS when that’s the smart choice",
-      "Install campaigns on Google and Meta from launch",
-    ],
+    headingUnderline: "in Chennai",
+    line: "Android and iOS apps, designed, built and published, with install campaigns from the same team.",
+    video: "app-development",
+    intro: {
+      text: "EyeLevel Growth Studio is a mobile app development company in Chennai. We design and build Android and iOS apps in Flutter, React Native or native Kotlin and Swift for businesses across India, and publish them on Google Play and the App Store. Getting downloads is where most apps get stuck, so the same studio that builds your app runs the install campaigns after launch. Our Meta campaigns have brought clients like Da One Sports over a thousand leads from a single campaign.",
+      points: [
+        "A clickable prototype on your phone before any code",
+        "One codebase for Android and iOS when that’s the smart choice",
+        "Install campaigns on Google and Meta from launch",
+      ],
+    },
     ctaLabel: "Tell us what you need",
   },
   clients: {
@@ -310,6 +314,15 @@ export const appDevelopmentContent: ServicePageContent = {
         {
           label: "Pickabuuu",
           href: "/case-studies/pickabuuu",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "Website and app cost calculator",
+          href: "/tools/website-app-cost-calculator/",
         },
       ],
     },

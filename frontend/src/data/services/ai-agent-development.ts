@@ -6,7 +6,7 @@ export const aiAgentDevelopmentContent: ServicePageContent = {
   identity: {
     slug: "ai-agent-development",
     name: "AI agent development",
-    eyebrow: "WhatsApp agents · Support agents · Voice agents",
+    eyebrow: "AI agent development",
   },
   seo: {
     title: "AI Agent Development Company in Chennai, India | EyeLevel",
@@ -35,16 +35,19 @@ export const aiAgentDevelopmentContent: ServicePageContent = {
     ],
   },
   hero: {
-    heading: "AI agent development company in Chennai, building for businesses across India",
-    headingUnderline: "businesses across India",
-    directAnswer: "EyeLevel Growth Studio is an AI agent development company in Chennai. We build AI agents for businesses across India and abroad that reply to WhatsApp leads straight away, handle customer support and update your CRM without anyone typing. We also run the Meta and Google ads that bring those leads in, so the agent is built around where your enquiries come from. You own the code, the data and every login.",
-    highlights: [
-      "Works with WhatsApp, Gmail, Zoho, HubSpot, Shopify and your own systems",
-      "See the agent working on your own past conversations before it goes live",
-      "The team that runs your ads also builds the agent that answers your leads",
-    ],
+    heading: "AI agent development company in Chennai",
+    headingUnderline: "in Chennai",
+    line: "AI agents that reply to WhatsApp leads, handle support and update your CRM. You own the code.",
+    video: "ai-agent-development",
+    intro: {
+      text: "EyeLevel Growth Studio is an AI agent development company in Chennai. We build AI agents for businesses across India and abroad that reply to WhatsApp leads straight away, handle customer support and update your CRM without anyone typing. We also run the Meta and Google ads that bring those leads in, so the agent is built around where your enquiries come from. You own the code, the data and every login.",
+      points: [
+        "Works with WhatsApp, Gmail, Zoho, HubSpot, Shopify and your own systems",
+        "See the agent working on your own past conversations before it goes live",
+        "The team that runs your ads also builds the agent that answers your leads",
+      ],
+    },
     ctaLabel: "Tell us what you want automated",
-    ctaNote: "or WhatsApp us on [+91 97890 99499](https://wa.me/919789099499)",
   },
   clients: {
     heading: "Some of the brands we work with",
@@ -376,6 +379,19 @@ export const aiAgentDevelopmentContent: ServicePageContent = {
         {
           label: "Da One Sports",
           href: "/case-studies/da-one-sports",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "WhatsApp marketing cost calculator",
+          href: "/tools/whatsapp-marketing-cost-calculator/",
+        },
+        {
+          label: "WhatsApp link and QR generator",
+          href: "/tools/whatsapp-link-generator/",
         },
       ],
     },

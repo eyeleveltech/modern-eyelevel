@@ -18,6 +18,8 @@ export const metadata: Metadata = buildMetadata({
   ],
   canonical: "https://theeyelevelstudio.com/apply",
   url: "https://theeyelevelstudio.com/apply",
+  // A form page with nothing to rank for; people reach it from Careers.
+  noindex: true,
 });
 
 export default function ApplyPage() {

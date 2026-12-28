@@ -12,9 +12,10 @@ export const dinamalarAiFilm: CaseStudy = {
   },
   breadcrumb: "Dinamalar AI film",
   eyebrow: "AI video production",
-  heading: "Dinamalar at 75: an AI documentary on its founder, built from one stamp",
-  headingUnderline: "AI documentary",
-  summary: "For Dinamalar's 75th anniversary, EyeLevel Growth Studio made a 23-minute AI documentary on the newspaper's founder, T.V. Ramasubbaiyer. We had no usable photographs of him, only the painting on his India Post stamp. From that one face we built a character, aged him across 35 years and recreated every decade. The film was screened at the anniversary celebration in Chennai.",
+  heading: "Dinamalar at 75: an AI documentary from one stamp",
+  headingUnderline: "one stamp",
+  summary:
+    "We made a 23-minute AI documentary on the newspaper's founder, T.V. Ramasubbaiyer. All we had to work from was the painting on his India Post stamp.",
   fullVideo: {
     src: "/case-studies/dinamalar-ai-film-16x9.mp4",
     poster: "/case-studies/dinamalar-ai-film-thumb.jpg",

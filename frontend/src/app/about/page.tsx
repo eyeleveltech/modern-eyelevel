@@ -29,7 +29,6 @@ export const metadata: Metadata = buildMetadata({
     "client-side marketing leadership",
     "AI-powered growth studio Chennai",
   ],
-  image: "https://theeyelevelstudio.com/og/about-1200x630.png",
   canonical: "https://theeyelevelstudio.com/about",
   url: "https://theeyelevelstudio.com/about",
 });

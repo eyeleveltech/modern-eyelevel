@@ -4,8 +4,11 @@ import type { ServiceMobileBarContent } from "@/types/serviceLanding";
 /** Two buttons that stay at the bottom of the screen on phones and tablets. */
 export function ServiceMobileConversionBar({
   content,
+  formHref,
 }: {
   content: ServiceMobileBarContent;
+  /** The first enquiry form on the page. */
+  formHref: string;
 }) {
   const whatsappHref = `https://wa.me/919789099499?text=${encodeURIComponent(
     content.whatsappMessage,
@@ -32,7 +35,7 @@ export function ServiceMobileConversionBar({
       >
         <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
           <a
-            href={content.ctaHref ?? "#service-lead-form-hero"}
+            href={content.ctaHref ?? formHref}
             className="flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-primary-foreground bg-brand-yellow px-4 py-2 font-bricolage text-sm font-semibold text-primary-foreground shadow-neo-sm"
           >
             <span>{content.ctaLabel}</span>

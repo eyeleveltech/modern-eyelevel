@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
 import GreenButton from "@/components/shared/GreenButton";
@@ -67,11 +66,10 @@ const Hero = () => {
             Full-service AI-powered growth studio, Chennai
           </GreenButton>
         </div>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="font-dela uppercase leading-[0.95] tracking-tight text-primary"
+        {/* Slides in with CSS and never starts hidden, so the text shows
+            before the page's scripts have loaded. */}
+        <h1
+          className="hero-rise font-dela uppercase leading-[0.95] tracking-tight text-primary"
         >
           <span
             onPointerEnter={(event) => {
@@ -95,13 +93,10 @@ const Hero = () => {
           <span className="block whitespace-nowrap text-[min(calc((100vw-2rem)/11.6),6.1rem)]">
             your <WavyUnderline>ad agency</WavyUnderline>
           </span>
-        </motion.h1>
+        </h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-col items-start gap-8 md:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14"
+        <div
+          className="hero-rise mt-10 flex flex-col items-start gap-8 md:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-14"
         >
           <p className="max-w-[36ch] text-balance font-bricolage text-xl font-medium leading-snug text-foreground md:text-2xl lg:text-[1.75rem]">
             Not an agency you manage. Your extended marketing team. Built to
@@ -113,7 +108,7 @@ const Hero = () => {
               <ArrowRight className="ml-2 h-5 w-5 motion-safe:transition-transform group-hover:translate-x-1" />
             </Link>
           </Button>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

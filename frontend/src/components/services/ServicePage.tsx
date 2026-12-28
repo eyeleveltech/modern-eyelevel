@@ -22,6 +22,7 @@ import { ServiceFeatureStack } from "./ServiceFeatureStack";
 import { ServiceFinalCTA } from "./ServiceFinalCTA";
 import { ServiceFounderQuote } from "./ServiceFounderQuote";
 import { ServiceHeroSection } from "./ServiceHeroSection";
+import { ServiceIntroSection } from "./ServiceIntroSection";
 import { ServiceLeadForm } from "./ServiceLeadForm";
 import { ServiceMobileConversionBar } from "./ServiceMobileConversionBar";
 import { ServiceProcessSection } from "./ServiceProcessSection";
@@ -30,6 +31,7 @@ import { ServiceRelatedLinks } from "./ServiceRelatedLinks";
 import { ServiceShowcaseSection } from "./ServiceShowcaseSection";
 import { ServiceStoryPair, ServiceStorySection } from "./ServiceStorySection";
 import { ServiceCaseSection, ServiceWorkSection } from "./ServiceWorkSection";
+import { ServiceVideoHero } from "./ServiceVideoHero";
 import { surfacesFor, type Surface } from "./surfaces";
 
 const ORIGIN = "https://theeyelevelstudio.com";
@@ -128,7 +130,7 @@ function Section({
 
 /** A full service page. Everything on it comes from its file in data/services. */
 export function ServicePage({ content }: { content: ServicePageContent }) {
-  const { identity, sections, form } = content;
+  const { identity, hero, sections, form } = content;
   const surfaces = surfacesFor(sections.length);
 
   return (
@@ -137,18 +139,27 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
       <JsonLd schema={pageSchemas(content)} />
       <ServiceCampaignShell footerMascotBgClass="bg-forest-deep">
         <main>
-          <ServiceHeroSection
-            identity={identity}
-            hero={content.hero}
-            leadSource={form.leadSource}
-          >
-            <ServiceLeadForm
-              idPrefix="hero"
-              serviceSlug={identity.slug}
-              config={form}
-              isShort
+          {hero.video ? (
+            <ServiceVideoHero
+              identity={identity}
+              hero={hero}
+              video={hero.video}
             />
-          </ServiceHeroSection>
+          ) : (
+            <ServiceHeroSection
+              identity={identity}
+              hero={hero}
+              leadSource={form.leadSource}
+            >
+              <ServiceLeadForm
+                idPrefix="hero"
+                serviceSlug={identity.slug}
+                config={form}
+                isShort
+              />
+            </ServiceHeroSection>
+          )}
+          {hero.intro ? <ServiceIntroSection intro={hero.intro} /> : null}
 
           <ServiceClientStrip clients={content.clients} />
 
@@ -175,7 +186,10 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
           <ServiceRelatedLinks groups={content.related} />
         </main>
 
-        <ServiceMobileConversionBar content={content.mobileBar} />
+        <ServiceMobileConversionBar
+          content={content.mobileBar}
+          formHref={`#service-lead-form-${hero.video ? "final" : "hero"}`}
+        />
       </ServiceCampaignShell>
     </>
   );

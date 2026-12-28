@@ -12,9 +12,10 @@ export const daOneSports: CaseStudy = {
   },
   breadcrumb: "Da One Sports",
   eyebrow: "Performance marketing",
-  heading: "Da One Sports: Meta lead ads that filled a new cricket centre's enquiry list in Gwalior",
+  heading: "Da One Sports: 1,283 enquiries from Meta lead ads",
   headingUnderline: "Meta lead ads",
-  summary: "EyeLevel Growth Studio runs Meta lead ads for Da One Sports, Shikhar Dhawan's youth sports training company. For the launch of its first High Performance Centre in Gwalior in May 2026, one campaign brought in 1,283 parent enquiries at ₹25.52 per lead. That's 44% cheaper per lead than the trial campaign before it.",
+  summary:
+    "One Meta campaign brought in 1,283 parent enquiries for the launch of Da One Sports' Gwalior centre in May 2026, at a 44% lower cost per lead than the trial.",
   fullVideo: {
     src: "/case-studies/da-one-sports-16x9.mp4",
     poster: "/case-studies/da-one-sports-thumb.jpg",

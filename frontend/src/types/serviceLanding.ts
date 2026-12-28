@@ -60,21 +60,21 @@ export interface ServiceCta {
 }
 
 export interface ServiceHeroContent {
+  /** Four to six words. */
   heading: string;
   headingUnderline?: string;
-  directAnswer: string;
-  highlights: string[];
-  ctaLabel: string;
-  /** Where the button goes. The form beside the heading by default. */
-  ctaHref?: string;
+  /** One or two short sentences under the heading. */
+  line: string;
   /**
-   * "agents" shows the ring of agents beside the heading instead of the short
-   * form. The full form stays at the bottom of the page.
+   * A silent loop from public/service-videos, shown beside the text. Without
+   * one the hero shows the short enquiry form.
    */
-  visual?: "agents";
-  secondaryLink?: ServiceCta;
-  /** Short line beside the button. */
-  ctaNote?: string;
+  video?: string;
+  /** The longer introduction, in its own section under the hero. */
+  intro?: { text: string; points: string[] };
+  ctaLabel: string;
+  /** Where the button goes. The enquiry form by default. */
+  ctaHref?: string;
 }
 
 export interface ServiceClientStripContent {

@@ -41,13 +41,12 @@ export const agenticAiContent: ServicePageContent = {
     ],
   },
   hero: {
-    heading: "Agentic AI company in Chennai. AI\u00a0agents for every team.",
-    headingUnderline: "every team.",
-    directAnswer: "We build AI agents that do the repeat work in HR, sales, finance and marketing, inside the tools you already use. Your people approve what matters.",
-    highlights: [],
+    heading: "Agentic AI company in Chennai",
+    headingUnderline: "in Chennai",
+    line: "We build AI agents that do the repeat work in HR, sales, finance and marketing, inside the tools you already use. Your people approve what matters.",
+    video: "ai-agent-development",
     ctaLabel: "Book a free 30-minute call",
     ctaHref: "/booking",
-    visual: "agents",
   },
   sections: [
     {
@@ -405,6 +404,15 @@ export const agenticAiContent: ServicePageContent = {
         {
           label: "Da One Sports",
           href: "/case-studies/da-one-sports",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "AI readiness check",
+          href: "/tools/ai-readiness-check/",
         },
       ],
     },

@@ -8,7 +8,7 @@ export const performanceMarketingContent: ServicePageContent = {
   identity: {
     slug: "performance-marketing",
     name: "Performance marketing",
-    eyebrow: "Performance marketing · Google · Meta · LinkedIn",
+    eyebrow: "Performance marketing",
   },
   seo: {
     title: "Performance Marketing Agency in Chennai | EyeLevel",
@@ -38,14 +38,18 @@ export const performanceMarketingContent: ServicePageContent = {
     ],
   },
   hero: {
-    heading: "Performance marketing agency in Chennai for Google, Meta and LinkedIn ads",
-    headingUnderline: "Google, Meta and LinkedIn ads",
-    directAnswer: "EyeLevel Growth Studio is a performance marketing agency in Chennai. We plan, build and run Google Ads, Meta ads and LinkedIn ads for brands in India, the UAE and the US, and we track every campaign from the first click to the sale. For Da One Sports, one Meta lead campaign brought in 1,283 parent enquiries. Book a free 30-minute call to start.",
-    highlights: [
-      "One team for Google, Meta and LinkedIn",
-      "Flat monthly fee, not a percentage of your ad spend",
-      "Tracking in place before you spend a rupee",
-    ],
+    heading: "Performance marketing agency in Chennai",
+    headingUnderline: "in Chennai",
+    line: "Google, Meta and LinkedIn ads run by one Chennai team, tracked from the first click to the sale.",
+    video: "performance-marketing",
+    intro: {
+      text: "EyeLevel Growth Studio is a performance marketing agency in Chennai. We plan, build and run Google Ads, Meta ads and LinkedIn ads for brands in India, the UAE and the US, and we track every campaign from the first click to the sale. For Da One Sports, one Meta lead campaign brought in 1,283 parent enquiries. Book a free 30-minute call to start.",
+      points: [
+        "One team for Google, Meta and LinkedIn",
+        "Flat monthly fee, not a percentage of your ad spend",
+        "Tracking in place before you spend a rupee",
+      ],
+    },
     ctaLabel: "Get a free ad account review",
   },
   clients: {
@@ -385,6 +389,19 @@ export const performanceMarketingContent: ServicePageContent = {
         {
           label: "Web development",
           href: "/services/web-development",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "Google Ads audit",
+          href: "/tools/google-ads-audit/",
+        },
+        {
+          label: "Google and Meta ads cost calculator",
+          href: "/tools/ads-cost-calculator/",
         },
       ],
     },

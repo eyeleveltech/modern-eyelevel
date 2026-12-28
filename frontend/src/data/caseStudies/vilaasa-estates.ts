@@ -12,9 +12,10 @@ export const vilaasaEstates: CaseStudy = {
   },
   breadcrumb: "Vilaasa Estates",
   eyebrow: "Web development",
-  heading: "Vilaasa Estates: a luxury real estate website for Dubai and India",
+  heading: "Vilaasa Estates: a luxury real estate website",
   headingUnderline: "luxury real estate",
-  summary: "Vilaasa Estates sells luxury homes in Dubai and real estate and franchise investments in India from its Chennai office. EyeLevel Growth Studio designed and built vilaasaestates.com to serve both markets. The website has live listings, prices in rupees, dollars and dirhams, a Wealth Projector, OTP-verified enquiries and online site visit booking. Everything runs from one admin dashboard.",
+  summary:
+    "We designed and built vilaasaestates.com for buyers in Dubai and India, with live listings, prices in three currencies and online site visit booking.",
   fullVideo: {
     src: "/case-studies/vilaasa-estates-16x9.mp4",
     poster: "/case-studies/vilaasa-estates-thumb.jpg",

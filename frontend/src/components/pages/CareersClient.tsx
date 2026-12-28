@@ -243,14 +243,12 @@ export default function CareersClient({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="type-lead max-w-3xl mx-auto"
+            className="type-lead mx-auto max-w-[38rem] text-balance"
             style={{ color: "rgba(248, 255, 232, 0.85)" }}
           >
-            EyeLevel Growth Studio is hiring marketers, video editors, designers
-            and developers in Chennai. You&apos;ll work on real client brands,
-            not practice projects: hospitals, D2C brands, sports leagues and
-            companies abroad. We hire full-time staff and interns. See the open
-            roles below, or send a general application.
+            We&apos;re hiring marketers, video editors, designers and developers
+            in Chennai. You&apos;ll work on real client brands, not practice
+            projects.
           </motion.p>
         </div>
       </section>
@@ -528,7 +526,7 @@ export default function CareersClient({
               size="lg"
               className="group px-10 py-7 text-base md:text-lg font-semibold"
             >
-              <Link href="/careers/general-application">
+              <Link href="/apply">
                 Send a general application
                 <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
               </Link>

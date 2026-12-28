@@ -20,7 +20,7 @@ export type SeoInput = {
 const DEFAULT_TITLE = "EyeLevel Growth Studio - Digital Marketing & Creative Studio";
 const DEFAULT_DESCRIPTION =
   "Chennai-based growth studio for digital marketing, branding, events, photography and video production. Helping startups, luxury & tech brands scale globally.";
-const DEFAULT_IMAGE = "https://theeyelevelstudio.com/eyelevel_favicon_512_512.png";
+const DEFAULT_IMAGE = "https://theeyelevelstudio.com/og/eyelevel-1200x630.png";
 
 export function buildMetadata({
   title = DEFAULT_TITLE,
@@ -62,6 +62,10 @@ export function buildMetadata({
           url: resolvedImage,
           secureUrl: resolvedImage,
           alt: resolvedImageAlt,
+          // Other images come in different sizes, so only state the known one.
+          ...(resolvedImage === DEFAULT_IMAGE
+            ? { width: 1200, height: 630 }
+            : {}),
         },
       ],
     },

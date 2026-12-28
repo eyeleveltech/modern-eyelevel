@@ -12,7 +12,7 @@ export const eventManagementContent: ServicePageContent = {
   identity: {
     slug: "event-management",
     name: "Event management",
-    eyebrow: "Event management · Chennai · events across India",
+    eyebrow: "Event management",
   },
   seo: {
     title: "Event Management Company in Chennai | EyeLevel",
@@ -43,18 +43,17 @@ export const eventManagementContent: ServicePageContent = {
   },
   hero: {
     heading: "Event management company in Chennai",
-    headingUnderline: "company in Chennai",
-    directAnswer: "EyeLevel Growth Studio is an event management company in Chennai. We plan and run sports leagues, corporate events, award nights, product launches and conferences across India. We ran Cavin’s TNPPL Season 2, a 12-team pickleball league at Express Avenue Mall. We also handle the marketing: sponsors, event branding, ticket and registration campaigns, photo and video crews, and content after the day.",
-    highlights: [
-      "One team from the first idea to the final highlight reel",
-      "We find new sponsors and look after the ones you have",
-      "We promote your event before, during and after the day",
-    ],
-    ctaLabel: "Plan my event",
-    secondaryLink: {
-      label: "See events we’ve run",
-      href: "#events-we-run",
+    headingUnderline: "in Chennai",
+    line: "Sports leagues, corporate events, award nights and launches, planned, run and promoted by one team.",
+    intro: {
+      text: "EyeLevel Growth Studio is an event management company in Chennai. We plan and run sports leagues, corporate events, award nights, product launches and conferences across India. We ran Cavin’s TNPPL Season 2, a 12-team pickleball league at Express Avenue Mall. We also handle the marketing: sponsors, event branding, ticket and registration campaigns, photo and video crews, and content after the day.",
+      points: [
+        "One team from the first idea to the final highlight reel",
+        "We find new sponsors and look after the ones you have",
+        "We promote your event before, during and after the day",
+      ],
     },
+    ctaLabel: "Plan my event",
   },
   clients: {
     heading: "Events, partners and sponsors we’ve worked with",
@@ -379,6 +378,15 @@ export const eventManagementContent: ServicePageContent = {
         {
           label: "Performance marketing",
           href: "/services/performance-marketing",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "Event budget planner",
+          href: "/tools/event-budget-planner/",
         },
       ],
     },

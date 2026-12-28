@@ -74,19 +74,15 @@ export default function CaseStudiesPage() {
             <AnimatedHeroHeading
               as="h1"
               words={buildHeroHeadingWords(
-                "Case studies: work we’ve done for brands in India and the UAE",
+                "Case studies from India and the UAE",
                 "India and the UAE",
               )}
-              className="mt-0 gap-x-3 pt-1 text-2xl sm:text-3xl md:mt-0 md:text-5xl lg:text-6xl"
+              className="mt-0 gap-x-3 pt-1 gap-y-0 text-[min(1.75rem,7vw)] leading-[1.1] sm:text-5xl md:mt-0 md:text-5xl lg:text-6xl"
             />
             <div className="mx-auto my-6 h-1 w-20 rounded-full bg-primary opacity-50" />
-            <p className="type-lead mx-auto max-w-3xl text-foreground/85">
-              These are real projects from EyeLevel Growth Studio, our Chennai
-              agency. Each case study has the video we made, a short version for
-              social media and a plain account of what we did. You’ll find a
-              sports body’s Instagram, a luxury property website, a brand
-              identity, Meta lead ads for a cricket academy and an AI documentary
-              for a newspaper’s 75th year.
+            <p className="type-lead mx-auto max-w-[38rem] text-balance text-foreground/85">
+              Real projects from our Chennai agency. Each one has the video we
+              made and a plain account of what we did.
             </p>
           </div>
         </section>

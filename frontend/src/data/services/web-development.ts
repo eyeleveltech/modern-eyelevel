@@ -7,7 +7,7 @@ export const webDevelopmentContent: ServicePageContent = {
   identity: {
     slug: "web-development",
     name: "Web development",
-    eyebrow: "Shopify · WordPress · Next.js and React · Chennai",
+    eyebrow: "Web development",
   },
   seo: {
     title: "Web Development Company in Chennai | EyeLevel",
@@ -37,13 +37,17 @@ export const webDevelopmentContent: ServicePageContent = {
   },
   hero: {
     heading: "Web development company in Chennai",
-    headingUnderline: "company in Chennai",
-    directAnswer: "EyeLevel Growth Studio is a web development and website design company in Chennai. We build Shopify stores, Next.js and React websites and WordPress sites for brands in India and the UAE. We built the VOSO Sports Shopify store, with AI product images for 150 colours, and the Vilaasa Estates property site for Dubai and India. We also run ads and SEO, so your site is built to bring in leads from launch.",
-    highlights: [
-      "Design, build, SEO and tracking from one team",
-      "The code, domain and hosting sit in your name",
-      "Fast pages, clean URLs and schema on every build",
-    ],
+    headingUnderline: "in Chennai",
+    line: "Shopify stores, Next.js and React sites and WordPress builds, made to bring in leads.",
+    video: "web-development",
+    intro: {
+      text: "EyeLevel Growth Studio is a web development and website design company in Chennai. We build Shopify stores, Next.js and React websites and WordPress sites for brands in India and the UAE. We built the VOSO Sports Shopify store, with AI product images for 150 colours, and the Vilaasa Estates property site for Dubai and India. We also run ads and SEO, so your site is built to bring in leads from launch.",
+      points: [
+        "Design, build, SEO and tracking from one team",
+        "The code, domain and hosting sit in your name",
+        "Fast pages, clean URLs and schema on every build",
+      ],
+    },
     ctaLabel: "Tell us what you need",
   },
   clients: {
@@ -350,6 +354,19 @@ export const webDevelopmentContent: ServicePageContent = {
         {
           label: "Custom software and CRM",
           href: "/services/custom-software-development",
+        },
+      ],
+    },
+    {
+      label: "Free tools",
+      links: [
+        {
+          label: "Website and Shopify audit",
+          href: "/tools/website-audit/",
+        },
+        {
+          label: "Website and app cost calculator",
+          href: "/tools/website-app-cost-calculator/",
         },
       ],
     },

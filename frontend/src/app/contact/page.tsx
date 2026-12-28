@@ -27,7 +27,6 @@ export const metadata: Metadata = buildMetadata({
     "EyeLevel Growth Studio contact",
     "hire marketing agency Chennai",
   ],
-  image: "https://theeyelevelstudio.com/og/contact-1200x630.png",
   canonical: "https://theeyelevelstudio.com/contact",
   url: "https://theeyelevelstudio.com/contact",
 });

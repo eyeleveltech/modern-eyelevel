@@ -12,9 +12,10 @@ export const tnpaSocialMedia: CaseStudy = {
   },
   breadcrumb: "Tamil Nadu Pickleball Association",
   eyebrow: "Social media management",
-  heading: "Tamil Nadu Pickleball Association: Instagram management from April to December 2026",
+  heading: "Tamil Nadu Pickleball Association: Instagram management",
   headingUnderline: "Instagram management",
-  summary: "EyeLevel Growth Studio ran Instagram for the Tamil Nadu Pickleball Association (TNPA) from April to December 2026. The account went from 3 posts a month to 210 in September, when we covered Cavin's TNPPL Season 2 live from Express Avenue, Chennai. TNPA's own 414 posts drew 3.7 million views.",
+  summary:
+    "We ran TNPA's Instagram from April to December 2026. It went from 3 posts a month to 210 in September, and TNPA's own posts drew 3.7 million views.",
   fullVideo: {
     src: "/case-studies/tnpa-social-media-16x9.mp4",
     poster: "/case-studies/tnpa-social-media-thumb.jpg",

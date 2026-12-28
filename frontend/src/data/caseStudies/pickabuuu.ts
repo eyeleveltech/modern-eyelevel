@@ -12,9 +12,10 @@ export const pickabuuu: CaseStudy = {
   },
   breadcrumb: "Pickabuuu",
   eyebrow: "Brand identity and UI",
-  heading: "Pickabuuu: brand identity, brand manual and website UI for an Indian gift registry",
-  headingUnderline: "brand manual",
-  summary: "EyeLevel Growth Studio designed the brand identity and website UI for Pickabuuu, a free wishlist and gift registry for Indian celebrations. We created the logo, colour and type system, a 19-section brand manual, 20 launch posts and every screen of pickabuuu.com. Everything follows the same design rules.",
+  heading: "Pickabuuu: brand identity and website UI",
+  headingUnderline: "website UI",
+  summary:
+    "We designed the logo, brand manual, launch posts and every screen of pickabuuu.com, a free wishlist and gift registry for Indian celebrations.",
   fullVideo: {
     src: "/case-studies/pickabuuu-16x9.mp4",
     poster: "/case-studies/pickabuuu-thumb.jpg",

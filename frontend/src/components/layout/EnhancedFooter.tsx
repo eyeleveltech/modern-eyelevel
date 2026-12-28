@@ -50,6 +50,7 @@ const footerLinks = [
       { label: "About", href: "/about" },
       { label: "Careers", href: "/careers" },
       { label: "Blog", href: "/blog" },
+      { label: "Free tools", href: "/tools/" },
       { label: "Book a call", href: "/booking" },
       { label: "Contact", href: "/contact" },
     ],
