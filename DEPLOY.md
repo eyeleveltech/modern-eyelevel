@@ -351,6 +351,8 @@ Expected status codes:
 
 Then send one test enquiry from the Contact page and one from a service page, and check that both appear in `/admin/leads`.
 
+To check the chat's knowledge, add an entry in `/admin/chat-knowledge`, wait a minute, then ask the website chat about it. Delete the entry afterwards.
+
 Check logs if anything misbehaves:
 ```bash
 pm2 logs eyelevel-cms-api --lines 30 --nostream
@@ -365,6 +367,7 @@ pm2 logs eyelevel-web --lines 30 --nostream
 | --- | --- |
 | `Error: P1000: Authentication failed` on `prisma migrate deploy` | Stale `DATABASE_URL` exported in shell (from `source .env`). Run `unset DATABASE_URL` and retry. Confirm `grep -c '^DATABASE_URL=' backend/.env` is `1`. |
 | **`Failed to fetch`** on `/admin/login` | `NEXT_PUBLIC_API_URL` in `frontend/.env.local` was missing or pointed to `localhost:4000` during `npm run build`. Set `NEXT_PUBLIC_API_URL="https://theeyelevelstudio.com/api"`, then run `cd frontend && npm run build && pm2 restart eyelevel-web --update-env`. |
+| The chat doesn't use entries from `/admin/chat-knowledge` | Run `pm2 logs eyelevel-web --lines 30 --nostream` and look for `Could not load the chat knowledge`. `401` means `INTERNAL_API_SECRET` differs between `backend/.env` and `frontend/.env.local`. No message at all usually means it is missing from `frontend/.env.local`. Fix it, then restart both apps with `--update-env`. |
 | `/images/...` returns **`404`** | `ProxyPass /images !` is placed **after** `ProxyPass /` in Apache. Move it above `ProxyPass /` and reload Apache. |
 | `/images/...` returns **`403`** | Missing read permission on assets folder. Run `chmod -R a+rX /var/www/html/modern-eyelevel/frontend/src/assets/content`. |
 | `/blog` shows stale/empty list right after seeding | Cached ISR response. Run `pm2 restart eyelevel-web` and hard-refresh (`Ctrl+Shift+R`). |

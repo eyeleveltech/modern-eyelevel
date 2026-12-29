@@ -1,10 +1,11 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
-export type Chunk = { page: string; heading: string; text: string };
+export type Chunk = { page: string; heading: string; text: string; fromTeam?: boolean };
 type Indexed = Chunk & { tf: Map<string, number>; length: number };
 
 const MAX_CHARS = 1400;
+const TEAM_BOOST = 1.5; // entries from the admin panel are newer than the website text
 const STOP = new Set(
   "a an and are as at be but by can do does for from has have how i if in is it its me my of on or our so that the their them they this to was we what when which who why will with you your".split(" "),
 );
@@ -84,22 +85,25 @@ export class SearchIndex {
           const idf = Math.log(1 + (this.chunks.length - df + 0.5) / (df + 0.5));
           score += (idf * f * (k1 + 1)) / (f + k1 * (1 - b + (b * c.length) / this.avgLength));
         }
-        return { c, score };
+        return { c, score: c.fromTeam ? score * TEAM_BOOST : score };
       })
       .filter((r) => r.score > 0)
       .sort((x, y) => y.score - x.score)
       .slice(0, limit)
-      .map(({ c }) => ({ page: c.page, heading: c.heading, text: c.text }));
+      .map(({ c }) => ({ page: c.page, heading: c.heading, text: c.text, ...(c.fromTeam && { fromTeam: true }) }));
   }
 }
 
+let cachedChunks: Chunk[] | undefined;
 let cached: SearchIndex | undefined;
 
-export function siteIndex(): SearchIndex {
-  if (!cached) {
+export function siteChunks(): Chunk[] {
+  if (!cachedChunks) {
     const dir = path.join(process.cwd(), "content", "growth-monster");
     const files = readdirSync(dir).filter((f) => f.endsWith(".md")).sort();
-    cached = new SearchIndex(files.flatMap((f) => chunkPage(readFileSync(path.join(dir, f), "utf8"))));
+    cachedChunks = files.flatMap((f) => chunkPage(readFileSync(path.join(dir, f), "utf8")));
   }
-  return cached;
+  return cachedChunks;
 }
+
+export const siteIndex = (): SearchIndex => (cached ??= new SearchIndex(siteChunks()));

@@ -2,8 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
+import { currentIndex } from "./knowledge.ts";
 import { SYSTEM_PROMPT } from "./prompt.ts";
-import { siteIndex } from "./search.ts";
 import { leadSchema, saveLead, saveUnanswered } from "./store.ts";
 
 type Message = Anthropic.Beta.Messages.BetaMessageParam;
@@ -36,7 +36,7 @@ const text = (description: string) => ({ type: "string" as const, description })
 const TOOLS: Anthropic.Beta.Messages.BetaTool[] = [
   {
     name: "search_site",
-    description: "Search EyeLevel's approved website content: services, process, FAQs, about, contact, careers and case studies.",
+    description: "Search EyeLevel's approved website content: services, process, FAQs, about, contact, careers, case studies and free tools.",
     input_schema: { type: "object", properties: { query: text("What to look for, in English") }, required: ["query"] },
   },
   {
@@ -57,20 +57,38 @@ const TOOLS: Anthropic.Beta.Messages.BetaTool[] = [
   },
   {
     name: "note_unanswered",
-    description: "Note a question about EyeLevel that the website content does not answer, so the team can add it.",
+    description: "Note a question about EyeLevel that the website content does not answer, so it can be added later. Nobody is told about it.",
     input_schema: { type: "object", properties: { question: text("The question, in English, without personal details") }, required: ["question"] },
   },
 ];
 
+const SCRIPTS: [RegExp, string][] = [
+  [/\p{Script=Tamil}/u, "Tamil"],
+  [/\p{Script=Devanagari}/u, "Hindi"],
+  [/\p{Script=Telugu}/u, "Telugu"],
+  [/\p{Script=Malayalam}/u, "Malayalam"],
+  [/\p{Script=Kannada}/u, "Kannada"],
+  [/\p{Script=Arabic}/u, "Arabic or Urdu"],
+];
+
+/** Search results are in English, which pulls the reply into English too, so this sits right after them. */
+export function replyLanguage(visitorText: string): string {
+  const name = SCRIPTS.find(([script]) => script.test(visitorText))?.[1];
+  return name
+    ? `The visitor wrote in ${name}. Write every sentence of your reply in ${name}, in ${name} letters. Only service names, brand names and links may stay in English.`
+    : "Reply in the language and the letters of the visitor's last message, not in the language of these results.";
+}
+
 const querySchema = z.object({ query: z.string().trim().min(1).max(300) });
 const questionSchema = z.object({ question: z.string().trim().min(1).max(500) });
 
-export async function runTool(name: string, input: unknown): Promise<{ content: string; is_error?: boolean }> {
+export async function runTool(name: string, input: unknown, visitorText = ""): Promise<{ content: string; is_error?: boolean }> {
   try {
     if (name === "search_site") {
-      const hits = siteIndex().search(querySchema.parse(input).query);
-      if (!hits.length) return { content: "No match in the website content." };
-      return { content: hits.map((h) => `<result page="${h.page}" section="${h.heading}">\n${h.text}\n</result>`).join("\n") };
+      const hits = (await currentIndex()).search(querySchema.parse(input).query);
+      if (!hits.length) return { content: `No match in the website content.\n${replyLanguage(visitorText)}` };
+      const results = hits.map((h) => `<result page="${h.page}" section="${h.heading}"${h.fromTeam ? ' source="team"' : ""}>\n${h.text}\n</result>`).join("\n");
+      return { content: `${results}\n${replyLanguage(visitorText)}` };
     }
     if (name === "save_lead") {
       await saveLead(leadSchema.parse(input));
@@ -78,7 +96,7 @@ export async function runTool(name: string, input: unknown): Promise<{ content: 
     }
     if (name === "note_unanswered") {
       await saveUnanswered(questionSchema.parse(input).question);
-      return { content: "Noted." };
+      return { content: "Recorded for later. Nobody was told, so don't say it was passed on. Offer the phone number, the email, or to take their details." };
     }
     return { content: `There is no tool called ${name}.`, is_error: true };
   } catch (err) {
@@ -145,7 +163,7 @@ export async function answer(session: Session, userText: string, onText: (t: str
       const results: Anthropic.Beta.Messages.BetaToolResultBlockParam[] = [];
       for (const block of message.content) {
         if (block.type !== "tool_use") continue;
-        results.push({ type: "tool_result", tool_use_id: block.id, ...(await runTool(block.name, block.input)) });
+        results.push({ type: "tool_result", tool_use_id: block.id, ...(await runTool(block.name, block.input, userText)) });
       }
       session.messages.push({ role: "user", content: results });
     }

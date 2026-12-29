@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { LeadSourceType, Prisma, WebhookStatus } from "@prisma/client";
-import { env } from "../config/env.js";
+import { isTrustedInternalCall } from "../lib/internalAuth.js";
 import {
   buildLegacyLeadPayload,
   cleanOptional,
@@ -20,13 +20,6 @@ const leadsRateLimiter = createRateLimiter({
   maxRequests: 10,
   message: "Too many requests. Please wait a minute and try again.",
 });
-
-function isTrustedInternalCall(req: { headers: Record<string, unknown> }): boolean {
-  const configured = env.INTERNAL_API_SECRET.trim();
-  if (!configured) return false;
-  const header = req.headers["x-internal-secret"];
-  return typeof header === "string" && header === configured;
-}
 
 /**
  * POST /api/leads

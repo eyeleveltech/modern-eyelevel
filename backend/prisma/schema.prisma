@@ -313,6 +313,16 @@ model BookingNote {
   @@index([bookingId, createdAt])
 }
 
+model ChatKnowledge {
+  id            String   @id @default(cuid())
+  title         String
+  content       String   @db.Text
+  isActive      Boolean  @default(true)
+  updatedByName String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
 model RecruitmentApiKey {
   id            String     @id @default(cuid())
   name          String

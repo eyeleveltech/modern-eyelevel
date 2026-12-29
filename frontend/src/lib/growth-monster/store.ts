@@ -25,19 +25,21 @@ async function append(file: string, record: object) {
   await appendFile(path.join(/*turbopackIgnore: true*/ dir, file), line, { mode: 0o600 });
 }
 
-export async function saveLead(lead: Lead) {
-  const backendBase = (
+export const backendBase = () =>
+  (
     process.env.BACKEND_API_URL ||
     process.env.INTERNAL_API_URL ||
     process.env.NEXT_PUBLIC_API_URL ||
     "http://localhost:4000/api"
   ).replace(/\/$/, "");
+
+export async function saveLead(lead: Lead) {
   const internalSecret = process.env.INTERNAL_API_SECRET?.trim();
 
   // Save to the backend PostgreSQL DB (which also forwards to n8n in the background).
   // Fall back to local leads.jsonl only if the backend is unreachable.
   try {
-    const res = await fetch(`${backendBase}/leads`, {
+    const res = await fetch(`${backendBase()}/leads`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
