@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import {
@@ -8,6 +9,7 @@ import {
   webPageSchema,
 } from "@/hooks/schemas";
 import { buildMetadata } from "@/lib/seo";
+import { servicePhotos } from "@/data/servicePhotos";
 import type { ServicePageContent, ServiceSection } from "@/types/serviceLanding";
 import { ServiceAgentIndex } from "./ServiceAgentIndex";
 import { ServiceAgentsSection } from "./ServiceAgentsSection";
@@ -133,6 +135,7 @@ function Section({
 export function ServicePage({ content }: { content: ServicePageContent }) {
   const { identity, hero, sections, form } = content;
   const surfaces = surfacesFor(sections.length);
+  const photo = servicePhotos[identity.slug];
 
   return (
     <>
@@ -163,6 +166,17 @@ export function ServicePage({ content }: { content: ServicePageContent }) {
           {hero.intro ? <ServiceIntroSection intro={hero.intro} /> : null}
 
           <ServiceClientStrip clients={content.clients} />
+          {photo && (
+            <div className="bg-forest-deep px-4 py-10 md:py-14">
+              <Image
+                {...photo}
+                width={1200}
+                height={800}
+                sizes="(min-width: 1152px) 1024px, 100vw"
+                className="mx-auto aspect-[3/2] w-full max-w-5xl rounded-3xl object-cover md:aspect-video"
+              />
+            </div>
+          )}
 
           {sections.map((section, idx) => (
             <Section key={idx} section={section} surface={surfaces[idx]} />

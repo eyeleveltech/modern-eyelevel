@@ -1,16 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AgentOrbit } from "@/components/services/AgentOrbit";
 import { StarLabel } from "@/components/shared/StarLabel";
 import { Button } from "@/components/ui/button";
 import { agents, starService } from "@/data/serviceCatalog";
+import { servicePhotos } from "@/data/servicePhotos";
 
 /** The star service. Pointing at an agent in the list lights it in the ring. */
 const StarService = () => {
   const [active, setActive] = useState<number | null>(null);
+  const photo = servicePhotos["agentic-ai"];
 
   return (
     <section id="star-service" className="section-pad relative bg-forest-deep">
@@ -21,6 +24,15 @@ const StarService = () => {
           <p className="type-body mt-5 max-w-[60ch] text-foreground/85">
             {starService.intro}
           </p>
+          {photo && (
+            <Image
+              {...photo}
+              width={1200}
+              height={800}
+              sizes="(min-width: 1024px) 550px, 100vw"
+              className="mt-8 aspect-[3/2] w-full rounded-3xl object-cover"
+            />
+          )}
           <AgentOrbit
             active={active}
             className="mx-auto mt-10 hidden w-full max-w-[24rem] lg:block"

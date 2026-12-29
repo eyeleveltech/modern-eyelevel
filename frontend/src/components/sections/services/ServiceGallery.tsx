@@ -14,6 +14,7 @@ import {
 interface MediaItem {
   src: string;
   type: "image" | "video";
+  alt?: string;
 }
 
 interface ServiceGalleryProps {
@@ -240,7 +241,7 @@ const ServiceGallery = ({
           <img
             key={`image-${currentIndex}`}
             src={currentItem.src}
-            alt={`${title} - Image ${currentIndex + 1}`}
+            alt={currentItem.alt ?? `${title} - Image ${currentIndex + 1}`}
             title={`${title} - Image ${currentIndex + 1}`}
             className="absolute inset-0 w-full h-full object-cover"
             loading="lazy"

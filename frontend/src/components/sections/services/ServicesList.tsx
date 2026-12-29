@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ServiceGallery from "@/components/sections/services/ServiceGallery";
 import { serviceCatalog } from "@/data/serviceCatalog";
+import { servicePhotos } from "@/data/servicePhotos";
 
 import influencerCelebrityImg from "@/assets/pages/services/showcase/social-reels.webp";
 import celebrityEvent from "@/assets/pages/services/showcase/social-feed.webp";
@@ -15,51 +16,50 @@ import perf_mark_01 from "@/assets/pages/services/performance-marketing-1.webp";
 import perf_mark_02 from "@/assets/pages/services/performance-marketing-2.webp";
 import perf_mark_03 from "@/assets/pages/services/performance-marketing-3.webp";
 import aiseo_1 from "@/assets/pages/services/aiseo_3.webp";
-import aiseo_2 from "@/assets/pages/services/aiseo_2.webp";
 import meeting from "@/assets/pages/services/meeting.webp";
 import pickleball from "@/assets/pages/industries/pickleball.webp";
-import production_1 from "@/assets/pages/services/content-production-1.webp";
-import production_2 from "@/assets/pages/services/content-production-2.webp";
-import production_3 from "@/assets/pages/services/content-production-3.webp";
 import web_1 from "@/assets/pages/services/web-design-1.webp";
 import web_2 from "@/assets/pages/services/web-design-2.webp";
 import web_3 from "@/assets/pages/services/web-design-3.webp";
 import web_4 from "@/assets/pages/services/web-design-4.webp";
-import app_1 from "@/assets/content/works/misc/print_2.webp";
-import game_1 from "@/assets/content/works/misc/brand_1.webp";
 import martechGallery1 from "@/assets/pages/services/martech-gallery-1.webp";
 import martechGallery2 from "@/assets/pages/services/martech-gallery-2.webp";
 import revenueattribution_2 from "@/assets/pages/services/revenueattribution_2.webp";
 
-const images: Record<string, string[]> = {
+const galleryImages: Partial<Record<string, string[]>> = {
   "performance-marketing": [perf_mark_01, perf_mark_02, perf_mark_03],
-  "chatgpt-ads": [aiseo_2],
   "social-media-management": [influencerCelebrityImg, celebrityEvent, social],
   "seo-aeo-geo": [aiseo_1, social_1],
   "event-management": [meeting, pickleball],
-  "ai-video-production": [production_1, production_2, production_3],
+  "ai-video-production": ["/case-studies/dinamalar-ai-film-thumb.jpg"],
   "web-development": [web_1, web_2, web_3, web_4],
-  "app-development": [app_1],
-  "game-development": [game_1],
   "ai-agent-development": [martechGallery1],
   "custom-software-development": [martechGallery2, revenueattribution_2],
 };
 
 // Names, groups and "What you get" text come from the shared service catalog.
-const services = serviceCatalog.map((service, index) => ({
-  id: index + 1,
-  title: service.name,
-  description: (
-    <>
-      <strong className="text-white">{service.group}</strong>
-      <br /><br />
-      <span className="text-primary font-semibold">What you get:</span> {service.whatYouGet}
-    </>
-  ),
-  media: images[service.slug].map((src) => ({ src, type: "image" as const })),
-  bgColor: index % 2 === 0 ? "#1a2f28" : "#0D1F1A",
-  cta: { text: "Learn More", link: service.href, label: `Learn more about ${service.name}` },
-}));
+const services = serviceCatalog.map((service, index) => {
+  const photo = servicePhotos[service.slug];
+  const gallery = galleryImages[service.slug] ?? [];
+
+  return {
+    id: index + 1,
+    title: service.name,
+    description: (
+      <>
+        <strong className="text-white">{service.group}</strong>
+        <br /><br />
+        <span className="text-primary font-semibold">What you get:</span> {service.whatYouGet}
+      </>
+    ),
+    media: [
+      ...(photo ? [{ ...photo, type: "image" as const }] : []),
+      ...gallery.map((src) => ({ src, type: "image" as const })),
+    ],
+    bgColor: index % 2 === 0 ? "#1a2f28" : "#0D1F1A",
+    cta: { text: "Learn More", link: service.href, label: `Learn more about ${service.name}` },
+  };
+});
 
 const ServicesList = () => {
   return (

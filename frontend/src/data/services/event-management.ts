@@ -2,9 +2,7 @@ import b2bGallery2Image from "@/assets/content/works/galleries/b2b/b2b-gallery-2
 import eduGallery3Image from "@/assets/content/works/galleries/education/edu-gallery-3.jpg";
 import brand6Image from "@/assets/content/works/misc/brand_6.webp";
 import pickleballImage from "@/assets/pages/industries/pickleball.webp";
-import sportImage from "@/assets/pages/industries/sport.webp";
 import corporateEventsImage from "@/assets/pages/services/showcase/corporate-events.webp";
-import productLaunchesImage from "@/assets/pages/services/showcase/product-launches.webp";
 import { clientBrands } from "@/data/clientBrands";
 import type { ServicePageContent } from "@/types/serviceLanding";
 
@@ -93,12 +91,12 @@ export const eventManagementContent: ServicePageContent = {
         {
           title: "Award ceremonies and recognition nights",
           description: "Nominations, jury process, show flow, stage and screen content, anchors, trophies and the photo and video coverage your winners will share.",
-          image: sportImage,
+          image: "/service-images/event-awards.webp",
         },
         {
           title: "Product and brand launches",
           description: "We treat a launch as a marketing campaign with a live event at its centre and plan both together.",
-          image: productLaunchesImage,
+          image: "/service-images/event-product-launch.webp",
         },
         {
           title: "Conferences, summits and exhibitions",
