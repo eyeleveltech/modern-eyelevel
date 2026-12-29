@@ -321,7 +321,9 @@ curl -I http://127.0.0.1:4310/tools/                         # must say 200
 ```
 If the first line finds no Node, it was installed only for your user (for example with nvm). Install Node 22 for the whole server first, because the service can't use yours.
 
-Then add the two `/tools` lines above to the live Apache file, above `ProxyPass /`, and run the check and reload commands. For later updates, unzip again and run `sudo systemctl restart eyelevel-tools`.
+The website passes `/tools` on to this service itself, so Apache needs no change. The two `/tools` lines in section 4 are optional: they skip that extra step. The website uses `http://127.0.0.1:4310` unless `TOOLS_URL` is set in `frontend/.env.local` before `npm run build`.
+
+If `/tools` shows a server error, the service isn't running: check `sudo systemctl status eyelevel-tools`. If it shows "not found", the website version is older than this change. For later updates, unzip again and run `sudo systemctl restart eyelevel-tools`.
 
 If a checker says "Only public websites can be checked" for our own site, `/etc/hosts` on the server points our domain to a local address.
 

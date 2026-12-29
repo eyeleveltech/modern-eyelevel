@@ -1,3 +1,4 @@
+import brigadeLogo from "@/assets/global/logos/brigade.svg";
 import cavinsLogo from "@/assets/global/logos/cavins.png";
 import dinamalarLogo from "@/assets/global/logos/dinamalar.png";
 import herWillLogo from "@/assets/global/logos/her-will.png";
@@ -30,5 +31,6 @@ export const clientBrands = {
   },
   tnppl: { name: "TNPPL", logo: tnpplLogo },
   daOne: { name: "Da One Sports", logo: daOneLogo },
+  brigade: { name: "Brigade Group", logo: brigadeLogo },
   vilaasa: { name: "Vilaasa Estates", logo: vilaasaLogo },
 } satisfies Record<string, ClientBrand>;

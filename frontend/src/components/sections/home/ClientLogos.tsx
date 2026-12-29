@@ -1,58 +1,64 @@
-import logo_1 from "@/assets/global/logos/logo_1.png";
-import logo_2 from "@/assets/global/logos/logo_2.png";
-import logo_3 from "@/assets/global/logos/logo_3.webp";
-import logo_4 from "@/assets/global/logos/logo_4.png";
-import logo_5 from "@/assets/global/logos/logo_5.png";
-import logo_6 from "@/assets/global/logos/logo_6.png";
-import logo_7 from "@/assets/global/logos/logo_7.png";
-import logo_8 from "@/assets/global/logos/logo_8.png";
-import logo_9 from "@/assets/global/logos/logo_9.png";
-import logo_10 from "@/assets/global/logos/logo_10.png";
-import logo_11 from "@/assets/global/logos/logo_11.png";
-import logo_12 from "@/assets/global/logos/logo_12.png";
-import logo_13 from "@/assets/global/logos/logo_13.png";
-import logo_14 from "@/assets/global/logos/logo_14.png";
-import logo_15 from "@/assets/global/logos/logo_15.png";
-import logo_16 from "@/assets/global/logos/logo_16.png";
-
-import { LOGO_DETAILED, LOGO_WHITE } from "@/lib/logoTone";
+import joyalukkasLogo from "@/assets/global/logos/logo_1.png";
+import heavensElixLogo from "@/assets/global/logos/logo_2.png";
+import ohoKidsLogo from "@/assets/global/logos/logo_3.webp";
+import rizzfittLogo from "@/assets/global/logos/logo_4.png";
+import secretAlchemistLogo from "@/assets/global/logos/logo_5.png";
+import lizaRoyaleLogo from "@/assets/global/logos/logo_7.png";
+import hiLivingLogo from "@/assets/global/logos/logo_8.png";
+import lateenLogo from "@/assets/global/logos/logo_9.png";
+import gatacaLogo from "@/assets/global/logos/logo_10.png";
+import wpplLogo from "@/assets/global/logos/logo_12.png";
+import bengaluruJawansLogo from "@/assets/global/logos/logo_14.png";
+import chennaiSuperChampsLogo from "@/assets/global/logos/logo_15.png";
+import { clientBrands } from "@/data/clientBrands";
 
 const clientLogos = [
-  logo_1,
-  logo_2,
-  logo_3,
-  logo_4,
-  logo_5,
-  logo_6,
-  logo_7,
-  logo_8,
-  logo_9,
-  logo_10,
-  logo_11,
-  logo_12,
-  logo_13,
-  logo_14,
-  logo_15,
-  logo_16,
+  { name: "Joyalukkas", logo: joyalukkasLogo },
+  clientBrands.dinamalar,
+  { name: "Heaven’s Elix", logo: heavensElixLogo },
+  clientBrands.rightHospitals,
+  { name: "Ohokids", logo: ohoKidsLogo },
+  clientBrands.cavins,
+  { name: "Rizzfitt", logo: rizzfittLogo },
+  clientBrands.brigade,
+  clientBrands.voso,
+  { name: "Secret Alchemist", logo: secretAlchemistLogo },
+  clientBrands.herWill,
+  clientBrands.vilaasa,
+  clientBrands.vertx,
+  { name: "Liza Royale", logo: lizaRoyaleLogo },
+  clientBrands.pickabuuu,
+  { name: "Hi Living", logo: hiLivingLogo },
+  { name: "Lateen", logo: lateenLogo },
+  { name: "Gataca", logo: gatacaLogo },
+  clientBrands.tnpa,
+  { name: "Women’s Premier Pickleball League", logo: wpplLogo },
+  clientBrands.tnppl,
+  { name: "Bengaluru Jawans", logo: bengaluruJawansLogo },
+  { name: "Chennai Super Champs", logo: chennaiSuperChampsLogo },
+  clientBrands.daOne,
 ];
-
-const badgeLogos = new Set<string>([
-  logo_11,
-  logo_12,
-  logo_13,
-  logo_14,
-  logo_15,
-]);
 
 /** One slow row of logos. It stops while the pointer is over it. */
 const ClientLogos = () => {
   return (
-    <section className="relative z-10 overflow-hidden bg-forest-deep py-8 text-foreground md:py-10">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 lg:flex-row lg:items-center lg:gap-12">
-        <h2 className="type-label-sm max-w-[13rem] shrink-0">
-          Brands we&rsquo;ve worked with
-        </h2>
-        <div className="group min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+    <section className="relative z-10 bg-forest-deep px-4 pb-10 pt-12 md:px-[5%] md:pb-14 md:pt-[6vw]">
+      <div className="mx-auto max-w-[100rem] overflow-hidden rounded-[2rem] border-[3px] border-brand-black bg-[#f5fbe4] pb-9 pt-10 text-brand-black shadow-[0_8px_0_hsl(var(--brand-black))] md:rounded-[4.5rem] md:pb-[4.5vw] md:pt-[4.7vw]">
+        <div className="mx-auto mb-8 flex items-center justify-center gap-8 px-4 md:mb-[3.25vw] md:px-[7%]">
+          <span aria-hidden="true" className="hidden flex-1 items-center gap-2.5 md:flex">
+            <span className="h-0.5 flex-1 bg-gradient-to-r from-transparent to-brand-black" />
+            <span className="h-3 w-3 rounded-full bg-brand-black" />
+          </span>
+          <h2 className="text-center font-display text-[clamp(1.125rem,3.35vw,4rem)] uppercase leading-none tracking-tight">
+            Brands we&rsquo;ve <br />
+            worked with
+          </h2>
+          <span aria-hidden="true" className="hidden flex-1 items-center gap-2.5 md:flex">
+            <span className="h-3 w-3 rounded-full bg-brand-black" />
+            <span className="h-0.5 flex-1 bg-gradient-to-l from-transparent to-brand-black" />
+          </span>
+        </div>
+        <div className="group overflow-hidden motion-reduce:overflow-x-auto">
           <div className="flex w-max animate-join-league-marquee items-center group-hover:[animation-play-state:paused] motion-reduce:[animation-play-state:paused]">
             {[0, 1, 2].map((group) => (
               // The gap and the trailing padding must stay equal, or the
@@ -60,17 +66,18 @@ const ClientLogos = () => {
               <ul
                 key={group}
                 aria-hidden={group > 0}
-                className="flex shrink-0 items-center gap-14 pr-14"
+                className="flex shrink-0 items-center gap-4 pr-4 md:gap-[1.65vw] md:pr-[1.65vw]"
               >
-                {clientLogos.map((logo, idx) => (
-                  <li key={idx} className="flex h-16 items-center">
+                {clientLogos.map(({ name, logo }) => (
+                  <li
+                    key={name}
+                    className="flex h-24 w-40 items-center justify-center rounded-2xl bg-white md:h-[clamp(7rem,9vw,10rem)] md:w-[clamp(11rem,14.65vw,16.25rem)] md:rounded-[1.875rem]"
+                  >
                     <img
                       loading="lazy"
                       src={logo}
-                      alt={group > 0 ? "" : "Client logo"}
-                      className={`max-h-16 max-w-[9rem] object-contain ${
-                        badgeLogos.has(logo) ? LOGO_DETAILED : LOGO_WHITE
-                      }`}
+                      alt={group > 0 ? "" : name}
+                      className="h-auto max-h-[65%] w-auto max-w-[76%] object-contain"
                     />
                   </li>
                 ))}

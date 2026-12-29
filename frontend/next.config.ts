@@ -1,6 +1,18 @@
 import type { NextConfig } from "next";
 
+// The free tools run as their own program (section 4A in DEPLOY.md).
+const TOOLS_URL = (process.env.TOOLS_URL || "http://127.0.0.1:4310").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
+  // Tool pages need their closing slash. The first redirect below removes it everywhere else.
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      { source: "/tools/", destination: `${TOOLS_URL}/tools/` },
+      { source: "/tools/:path*/", destination: `${TOOLS_URL}/tools/:path*/` },
+      { source: "/tools/:path*", destination: `${TOOLS_URL}/tools/:path*` },
+    ];
+  },
   serverExternalPackages: ["@anthropic-ai/sdk"],
   outputFileTracingIncludes: { "/api/chat": ["./content/growth-monster/**"] },
   images: {
@@ -23,6 +35,8 @@ const nextConfig: NextConfig = {
     // Each entry: [source, destination]. All are permanent (301/308).
     // Destinations point straight at the final page so there are no chains.
     const map: Array<[string, string]> = [
+      ["/:path((?!tools(?:/|$)).+)/", "/:path"],
+
       // Industry pages were removed (the site does not sell by industry).
       ["/industries", "/services"],
       ["/industries/:path*", "/services"],

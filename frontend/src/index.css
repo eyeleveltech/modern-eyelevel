@@ -332,7 +332,7 @@
 }
 
 .animate-join-league-marquee {
-  animation: join-league-marquee 80s linear infinite;
+  animation: join-league-marquee 120s linear infinite;
   backface-visibility: hidden;
   will-change: transform;
 }
