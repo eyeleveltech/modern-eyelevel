@@ -32,7 +32,7 @@ const Hero = () => {
     lottieRef.current?.goToAndPlay(0, true);
   };
 
-  // Plays again each time the visitor scrolls back up to the hero.
+  // Plays once on arrival, and again each time the visitor scrolls back up.
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
@@ -68,9 +68,6 @@ const Hero = () => {
           className="hero-rise font-dela uppercase leading-[0.95] tracking-tight text-primary"
         >
           <span
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") play();
-            }}
             className="relative inline-block text-[min(calc((100vw-2rem)/5),12.5rem)]"
           >
             Fire
@@ -82,7 +79,9 @@ const Hero = () => {
                 loop={false}
                 onDOMLoaded={play}
                 aria-hidden="true"
-                className="pointer-events-none absolute left-full top-1/2 ml-2 w-[min(118%,calc(50vw_-_34%_-_1rem))] origin-left -translate-x-[8%] -translate-y-1/2 scale-[1.2] sm:scale-[1.3]"
+                // Sized from the letters, so on every screen the mascot ends up
+                // leaning on the E, as tall as it, with both feet on its base line.
+                className="pointer-events-none absolute left-[calc(100%_-_0.52em)] top-[0.16em] w-[3.2em]"
               />
             ) : null}
           </span>{" "}

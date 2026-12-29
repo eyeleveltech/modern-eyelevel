@@ -18,7 +18,6 @@ const clientLogos = [
   { name: "Heaven’s Elix", logo: heavensElixLogo },
   clientBrands.rightHospitals,
   { name: "Ohokids", logo: ohoKidsLogo },
-  clientBrands.cavins,
   { name: "Rizzfitt", logo: rizzfittLogo },
   clientBrands.brigade,
   clientBrands.voso,

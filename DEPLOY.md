@@ -26,8 +26,28 @@ Run on the VPS via SSH (`<user>@<server>`). Start with `unset DATABASE_URL PORT 
 
 ### A. Frontend-only change (UI, pages, copy)
 ```bash
-cd /var/www/html/modern-eyelevel && git pull && cd frontend && npm run build && pm2 restart eyelevel-web --update-env
+(
+set -e
+unset DATABASE_URL PORT NODE_ENV
+cd /var/www/html/modern-eyelevel
+git pull --ff-only
+cd /var/www/html/modern-eyelevel/frontend
+pm2 stop eyelevel-web
+rm -rf /var/www/html/eyelevel-next-old
+mv .next /var/www/html/eyelevel-next-old
+if npm run build; then
+  echo "BUILD OK"
+else
+  rm -rf .next
+  mv /var/www/html/eyelevel-next-old .next
+  echo "BUILD FAILED, old version put back"
+fi
+pm2 restart eyelevel-web --update-env
+)
 ```
+The website is offline for a few minutes while it builds. If the build fails, the old version is put back.
+
+> **Never build while the website is running.** The running version saves its own old pages over the new ones, and a restart doesn't clear them. On 29 December 2026 this left 16 pages showing "Application error" until a clean build.
 
 ### B. Backend-only change (routes, logic — no schema or package changes)
 ```bash
@@ -56,14 +76,24 @@ npm run build
 pm2 restart eyelevel-cms-api --update-env
 
 # --- Frontend ---
+pm2 stop eyelevel-web
 cd ../frontend
-npm ci
-npm run build
+npm ci        # skip this line if frontend/package-lock.json didn't change
+rm -rf /var/www/html/eyelevel-next-old
+mv .next /var/www/html/eyelevel-next-old
+if npm run build; then
+  echo "BUILD OK"
+else
+  rm -rf .next
+  mv /var/www/html/eyelevel-next-old .next
+  echo "BUILD FAILED, old version put back"
+fi
 pm2 restart eyelevel-web --update-env
 
 pm2 save
 )
 ```
+If `npm ci` fails, the website stays offline until it works: fix the error, then run the frontend part again.
 
 > **Use `prisma migrate deploy` on production.** It only runs the migration files in `backend/prisma/migrations`. `prisma db push` changes the tables directly, keeps no record, and can remove columns and their data. **Never** run `prisma migrate reset` on production.
 
@@ -134,8 +164,16 @@ fi
 
 if [[ "$MODE" == "full" || "$MODE" == "fe" ]]; then
   cd "$ROOT/frontend"
-  [[ "$MODE" == "full" ]] && npm ci
-  npm run build
+  pm2 stop eyelevel-web            # never build while it runs, see 1A
+  if [[ "$MODE" == "full" ]]; then npm ci; fi
+  OLD="/var/www/html/eyelevel-next-old"
+  rm -rf "$OLD"
+  mv .next "$OLD"
+  if ! npm run build; then
+    rm -rf .next
+    mv "$OLD" .next
+    echo "BUILD FAILED, old version put back"
+  fi
   pm2 restart eyelevel-web --update-env
 fi
 
@@ -216,6 +254,9 @@ CHAT_MODEL="claude-haiku-5-5"
 CHAT_MOCK="0"
 ANTHROPIC_API_KEY=""
 DATA_DIR="/var/lib/eyelevel-chatbot"
+
+# Free tools service (set before npm run build, see 4A)
+TOOLS_URL="http://127.0.0.1:4390"
 ```
 
 ---
@@ -277,8 +318,8 @@ sudo a2enmod proxy proxy_http proxy_wstunnel headers rewrite
     ProxyPassReverse /health http://127.0.0.1:4001/health
 
     # Free tools (a separate small server, see 4A)
-    ProxyPass /tools http://127.0.0.1:4310/tools
-    ProxyPassReverse /tools http://127.0.0.1:4310/tools
+    ProxyPass /tools http://127.0.0.1:4390/tools
+    ProxyPassReverse /tools http://127.0.0.1:4390/tools
 
     # Local blog/author images (remove once moved to S3/CDN)
     ProxyPass /images !
@@ -304,7 +345,7 @@ sudo apache2ctl configtest && sudo systemctl reload apache2
 ```
 
 ### 4A. Free tools (`/tools`)
-The tools are not in this repository. They run as their own service, `eyelevel-tools`, on `127.0.0.1:4310`. Put them live **before** deploying a website version that links to `/tools`, or those links show "not found".
+The tools are not in this repository. They run as their own service, `eyelevel-tools`, on `127.0.0.1:4390` (another program on this server already uses 4310). Put them live **before** deploying a website version that links to `/tools`, or those links show "not found".
 
 From your computer:
 ```bash
@@ -313,17 +354,18 @@ scp eyelevel-free-tools-upload.zip <user>@<server>:/tmp/
 On the server:
 ```bash
 /usr/bin/env -i PATH=/usr/local/bin:/usr/bin:/bin node -v   # must print v22 or newer
-sudo unzip -o /tmp/eyelevel-free-tools-upload.zip -d /opt    # creates /opt/eyelevel-tools
-sudo cp /opt/eyelevel-tools/_server/eyelevel-tools.service /etc/systemd/system/
+sudo unzip -o /tmp/eyelevel-free-tools-upload.zip -d /var/www/html    # creates /var/www/html/eyelevel-tools
+sudo chmod -R a+rX /var/www/html/eyelevel-tools
+sudo cp /var/www/html/eyelevel-tools/_server/eyelevel-tools.service /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now eyelevel-tools
-curl -I http://127.0.0.1:4310/tools/                         # must say 200
+curl -I http://127.0.0.1:4390/tools/                         # must say 200
 ```
 If the first line finds no Node, it was installed only for your user (for example with nvm). Install Node 22 for the whole server first, because the service can't use yours.
 
-The website passes `/tools` on to this service itself, so Apache needs no change. The two `/tools` lines in section 4 are optional: they skip that extra step. The website uses `http://127.0.0.1:4310` unless `TOOLS_URL` is set in `frontend/.env.local` before `npm run build`.
+The website passes `/tools` on to this service itself, so Apache needs no change. The two `/tools` lines in section 4 are optional: they skip that extra step. `frontend/.env.local` must have `TOOLS_URL=http://127.0.0.1:4390` before `npm run build`; without it the website looks on 4310.
 
-If `/tools` shows a server error, the service isn't running: check `sudo systemctl status eyelevel-tools`. If it shows "not found", the website version is older than this change. For later updates, unzip again and run `sudo systemctl restart eyelevel-tools`.
+If `/tools` shows a server error, the service isn't running: check `sudo systemctl status eyelevel-tools`. If it shows "not found", the website version is older than this change. For later updates, unzip again, repeat the `chmod` line and run `sudo systemctl restart eyelevel-tools`.
 
 If a checker says "Only public websites can be checked" for our own site, `/etc/hosts` on the server points our domain to a local address.
 
@@ -368,8 +410,9 @@ pm2 logs eyelevel-web --lines 30 --nostream
 | Symptom | Cause & Fix |
 | --- | --- |
 | `Error: P1000: Authentication failed` on `prisma migrate deploy` | Stale `DATABASE_URL` exported in shell (from `source .env`). Run `unset DATABASE_URL` and retry. Confirm `grep -c '^DATABASE_URL=' backend/.env` is `1`. |
-| **`Failed to fetch`** on `/admin/login` | `NEXT_PUBLIC_API_URL` in `frontend/.env.local` was missing or pointed to `localhost:4000` during `npm run build`. Set `NEXT_PUBLIC_API_URL="https://theeyelevelstudio.com/api"`, then run `cd frontend && npm run build && pm2 restart eyelevel-web --update-env`. |
+| **`Failed to fetch`** on `/admin/login` | `NEXT_PUBLIC_API_URL` in `frontend/.env.local` was missing or pointed to `localhost:4000` during `npm run build`. Set `NEXT_PUBLIC_API_URL="https://theeyelevelstudio.com/api"`, then build again with the steps in 1A. |
 | The chat doesn't use entries from `/admin/chat-knowledge` | Run `pm2 logs eyelevel-web --lines 30 --nostream` and look for `Could not load the chat knowledge`. `401` means `INTERNAL_API_SECRET` differs between `backend/.env` and `frontend/.env.local`. No message at all usually means it is missing from `frontend/.env.local`. Fix it, then restart both apps with `--update-env`. |
+| Some pages show **"Application error"** after a deploy | The website was built while it was still running, so old pages were saved over the new ones. Build again with the steps in 1A. |
 | `/images/...` returns **`404`** | `ProxyPass /images !` is placed **after** `ProxyPass /` in Apache. Move it above `ProxyPass /` and reload Apache. |
 | `/images/...` returns **`403`** | Missing read permission on assets folder. Run `chmod -R a+rX /var/www/html/modern-eyelevel/frontend/src/assets/content`. |
 | `/blog` shows stale/empty list right after seeding | Cached ISR response. Run `pm2 restart eyelevel-web` and hard-refresh (`Ctrl+Shift+R`). |
