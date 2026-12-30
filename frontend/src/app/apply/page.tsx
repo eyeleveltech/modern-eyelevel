@@ -6,6 +6,10 @@ import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import { buildMetadata } from "@/lib/seo";
 import { isRecruitmentEnabledServer } from "@/lib/recruitmentApi";
 
+// Read RECRUITMENT_ENABLED on every visit. Saved at build time, this page kept
+// saying "Position Closed" after hiring was switched on.
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMetadata({
   title: "Apply for Careers | EyeLevel Growth Studio",
   description: "Send a general application to EyeLevel Growth Studio in Chennai, or apply for an open role.",

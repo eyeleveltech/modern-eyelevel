@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { jobListings } from "@/data/careers";
 import {
   CUSTOM_FIELD_TYPES,
   createAdminJob,
@@ -26,6 +27,10 @@ import {
   type JobMutationPayload,
   type JobStatus,
 } from "@/lib/recruitmentApi";
+
+// New jobs start with the location, company text and reasons to join that are
+// the same for every role.
+const STARTER_JOB = Object.values(jobListings)[0];
 
 const toSlug = (input: string) =>
   input
@@ -112,19 +117,23 @@ export function JobEditorForm({
     initialJob?.employmentType ?? "",
   );
   const [workMode, setWorkMode] = useState(initialJob?.workMode ?? "");
-  const [location, setLocation] = useState(initialJob?.location ?? "");
+  const [location, setLocation] = useState(
+    initialJob ? (initialJob.location ?? "") : (STARTER_JOB?.location ?? ""),
+  );
   const [experience, setExperience] = useState(initialJob?.experience ?? "");
   const [deadline, setDeadline] = useState(
     initialJob?.applicationDeadline
       ? initialJob.applicationDeadline.slice(0, 10)
       : "",
   );
-  const [status, setStatus] = useState<JobStatus>(initialJob?.status ?? "DRAFT");
+  const status: JobStatus = initialJob?.status ?? "DRAFT";
 
   const [shortDescription, setShortDescription] = useState(
     initialJob?.shortDescription ?? "",
   );
-  const [aboutCompany, setAboutCompany] = useState(initialJob?.aboutCompany ?? "");
+  const [aboutCompany, setAboutCompany] = useState(
+    initialJob ? (initialJob.aboutCompany ?? "") : (STARTER_JOB?.aboutCompany ?? ""),
+  );
   const [responsibilities, setResponsibilities] = useState<string[]>(
     initialJob?.responsibilities ?? [],
   );
@@ -140,7 +149,9 @@ export function JobEditorForm({
   const [whatYouGet, setWhatYouGet] = useState<string[]>(
     initialJob?.whatYouGet ?? [],
   );
-  const [benefits, setBenefits] = useState<string[]>(initialJob?.benefits ?? []);
+  const [benefits, setBenefits] = useState<string[]>(
+    initialJob?.benefits ?? STARTER_JOB?.benefits ?? [],
+  );
   const [customSections, setCustomSections] = useState<JobCustomSection[]>(
     initialJob?.customSections ?? [],
   );
@@ -300,7 +311,7 @@ export function JobEditorForm({
         })),
       },
       status: nextStatus,
-      applicationDeadline: deadline ? new Date(`${deadline}T23:59:59.000Z`).toISOString() : null,
+      applicationDeadline: deadline ? new Date(`${deadline}T23:59:59.000+05:30`).toISOString() : null,
       needsReview: nextStatus === "PUBLISHED" ? false : initialJob?.needsReview,
     };
 
@@ -353,20 +364,22 @@ export function JobEditorForm({
           </button>
           <button
             type="button"
-            onClick={() => void submitJob("DRAFT")}
+            onClick={() => void submitJob(status)}
             disabled={saving}
             className="inline-flex items-center gap-2 rounded-lg border border-[#E2FEA5]/40 px-4 py-2 text-sm font-medium text-[#E2FEA5] hover:bg-[#253e35] disabled:opacity-50"
           >
-            <Save className="h-4 w-4" /> {saving ? "Saving..." : "Save Draft"}
+            <Save className="h-4 w-4" /> {saving ? "Saving..." : status === "DRAFT" ? "Save Draft" : "Save Changes"}
           </button>
-          <button
-            type="button"
-            onClick={() => void submitJob("PUBLISHED")}
-            disabled={saving}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#E2FEA5] px-4 py-2 text-sm font-semibold text-[#173229] hover:bg-[#FCFAC2] disabled:opacity-50"
-          >
-            Publish Job
-          </button>
+          {status !== "PUBLISHED" && (
+            <button
+              type="button"
+              onClick={() => void submitJob("PUBLISHED")}
+              disabled={saving}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#E2FEA5] px-4 py-2 text-sm font-semibold text-[#173229] hover:bg-[#FCFAC2] disabled:opacity-50"
+            >
+              Publish Job
+            </button>
+          )}
         </div>
       </div>
 
@@ -480,19 +493,6 @@ export function JobEditorForm({
               className="w-full rounded-lg border border-[#F8FFE8]/15 bg-[#122720] px-3 py-2 text-sm text-[#F8FFE8] focus:border-[#E2FEA5] focus:outline-none"
             />
           </div>
-
-          <div className="space-y-1.5">
-            <label className="text-sm text-[#F8FFE8]/85">Status</label>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value as JobStatus)}
-              className="w-full rounded-lg border border-[#F8FFE8]/15 bg-[#122720] px-3 py-2 text-sm text-[#F8FFE8] focus:border-[#E2FEA5] focus:outline-none"
-            >
-              <option value="DRAFT">DRAFT</option>
-              <option value="PUBLISHED">PUBLISHED</option>
-              <option value="CLOSED">CLOSED</option>
-            </select>
-          </div>
         </div>
       </section>
 
@@ -501,20 +501,26 @@ export function JobEditorForm({
         <h2 className="text-lg font-semibold text-[#E2FEA5]">
           B. Job Description
         </h2>
+        <p className="text-xs text-[#F8FFE8]/60">
+          Same headings and order as the job page. Empty sections are left out,
+          and the &quot;How to apply&quot; box is added for you.
+        </p>
 
         <div className="space-y-1.5">
-          <label className="text-sm text-[#F8FFE8]/85">Short Description</label>
+          <label className="text-sm text-[#F8FFE8]/85">
+            About the role: short summary (also shown on the Careers list)
+          </label>
           <textarea
             rows={2}
             value={shortDescription}
             onChange={(e) => setShortDescription(e.target.value)}
-            placeholder="Brief role summary shown on the Careers card and metadata"
+            placeholder="One line about the job"
             className="w-full rounded-lg border border-[#F8FFE8]/15 bg-[#122720] px-3 py-2 text-sm text-[#F8FFE8] focus:border-[#E2FEA5] focus:outline-none"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-sm text-[#F8FFE8]/85">About Company</label>
+          <label className="text-sm text-[#F8FFE8]/85">About the role: about EyeLevel</label>
           <textarea
             rows={4}
             value={aboutCompany}
@@ -525,46 +531,40 @@ export function JobEditorForm({
         </div>
 
         <StringListEditor
-          label="Responsibilities"
+          label="What you'll do"
           items={responsibilities}
           onChange={setResponsibilities}
-          placeholder="Add responsibility..."
+          placeholder="Add a responsibility"
         />
         <StringListEditor
-          label="Requirements"
-          items={requirements}
-          onChange={setRequirements}
-          placeholder="Add requirement..."
-        />
-        <StringListEditor
-          label="Qualifications"
-          items={qualifications}
-          onChange={setQualifications}
-          placeholder="Add qualification..."
-        />
-        <StringListEditor
-          label="Qualities"
-          items={qualities}
-          onChange={setQualities}
-          placeholder="Add quality..."
-        />
-        <StringListEditor
-          label="What You Get"
+          label="What you get"
           items={whatYouGet}
           onChange={setWhatYouGet}
-          placeholder="Add perk or growth opportunity..."
+          placeholder="Add something they get"
         />
         <StringListEditor
-          label="Benefits"
-          items={benefits}
-          onChange={setBenefits}
-          placeholder="Add benefit..."
+          label="What we look for"
+          items={requirements}
+          onChange={setRequirements}
+          placeholder="Add a requirement"
+        />
+        <StringListEditor
+          label="Qualifications (optional)"
+          items={qualifications}
+          onChange={setQualifications}
+          placeholder="Add a qualification"
+        />
+        <StringListEditor
+          label="How you work"
+          items={qualities}
+          onChange={setQualities}
+          placeholder="Add a quality"
         />
 
         <div className="space-y-3 pt-2 border-t border-[#F8FFE8]/10">
           <div className="flex items-center justify-between">
             <label className="text-sm font-medium text-[#F8FFE8]/90">
-              Custom Sections
+              Extra sections (optional)
             </label>
             <button
               type="button"
@@ -619,6 +619,13 @@ export function JobEditorForm({
             </div>
           ))}
         </div>
+
+        <StringListEditor
+          label="Why work with us?"
+          items={benefits}
+          onChange={setBenefits}
+          placeholder="Add a reason"
+        />
       </section>
 
       {/* SECTION C: Application Form Settings */}
@@ -629,7 +636,7 @@ export function JobEditorForm({
               C. Application Form Settings
             </h2>
             <p className="text-xs text-[#F8FFE8]/60">
-              All fields default to optional. Toggle Visible and Required per job.
+              Starts with the same required fields as the current Apply form. Change them per job if you need to.
             </p>
           </div>
           <button

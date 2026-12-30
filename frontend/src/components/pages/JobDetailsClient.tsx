@@ -381,6 +381,7 @@ export default function JobDetailsClient({ job }: { job: JobDetailView }) {
               <Button
                 size="lg"
                 className="group px-10 py-6 text-base font-semibold"
+                disabled={!isAccepting}
                 onClick={handleApply}
               >
                 Apply Now

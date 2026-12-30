@@ -2,6 +2,8 @@
 
 Exact production deployment reference for the EyeLevel monorepo (`frontend/` Next.js 15 + `backend/` Express/Prisma + native PostgreSQL + PM2 + Apache reverse proxy).
 
+> **Automatic deploys with Docker:** see [deploy/README.md](deploy/README.md). Once they are switched on, a push to `main` replaces sections 1A to 1C and 2 below, and the website and backend no longer run in PM2.
+
 ---
 
 ## Server Map
@@ -220,8 +222,9 @@ S3_SECRET_ACCESS_KEY=""
 S3_PUBLIC_BASE_URL=""
 S3_FORCE_PATH_STYLE="false"
 
-# Private applicant resume storage (use s3 in production before enabling careers)
-RESUME_STORAGE_DRIVER="local"
+# Private applicant resume storage. "local" is refused when NODE_ENV=production.
+# Needed before RECRUITMENT_ENABLED="true" (see "Turn on jobs from the admin panel").
+RESUME_STORAGE_DRIVER="s3"
 S3_RESUMES_BUCKET=""
 RECRUITMENT_ADMIN_EMAILS=""
 
@@ -258,6 +261,21 @@ DATA_DIR="/var/lib/eyelevel-chatbot"
 # Free tools service (set before npm run build, see 4A)
 TOOLS_URL="http://127.0.0.1:4390"
 ```
+
+### Turn on jobs from the admin panel
+Until this is done, `/careers` shows the job written in `frontend/src/data/careers.ts` and ignores **Admin > Jobs**.
+
+1. Make a **private** S3 bucket for CVs (never the blog image bucket). In `backend/.env` set `RESUME_STORAGE_DRIVER="s3"`, `S3_RESUMES_BUCKET`, `S3_ENDPOINT`, `S3_REGION`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`. Without them, any application with a CV is refused.
+2. Keep `N8N_JOB_APPLY_WEBHOOK_URL` set, so applications still reach the existing workflow as well as **Admin > Applications**.
+3. Copy the current job into the database, so it does not disappear from the website. Safe to run twice:
+   ```bash
+   cd /var/www/html/modern-eyelevel/backend && npx tsx prisma/import-jobs.ts
+   ```
+4. In `frontend/.env.local` set `RECRUITMENT_ENABLED="true"`.
+5. Restart both: `pm2 restart eyelevel-cms-api eyelevel-web --update-env`. Careers can take a minute to change.
+6. Check `/careers`, then send one test application with a CV and find it in **Admin > Applications**.
+
+To go back, set `RECRUITMENT_ENABLED="false"` and restart `eyelevel-web`.
 
 ---
 
@@ -367,7 +385,7 @@ The website passes `/tools` on to this service itself, so Apache needs no change
 
 If `/tools` shows a server error, the service isn't running: check `sudo systemctl status eyelevel-tools`. If it shows "not found", the website version is older than this change. For later updates, unzip again, repeat the `chmod` line and run `sudo systemctl restart eyelevel-tools`.
 
-If a checker says "Only public websites can be checked" for our own site, `/etc/hosts` on the server points our domain to a local address.
+If a checker says "That address isn’t a public website" for our own site, `/etc/hosts` on the server points our domain to a local address.
 
 ---
 

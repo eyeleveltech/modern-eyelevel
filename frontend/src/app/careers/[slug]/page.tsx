@@ -28,6 +28,14 @@ export async function generateStaticParams() {
   return Object.keys(jobListings).map((slug) => ({ slug }));
 }
 
+// DD/MM/YYYY in Indian time, as the built-in jobs are written.
+const postedOn = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
+
 function mapApiJobToView(
   apiJob: Extract<
     Awaited<ReturnType<typeof fetchPublicJobBySlugServer>>,
@@ -41,7 +49,7 @@ function mapApiJobToView(
     type: [apiJob.employmentType, apiJob.workMode].filter(Boolean).join(" · "),
     location: apiJob.location || "",
     datePosted: apiJob.publishedAt
-      ? new Date(apiJob.publishedAt).toISOString().slice(0, 10)
+      ? postedOn.format(new Date(apiJob.publishedAt))
       : "",
     experience: apiJob.experience || undefined,
     shortDescription: apiJob.shortDescription || "",
