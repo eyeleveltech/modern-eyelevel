@@ -21,7 +21,12 @@ export function RichText({ text }: { text: string }) {
     if (start > cursor) nodes.push(text.slice(cursor, start));
 
     nodes.push(
-      href.startsWith("/") || href.startsWith("#") ? (
+      href.startsWith("/tools/") ? (
+        // The free tools are a separate program, so they need a full page load.
+        <a key={start} href={href} className={LINK_CLASS}>
+          {label}
+        </a>
+      ) : href.startsWith("/") || href.startsWith("#") ? (
         <Link key={start} href={href} className={LINK_CLASS}>
           {label}
         </Link>

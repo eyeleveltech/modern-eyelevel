@@ -188,7 +188,7 @@ export const gameDevelopmentContent: ServicePageContent = {
       id: "what-affects-the-cost-of-making-a",
       heading: "What affects the cost of making a game?",
       paragraphs: [
-        "Every game is scoped on its own, so we don’t publish rate cards. The quote depends on:",
+        "Every game is scoped on its own. Our free [cost calculator](/tools/website-app-cost-calculator/) gives you a rough range. Your exact quote depends on:",
       ],
       factors: [
         "The art style (2D or 3D)",

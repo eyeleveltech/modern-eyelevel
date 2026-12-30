@@ -91,7 +91,9 @@ Most agencies build the site and hand it over. Then your ad agency complains abo
 
 ### How much does it cost to develop a website in Chennai?
 
-Every site we build is scoped to the business, so we don’t publish rate cards. The quote depends on:
+Every site we build is scoped to the business. Our free cost calculator gives you a rough range: https://theeyelevelstudio.com/tools/website-app-cost-calculator/
+
+Your exact quote depends on:
 
   - How many pages and products you have
   - Which platform fits

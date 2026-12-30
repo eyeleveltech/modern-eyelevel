@@ -165,7 +165,7 @@ export const appDevelopmentContent: ServicePageContent = {
       id: "what-affects-the-cost-of-a-mobile",
       heading: "What affects the cost of a mobile app?",
       paragraphs: [
-        "Every app is scoped on its own, so we don’t publish rate cards. The quote depends on:",
+        "Every app is scoped on its own. Our free [cost calculator](/tools/website-app-cost-calculator/) gives you a rough range. Your exact quote depends on:",
       ],
       factors: [
         "The number of screens",

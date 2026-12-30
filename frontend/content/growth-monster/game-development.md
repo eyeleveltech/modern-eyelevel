@@ -76,7 +76,9 @@ A game with no players is a cost. We’re a marketing studio first, so we plan h
 
 ### What affects the cost of making a game?
 
-Every game is scoped on its own, so we don’t publish rate cards. The quote depends on:
+Every game is scoped on its own. Our free cost calculator gives you a rough range: https://theeyelevelstudio.com/tools/website-app-cost-calculator/
+
+Your exact quote depends on:
 
   - The art style (2D or 3D)
   - The number of levels

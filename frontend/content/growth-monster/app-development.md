@@ -72,7 +72,9 @@ You get the full plan and schedule after the first call.
 
 ### What affects the cost of a mobile app?
 
-Every app is scoped on its own, so we don’t publish rate cards. The quote depends on:
+Every app is scoped on its own. Our free cost calculator gives you a rough range: https://theeyelevelstudio.com/tools/website-app-cost-calculator/
+
+Your exact quote depends on:
 
   - The number of screens
   - Which platforms you launch on

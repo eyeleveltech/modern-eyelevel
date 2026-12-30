@@ -233,7 +233,7 @@ export const webDevelopmentContent: ServicePageContent = {
       id: "how-much-does-it-cost-to-develop",
       heading: "How much does it cost to develop a website in Chennai?",
       paragraphs: [
-        "Every site we build is scoped to the business, so we don’t publish rate cards. The quote depends on:",
+        "Every site we build is scoped to the business. Our free [cost calculator](/tools/website-app-cost-calculator/) gives you a rough range. Your exact quote depends on:",
       ],
       factors: [
         "How many pages and products you have",
