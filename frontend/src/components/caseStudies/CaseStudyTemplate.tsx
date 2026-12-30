@@ -16,10 +16,8 @@ import {
 import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
 import GreenButton from "@/components/shared/GreenButton";
 import { Star18 } from "@/components/shared/Star18";
-import {
-} from "@/data/caseStudies";
 import type {
-  CaseStudy,
+  TemplateCaseStudy,
   CaseStudyImage,
   CaseStudyTable,
   CaseStudyText,
@@ -82,9 +80,7 @@ function DataTable({ table }: { table: CaseStudyTable }) {
   return (
     <div>
       {table.title && (
-        <h3 className="type-label mb-5 text-foreground">
-          {table.title}
-        </h3>
+        <h3 className="type-label mb-5 text-foreground">{table.title}</h3>
       )}
       <div
         tabIndex={0}
@@ -143,9 +139,7 @@ function DataTable({ table }: { table: CaseStudyTable }) {
 function TextBlock({ block }: { block: CaseStudyText }) {
   return (
     <div>
-      <h2 className="type-section mb-5 text-primary">
-        {block.heading}
-      </h2>
+      <h2 className="type-section mb-5 text-primary">{block.heading}</h2>
       <div className="type-body space-y-4 text-foreground/85">
         {block.paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
@@ -173,7 +167,7 @@ function TextBlock({ block }: { block: CaseStudyText }) {
   );
 }
 
-export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
+export function CaseStudyTemplate({ study }: { study: TemplateCaseStudy }) {
   const formConfig: ServiceFormConfig = {
     messagePlaceholder: "What do you need, and who are your customers?",
     submitLabel: study.cta.button,
@@ -253,9 +247,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
         {/* At a glance */}
         <section className="relative z-10 bg-background px-4 pb-16 md:pb-[100px]">
           <div className="mx-auto max-w-5xl rounded-[2rem] bg-forest-deep p-6 text-foreground md:p-10">
-            <h2 className="type-section mb-6 text-primary">
-              At a glance
-            </h2>
+            <h2 className="type-section mb-6 text-primary">At a glance</h2>
             <dl className="divide-y divide-white/15 font-bricolage">
               {study.glance.map((item) => (
                 <div
@@ -394,9 +386,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
                     className="mt-1 h-5 w-5 shrink-0 text-primary"
                     aria-hidden="true"
                   />
-                  <p className="type-body-sm text-foreground/85">
-                    {takeaway}
-                  </p>
+                  <p className="type-body-sm text-foreground/85">{takeaway}</p>
                 </li>
               ))}
             </ul>
@@ -457,9 +447,7 @@ export function CaseStudyTemplate({ study }: { study: CaseStudy }) {
               className="group scroll-mt-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6 md:p-8"
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h2 className="type-item text-primary">
-                  Video transcript
-                </h2>
+                <h2 className="type-item text-primary">Video transcript</h2>
                 <ChevronDown
                   className="h-6 w-6 shrink-0 text-primary transition-transform group-open:rotate-180"
                   aria-hidden="true"

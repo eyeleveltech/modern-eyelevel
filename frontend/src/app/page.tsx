@@ -6,10 +6,10 @@ import ServicesSection from "@/components/sections/home/ServicesSection";
 import ClientWork from "@/components/sections/home/ClientWork";
 import FounderSection from "@/components/sections/home/FounderSection";
 import ProcessSection from "@/components/sections/home/ProcessSection";
-import Results from "@/components/sections/home/Results";
 import AISearchSection from "@/components/sections/home/AISearchSection";
 import CTABand from "@/components/sections/home/CTABand";
-import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
+import HomeFaq from "@/components/sections/home/HomeFaq";
+import home from "@/components/sections/home/Home.module.css";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
@@ -38,7 +38,7 @@ export const metadata: Metadata = buildMetadata({
   url: "https://theeyelevelstudio.com/",
 });
 
-// Section order follows the home page in the website content doc.
+// Follows the approved Home page design (EyeLevel_Homepage_Final.html).
 export default function HomePage() {
   return (
     <>
@@ -56,18 +56,19 @@ export default function HomePage() {
         ]}
       />
       <div className="min-h-screen bg-background overflow-x-clip">
-        <Header />
-        <Hero />
-        <ClientLogos />
-        <ServicesSection />
-        <ClientWork />
-        <FounderSection />
-        <ProcessSection />
-        <Results />
-        <AISearchSection />
-        <CTABand />
-        <ServiceFaqSection faqs={faqs["Home"]} />
-        <EnhancedFooter showCTA={false} mascotBgClass="bg-background" />
+        <Header wide />
+        <main className={home.home}>
+          <Hero />
+          <ClientLogos />
+          <ClientWork />
+          <ServicesSection />
+          <FounderSection />
+          <ProcessSection />
+          <AISearchSection />
+          <HomeFaq faqs={faqs["Home"]} />
+          <CTABand />
+        </main>
+        <EnhancedFooter showCTA={false} showMascots={false} />
       </div>
     </>
   );

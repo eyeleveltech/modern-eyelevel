@@ -53,7 +53,7 @@ If you’re unsure where to start, book a call. We’ll tell you what we’d foc
 
 ### What shapes the price?
 
-Every quote is built from what you need. The main things that change it are the number of services, how many channels or platforms, how much content each month, whether there’s a build (a site, an app, an agent), and how many markets you sell in. We don’t publish packages. Tell us what you need and we’ll share the quote and schedule after a quick call.
+Every quote is built from what you need. The main things that change it are the number of services, how many channels or platforms, how much content each month, whether there’s a build (a site, an app, an agent), and how many markets you sell in. For a rough range on a website or app, try our free cost calculator (/tools/website-app-cost-calculator/). For an exact quote, tell us what you need and we’ll share it with the schedule after a quick call.
 
 ### Services hub FAQ
 
@@ -71,4 +71,4 @@ Yes. EyeLevel handles marketing and development in the same team. If the people 
 
 How do I get a quote from EyeLevel?
 
-Fill in the form on any service page or book a free 30-minute call with EyeLevel. We’ll talk about your goals, budget range and what you’ve already tried. After the call, we send a written scope and quote. We share pricing and the schedule with you directly, not on the website.
+Fill in the form on any service page or book a free 30-minute call with EyeLevel. We’ll talk about your goals, budget range and what you’ve already tried. After the call, we send a written scope and quote. For a rough range on a website or app before that, try our free cost calculator (/tools/website-app-cost-calculator/).

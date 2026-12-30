@@ -66,9 +66,11 @@ const SocialIcons = {
 interface HeaderProps {
   compact?: boolean;
   hideMenu?: boolean;
+  /** As wide as the Home page sections. */
+  wide?: boolean;
 }
 
-const Header = ({ compact = false, hideMenu = false }: HeaderProps) => {
+const Header = ({ compact = false, hideMenu = false, wide = false }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -171,7 +173,9 @@ const Header = ({ compact = false, hideMenu = false }: HeaderProps) => {
         style={{
           pointerEvents: isHeaderVisible || isMenuOpen ? "auto" : "none",
         }}
-        className="absolute top-5 left-0 right-0 z-50 py-0 max-w-5xl mx-auto px-4 md:px-8"
+        className={`absolute top-5 left-0 right-0 z-50 py-0 mx-auto ${
+          wide ? "max-w-[calc(1180px+2*clamp(20px,4vw,48px))] px-[clamp(20px,4vw,48px)]" : "max-w-5xl px-4 md:px-8"
+        }`}
       >
         <nav className="w-full flex items-center justify-between">
           <div

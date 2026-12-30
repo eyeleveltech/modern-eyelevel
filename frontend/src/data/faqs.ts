@@ -65,7 +65,7 @@ const faqs = {
       id: 5,
       question: "What proof of results does EyeLevel have?",
       answer:
-        "Our case studies page covers work EyeLevel has done for brands like the Tamil Nadu Pickleball Association, Vilaasa Estates, Right Hospitals, Her Will and VERTX. Each one has a video and explains what we did. We only share client numbers with the client's permission. Book a call and we'll walk you through the results we're allowed to share.",
+        "Our case studies page covers work EyeLevel has done for brands like the Tamil Nadu Pickleball Association, Vilaasa Estates, Right Hospitals, Her Will and VERTX. Each one explains what we did. We only share client numbers with the client's permission. Book a call and we'll walk you through the results we're allowed to share.",
     },
   ],
   Services: [
@@ -87,7 +87,7 @@ const faqs = {
     {
       id: 4,
       question: "How do I get a quote from EyeLevel?",
-      answer: "Fill in the form on any service page or book a free 30-minute call with EyeLevel. We'll talk about your goals, budget range and what you've already tried. After the call, we send a written scope and quote. We share pricing and the schedule with you directly, not on the website."
+      answer: "Fill in the form on any service page or book a free 30-minute call with EyeLevel. We'll talk about your goals, budget range and what you've already tried. After the call, we send a written scope and quote. For a rough range on a website or app before that, try our [free cost calculator](/tools/website-app-cost-calculator/)."
     }
   ],
   Careers: [

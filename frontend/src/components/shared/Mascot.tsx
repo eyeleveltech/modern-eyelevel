@@ -7,19 +7,31 @@ interface MascotProps {
   /** Path under /animations, without .json. */
   name: string;
   className?: string;
+  /**
+   * A still picture to show until the animation is ready. With a poster the
+   * mascot fills its box and stands on the bottom edge.
+   */
+  poster?: string;
+  /** Load the poster straight away, for a mascot at the top of the page. */
+  priority?: boolean;
+  /** Called with the frame number while it plays. */
+  onFrame?: (frame: number) => void;
 }
+
+const STAND_ON_BOTTOM = { preserveAspectRatio: "xMidYMax meet" };
 
 /**
  * A decorative mascot animation. The file loads only when the mascot is close
  * to the screen, plays only while it is visible, and stays on a still frame
  * for people who have reduced motion turned on.
  */
-export function Mascot({ name, className = "" }: MascotProps) {
+export function Mascot({ name, className = "", poster, priority, onFrame }: MascotProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const lottieRef = useRef<ClientLottieRef>(null);
   const isVisible = useRef(false);
   const [isNear, setIsNear] = useState(false);
   const [data, setData] = useState<unknown>(null);
+  const [isReady, setIsReady] = useState(false);
 
   const sync = () => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,6 +65,8 @@ export function Mascot({ name, className = "" }: MascotProps) {
 
   useEffect(() => {
     if (!isNear) return;
+    // The poster already is the still picture.
+    if (poster && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let cancelled = false;
     fetch(`/animations/${name}.json`)
       .then((res) => {
@@ -66,7 +80,7 @@ export function Mascot({ name, className = "" }: MascotProps) {
     return () => {
       cancelled = true;
     };
-  }, [isNear, name]);
+  }, [isNear, name, poster]);
 
   return (
     <div
@@ -74,13 +88,29 @@ export function Mascot({ name, className = "" }: MascotProps) {
       aria-hidden="true"
       className={`pointer-events-none ${className}`}
     >
+      {poster && !isReady ? (
+        <img
+          src={poster}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+          className="absolute inset-0 h-full w-full object-contain object-bottom"
+        />
+      ) : null}
       {data ? (
         <ClientLottie
           lottieRef={lottieRef}
           animationData={data}
           autoplay={false}
           loop
-          onDOMLoaded={sync}
+          onDOMLoaded={() => {
+            setIsReady(true);
+            sync();
+          }}
+          onEnterFrame={
+            onFrame && ((event: { currentTime: number }) => onFrame(event.currentTime))
+          }
+          rendererSettings={poster ? STAND_ON_BOTTOM : undefined}
+          className={poster ? "absolute inset-0 h-full w-full" : undefined}
         />
       ) : null}
     </div>

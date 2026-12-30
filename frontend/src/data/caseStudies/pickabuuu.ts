@@ -1,11 +1,10 @@
-import type { CaseStudy } from "@/types/caseStudy";
+import type { TemplateCaseStudy } from "@/types/caseStudy";
 
-export const pickabuuu: CaseStudy = {
+export const pickabuuu: TemplateCaseStudy = {
   slug: "pickabuuu",
   name: "Pickabuuu",
   cardText: "A full brand identity, brand manual and website UI for a wishlist and gift registry.",
   tags: ["Brand identity and UI"],
-  filters: ["Brand and design"],
   seo: {
     title: "Pickabuuu case study: brand identity and UI",
     description: "How EyeLevel built the Pickabuuu brand: logo, colours, type, a 19-section brand manual, 20 launch posts and the full website UI for an Indian gift registry.",

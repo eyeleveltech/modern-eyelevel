@@ -2,7 +2,7 @@
 
 Case studies: work we’ve done for brands in India and the UAE
 
-These are real projects from EyeLevel Growth Studio, our Chennai agency. Each case study has the video we made, a short version for social media and a plain account of what we did. You’ll find a sports body’s Instagram, a luxury property website, a brand identity, Meta lead ads for a cricket academy and an AI documentary for a newspaper’s 75th year.
+These are real projects from EyeLevel Growth Studio, our Chennai agency. Each one has a plain account of what we did. You’ll find a sports body’s Instagram, a luxury property website, a brand identity, Meta lead ads for a cricket academy and an AI documentary for a newspaper’s 75th year.
 
 ### Case study cards
 

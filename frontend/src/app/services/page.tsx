@@ -11,12 +11,13 @@ import {
   webPageSchema,
 } from "@/hooks/schemas";
 import faqs from "@/data/faqs";
-import { ServiceFaqSection } from "@/components/services/ServiceFaqSection";
+import AgentCrew from "@/components/sections/services/AgentCrew";
+import { PickList } from "@/components/sections/services/PickList";
+import ServiceFinder from "@/components/sections/services/ServiceFinder";
+import ServicesClosing from "@/components/sections/services/ServicesClosing";
 import ServicesHero from "@/components/sections/services/ServicesHero";
-import StarService from "@/components/sections/services/StarService";
-import ServicesList from "@/components/sections/services/ServicesList";
-import HowItConnects from "@/components/sections/services/HowItConnects";
-import ServicesCTA from "@/components/sections/services/ServicesCTA";
+import ServiceShowcase from "@/components/sections/services/ServiceShowcase";
+import "@/styles/services.css";
 
 export const metadata: Metadata = buildMetadata({
   title: "Marketing, AI Video & Tech Services | EyeLevel Studio",
@@ -34,9 +35,10 @@ export const metadata: Metadata = buildMetadata({
   url: "https://theeyelevelstudio.com/services",
 });
 
+// Follows the approved Services page design (EyeLevel_Services_Redesign.html).
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-forest-deep">
+    <>
       <SiteEntitySchema />
       <JsonLd
         schema={[
@@ -57,14 +59,19 @@ export default function ServicesPage() {
           }),
         ]}
       />
-      <Header />
-      <ServicesHero />
-      <StarService />
-      <ServicesList />
-      <HowItConnects />
-      <ServicesCTA />
-      <ServiceFaqSection faqs={faqs["Services"]} />
-      <EnhancedFooter mascotBgClass="bg-background" showCTA={false} />
-    </div>
+      <Header wide />
+      <div className="el-svc">
+        <PickList>
+          <ServicesHero />
+          <main id="main">
+            <ServiceFinder />
+            <AgentCrew />
+            <ServiceShowcase />
+            <ServicesClosing faqs={faqs["Services"]} />
+          </main>
+        </PickList>
+      </div>
+      <EnhancedFooter showCTA={false} showMascots={false} />
+    </>
   );
 }

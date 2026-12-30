@@ -68,4 +68,4 @@ Yes. EyeLevel works with brands across India and abroad, including the UAE. We r
 
 What proof of results does EyeLevel have?
 
-Our case studies page covers work EyeLevel has done for brands like the Tamil Nadu Pickleball Association, Vilaasa Estates, Right Hospitals, Her Will and VERTX. Each one has a video and explains what we did. We only share client numbers with the client’s permission. Book a call and we’ll walk you through the results we’re allowed to share.
+Our case studies page covers work EyeLevel has done for brands like the Tamil Nadu Pickleball Association, Vilaasa Estates, Right Hospitals, Her Will and VERTX. Each one explains what we did. We only share client numbers with the client’s permission. Book a call and we’ll walk you through the results we’re allowed to share.

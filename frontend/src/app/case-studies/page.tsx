@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { CaseStudyGrid } from "@/components/caseStudies/CaseStudyGrid";
+import type { CSSProperties } from "react";
+import {
+  CaseStudyList,
+  type ListedCaseStudy,
+} from "@/components/caseStudies/CaseStudyList";
+import { WHATSAPP_URL } from "@/components/caseStudies/parts";
 import EnhancedFooter from "@/components/layout/EnhancedFooter";
 import Header from "@/components/layout/Header";
-import { ServiceProcessSection } from "@/components/services/ServiceProcessSection";
-import { buildHeroHeadingWords } from "@/components/services/headingUtils";
-import { AnimatedHeroHeading } from "@/components/shared/AnimatedHeroHeading";
-import GreenButton from "@/components/shared/GreenButton";
-import { Star18 } from "@/components/shared/Star18";
-import WavyUnderline from "@/components/shared/WavyUnderline";
-import { Button } from "@/components/ui/button";
+import { Mascot } from "@/components/shared/Mascot";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
-import {
-  caseStudies,
-} from "@/data/caseStudies";
+import { daOneSports } from "@/data/caseStudies/da-one-sports";
+import { dinamalarAiFilm } from "@/data/caseStudies/dinamalar-ai-film";
+import { tnpaSocialMedia } from "@/data/caseStudies/tnpa-social-media";
+import { vilaasaEstates } from "@/data/caseStudies/vilaasa-estates";
+import { vosoSports } from "@/data/caseStudies/voso-sports";
 import { breadcrumbSchema, webPageSchema } from "@/hooks/schemas";
 import { buildMetadata } from "@/lib/seo";
+import type { CaseStudy } from "@/types/caseStudy";
+import "@/styles/case-studies.css";
 
 const ORIGIN = "https://theeyelevelstudio.com";
 const PAGE_URL = `${ORIGIN}/case-studies`;
@@ -30,12 +32,43 @@ export const metadata: Metadata = buildMetadata({
   description: DESCRIPTION,
   canonical: PAGE_URL,
   url: PAGE_URL,
-  image: `${ORIGIN}${caseStudies[0].fullVideo.poster}`,
+  image: `${ORIGIN}${tnpaSocialMedia.fullVideo?.poster}`,
 });
+
+const card = (
+  { slug, name, cardText, tags }: CaseStudy,
+  tone: string,
+  file: string,
+  width: number,
+  height: number,
+): ListedCaseStudy => ({
+  slug,
+  name,
+  cardText,
+  tags,
+  tone,
+  image: { src: `/case-studies/img/${file}`, width, height },
+});
+
+/** In the order the cards appear. */
+const listed: ListedCaseStudy[] = [
+  { ...card(daOneSports, "h-da", "daone-ground.webp", 933, 700), wide: true },
+  card(tnpaSocialMedia, "h-tn", "tnpa-hero-crowd.webp", 1700, 956),
+  card(dinamalarAiFilm, "h-di", "din-press.webp", 640, 360),
+  card(vosoSports, "h-vo", "voso-home.webp", 1428, 760),
+  card(vilaasaEstates, "h-vi", "vil-first.webp", 1340, 730),
+];
+
+const STEPS = [
+  "A free 30-minute call to understand what you sell and who buys it.",
+  "We put together a plan with the channels, content and pages you need.",
+  "We make the content: shoots, AI videos and landing pages.",
+  "We run the ads and social media, and show you what’s working.",
+];
 
 export default function CaseStudiesPage() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-secondary">
+    <>
       <SiteEntitySchema />
       <JsonLd
         schema={[
@@ -46,10 +79,10 @@ export default function CaseStudiesPage() {
             type: "CollectionPage",
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: caseStudies.map((study, index) => ({
+              itemListElement: listed.map((study, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
-                name: study.heading,
+                name: study.name,
                 url: `${PAGE_URL}/${study.slug}`,
               })),
             },
@@ -60,82 +93,74 @@ export default function CaseStudiesPage() {
           ]),
         ]}
       />
-      <Header />
-      <main>
-        <section className="relative overflow-hidden bg-secondary px-4 pt-28 pb-14 md:pt-36 md:pb-20">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 m-auto h-[340px] w-[340px] text-forest-dark/60 motion-safe:animate-[spin_120s_linear_infinite] md:h-[560px] md:w-[560px]"
-          >
-            <Star18 className="h-full w-full" />
-          </div>
-          <div className="relative z-10 mx-auto max-w-5xl text-center">
-            <GreenButton>Our work</GreenButton>
-            <AnimatedHeroHeading
-              as="h1"
-              words={buildHeroHeadingWords(
-                "Case studies from India and the UAE",
-                "India and the UAE",
-              )}
-              className="mt-0 gap-x-3 pt-1 gap-y-0 text-[min(1.75rem,7vw)] leading-[1.1] sm:text-5xl md:mt-0 md:text-5xl lg:text-6xl"
+      <Header wide />
+      <div className="el-cs" style={{ "--ac": "#e2fea5" } as CSSProperties}>
+        <div className="chero hu">
+          <div className="wrap hg">
+            <div>
+              <h1>Case studies from India and the UAE</h1>
+              <p className="intro">
+                Real projects from our Chennai agency. Each one has a plain
+                account of what we did.
+              </p>
+            </div>
+            <Mascot
+              name="home/search"
+              poster="/home/mascots/search.webp"
+              priority
+              className="mon"
             />
-            <div className="mx-auto my-6 h-1 w-20 rounded-full bg-primary opacity-50" />
-            <p className="type-lead mx-auto max-w-[38rem] text-balance text-foreground/85">
-              Real projects from our Chennai agency. Each one has the video we
-              made and a plain account of what we did.
-            </p>
           </div>
-        </section>
-
-        <CaseStudyGrid />
-
-        <ServiceProcessSection
-          process={{
-            heading: "How does EyeLevel work with a new client?",
-            headingUnderline: "new client?",
-            steps: [
-              {
-                description:
-                  "A free 30-minute call to understand what you sell and who buys it.",
-              },
-              {
-                description:
-                  "We put together a plan with the channels, content and pages you need.",
-              },
-              {
-                description:
-                  "We make the content: shoots, AI videos and landing pages.",
-              },
-              {
-                description:
-                  "We run the ads and social media, and show you what’s working.",
-              },
-            ],
-          }}
-        />
-
-        <section className="relative overflow-hidden bg-[#1a2f28] section-pad">
-          <div className="relative z-10 mx-auto max-w-4xl text-center">
-            <h2 className="type-section mb-6 text-primary">
-              Want your brand on <WavyUnderline>this page</WavyUnderline> next?
-            </h2>
-            <p className="type-body mx-auto mb-10 max-w-3xl text-foreground/85">
-              Tell us what you need. After a quick call, we’ll share a plan, a
-              quote and a schedule.
-            </p>
-            <Button
-              asChild
-              className="group h-12 w-full px-5 text-sm font-semibold sm:w-auto md:h-14 md:px-8 md:text-base"
-            >
-              <Link href="/booking">
-                Book a free 30-minute call
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
-          </div>
-        </section>
-      </main>
-      <EnhancedFooter showCTA={false} mascotBgClass="bg-[#1a2f28]" />
-    </div>
+        </div>
+        <main id="main">
+          <CaseStudyList studies={listed} />
+          <section className="sheet limebg round">
+            <div className="wrap">
+              <h2>How does EyeLevel work with a new client?</h2>
+              <ol className="four stp">
+                {STEPS.map((step, index) => (
+                  <li key={step}>
+                    <b className="n" aria-hidden="true">
+                      {index + 1}
+                    </b>
+                    <p>{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
+          <section className="sheet round call" id="call">
+            <div className="wrap g">
+              <div className="txt">
+                <h2>Want your brand on this page next?</h2>
+                <p>
+                  Tell us what you need. After a quick call, we’ll share a plan,
+                  a quote and a schedule.
+                </p>
+                <div className="acts">
+                  <Link className="btn" href="/booking">
+                    Book a free 30-minute call
+                  </Link>
+                  <a
+                    className="txtlink"
+                    href={WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp us
+                  </a>
+                </div>
+              </div>
+              <Mascot
+                name="home/wave"
+                poster="/home/mascots/wave.webp"
+                className="mon"
+              />
+            </div>
+          </section>
+        </main>
+      </div>
+      <EnhancedFooter showCTA={false} showMascots={false} />
+    </>
   );
 }

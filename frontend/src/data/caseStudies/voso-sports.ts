@@ -5,17 +5,14 @@ export const vosoSports: CaseStudy = {
   name: "VOSO Sports",
   cardText: "A Shopify store built from scratch, with AI product images for 16 products in 150 colours.",
   tags: ["Web development", "AI product photography"],
-  filters: ["Web development", "Photo and video production"],
   seo: {
     title: "VOSO Sports: Shopify store and AI product images by EyeLevel",
     description: "How EyeLevel designed and built VOSO Sports' Shopify store, shot the real products and used AI to create on-model images for 16 products in 150 colours.",
   },
   breadcrumb: "VOSO Sports",
-  eyebrow: "Web development and AI product photography",
-  heading: "VOSO Sports: a Shopify store with AI product photos",
-  headingUnderline: "Shopify store",
-  summary:
-    "We designed and built the online store for VOSO Sports, a performance activewear brand from Tirupur, with AI on-model images for 16 products in 150 colours.",
+  heading: "VOSO Sports: a Shopify store with AI product photography, built from scratch",
+  summary: 
+    "EyeLevel Growth Studio designed and built vososports.com, the Shopify store for VOSO Sports, a performance activewear brand made in Tirupur. We photographed the real garments, then used AI to create on-model images for every colour: 16 products in 150 colours. We also set up stock, payments, shipping, policies, SEO and tracking.",
   fullVideo: {
     src: "/case-studies/voso-sports-16x9.mp4",
     poster: "/case-studies/voso-sports-thumb.jpg",
@@ -56,43 +53,6 @@ export const vosoSports: CaseStudy = {
       value: "1 Shopify store, 16 product pages, 150 colours, 783 colour and size variants, 375 product images, 4 policy pages, a business enquiry page",
     },
   ],
-  need: {
-    heading: "What did VOSO Sports need?",
-    paragraphs: [
-      "VOSO makes quick-dry tees, polos, shorts and track pants in Tirupur. They wanted to sell direct to customers across India.",
-      "They had the products, but no online store and no proper product photos.",
-      "Shooting every product in every colour on a model would have been slow and costly.",
-    ],
-  },
-  work: {
-    heading: "What did EyeLevel do for VOSO Sports?",
-    steps: [
-      {
-        title: "Designed and built the store on Shopify",
-        description: "Shop by category, shop by activity, best sellers, reviews and the brand story, all built mobile first.",
-      },
-      {
-        title: "Shot the real products, then used AI for the catalogue",
-        description: "We photographed the physical pieces and used them as the base for AI images: on model, front, back and close-up, in every colour. Because each image starts from the real garment, the fabric, fit and logo stay true across the whole range.",
-      },
-      {
-        title: "Set up every product properly",
-        description: "Categories and activity collections, real colour options with the right sizes and stock counts, SKUs, and size charts. Each product was checked live, one by one.",
-      },
-      {
-        title: "Set up payments, shipping and policies",
-        description: "Cash on delivery and Razorpay (UPI, cards, net banking), free shipping above ₹499, and Privacy, Refund, Shipping and Terms pages.",
-      },
-      {
-        title: "Made the store ready for search and ads",
-        description: "SEO titles, descriptions and alt text for every product, breadcrumb structured data, Google Tag Manager, Google Analytics 4 and a Google Merchant Centre product feed.",
-      },
-      {
-        title: "Added new products as the range grew",
-        description: "Four new products (Elite Shorts, Pro Fit Full Pant, Sharks Shorts, Step Up Full Pant) went live in 28 more colours, made the same way from real samples.",
-      },
-    ],
-  },
   takeaways: [
     "EyeLevel built VOSO Sports' Shopify store end to end: design, build, product setup, payments, policies, SEO and tracking.",
     "AI product photography works best when it starts from the real garment; VOSO's 150 colours all came from photos of the actual pieces.",
@@ -132,7 +92,7 @@ export const vosoSports: CaseStudy = {
   ],
   cta: {
     heading: "Want a store like this for your brand?",
-    line: "Tell us what you’re looking for. After a quick call, we’ll share a plan, a quote and a schedule.",
+    line: "",
     button: "Get a quote",
     source: "case-study-voso-sports",
   },

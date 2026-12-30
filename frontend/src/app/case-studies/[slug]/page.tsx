@@ -1,12 +1,21 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { ComponentType } from "react";
 import { CaseStudyTemplate } from "@/components/caseStudies/CaseStudyTemplate";
+import { DaOneSports } from "@/components/caseStudies/pages/DaOneSports";
+import { DinamalarFilm } from "@/components/caseStudies/pages/DinamalarFilm";
+import { TnpaSocialMedia } from "@/components/caseStudies/pages/TnpaSocialMedia";
+import { VilaasaEstates } from "@/components/caseStudies/pages/VilaasaEstates";
+import { VosoSports } from "@/components/caseStudies/pages/VosoSports";
+import EnhancedFooter from "@/components/layout/EnhancedFooter";
+import Header from "@/components/layout/Header";
 import { JsonLd } from "@/components/utils/JsonLd";
 import { SiteEntitySchema } from "@/components/utils/SiteEntitySchema";
 import {
   CASE_STUDIES_LAST_UPDATED,
   caseStudies,
   getCaseStudy,
+  templateCaseStudies,
 } from "@/data/caseStudies";
 import {
   ORG_ID,
@@ -15,9 +24,19 @@ import {
   webPageSchema,
 } from "@/hooks/schemas";
 import { buildMetadata } from "@/lib/seo";
-import type { CaseStudyVideo } from "@/types/caseStudy";
+import type { CaseStudy, CaseStudyVideo } from "@/types/caseStudy";
+import "@/styles/case-studies.css";
 
 const ORIGIN = "https://theeyelevelstudio.com";
+
+/** Case studies with a designed page of their own. The rest use the template. */
+const DESIGNED_PAGES: Record<string, ComponentType<{ study: CaseStudy }>> = {
+  "da-one-sports": DaOneSports,
+  "dinamalar-ai-film": DinamalarFilm,
+  "tnpa-social-media": TnpaSocialMedia,
+  "vilaasa-estates": VilaasaEstates,
+  "voso-sports": VosoSports,
+};
 
 export const dynamicParams = false;
 
@@ -40,10 +59,14 @@ export async function generateMetadata({
     canonical: url,
     url,
     type: "article",
-    image: `${ORIGIN}${study.fullVideo.poster}`,
-    imageAlt: study.fullVideo.title,
+    image: shareImage(study),
+    imageAlt: study.fullVideo?.title ?? study.heading,
   });
 }
+
+/** The picture used in link previews and in the Article schema. */
+const shareImage = (study: CaseStudy) =>
+  `${ORIGIN}${study.shareImage ?? study.fullVideo?.poster}`;
 
 function videoSchema(video: CaseStudyVideo) {
   return {
@@ -64,6 +87,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
   const study = getCaseStudy(slug);
   if (!study) notFound();
   const url = `${ORIGIN}/case-studies/${study.slug}`;
+  const DesignedPage = DESIGNED_PAGES[slug];
+  const templateStudy = templateCaseStudies.find((item) => item.slug === slug);
 
   return (
     <>
@@ -80,7 +105,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             "@type": "Article",
             headline: study.heading,
             description: study.seo.description,
-            image: `${ORIGIN}${study.fullVideo.poster}`,
+            image: shareImage(study),
             author: {
               "@type": "Person",
               name: "Akmal Rahman",
@@ -92,8 +117,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
             dateModified: CASE_STUDIES_LAST_UPDATED,
             mainEntityOfPage: url,
           },
-          videoSchema(study.fullVideo),
-          videoSchema(study.shortVideo),
+          ...[study.fullVideo, study.shortVideo].flatMap((video) =>
+            video ? [videoSchema(video)] : [],
+          ),
           breadcrumbSchema([
             { name: "Home", url: `${ORIGIN}/` },
             { name: "Case studies", url: `${ORIGIN}/case-studies` },
@@ -102,7 +128,15 @@ export default async function CaseStudyPage({ params }: PageProps) {
           faqPageSchema(study.faqs, { url }),
         ]}
       />
-      <CaseStudyTemplate study={study} />
+      {DesignedPage ? (
+        <>
+          <Header wide />
+          <DesignedPage study={study} />
+          <EnhancedFooter showCTA={false} showMascots={false} />
+        </>
+      ) : (
+        templateStudy && <CaseStudyTemplate study={templateStudy} />
+      )}
     </>
   );
 }

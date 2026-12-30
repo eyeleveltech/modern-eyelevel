@@ -1,95 +1,135 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { ServiceSectionHeading } from "@/components/services/ServiceSectionHeading";
-import { StarLabel } from "@/components/shared/StarLabel";
+import { Mascot } from "@/components/shared/Mascot";
 import { serviceGroups, servicesInGroup, starService } from "@/data/serviceCatalog";
+import s from "./Home.module.css";
 
-/** Every service on show, in its group. A row fills with lime as you point at it. */
+const WHATSAPP_URL = "https://wa.me/919789099499";
+
+const groups = [
+  { title: "AI agents", services: [starService] },
+  ...serviceGroups.map((title) => ({ title, services: servicesInGroup(title) })),
+];
+const allServices = groups.flatMap((group) => group.services.map((service) => service.name));
+
+/** Ticked services become a WhatsApp message. Nothing is stored or sent from the page. */
 const ServicesSection = () => {
+  const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set());
+  const names = allServices.filter((name) => picked.has(name));
+  const count = names.length;
+  const hasAll = count === allServices.length;
+
+  const toggle = (name: string) =>
+    setPicked((current) => {
+      const next = new Set(current);
+      if (!next.delete(name)) next.add(name);
+      return next;
+    });
+
+  const title = !count
+    ? "Your brief"
+    : hasAll
+      ? `The lot. All ${count}.`
+      : `Your brief: ${count} ${count === 1 ? "thing" : "things"}`;
+  const message = `Hi EyeLevel, I need help with:\n- ${names.join("\n- ")}`;
+
   return (
-    <section
-      id="services"
-      className="relative scroll-mt-20 bg-background section-pad"
-    >
-      <div className="mx-auto max-w-6xl">
-        <ServiceSectionHeading
-          heading="What does EyeLevel do?"
-          underline="EyeLevel"
-          intro="EyeLevel Growth Studio is a digital marketing agency in Chennai that also builds the tech behind the marketing. We do 12 things. Pick one or hand us the lot."
-        />
+    <section id="services" className={`${s.sheet} ${s.cream}`}>
+      <div className={s.wrap}>
+        <div className={s.head}>
+          <h2>What does EyeLevel do?</h2>
+          <p>
+            EyeLevel Growth Studio is a digital marketing agency in Chennai that
+            also builds the tech behind the marketing. We do 12 things. Pick one
+            or hand us the lot.
+          </p>
+        </div>
 
-        <Link
-          href={starService.href}
-          className="group relative mt-10 grid gap-x-12 gap-y-4 overflow-hidden rounded-3xl border border-white/10 bg-forest-deep p-7 outline-none focus-visible:ring-2 focus-visible:ring-primary md:mt-16 md:p-10 lg:grid-cols-12 lg:items-end lg:p-12"
-        >
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 origin-bottom scale-y-0 bg-primary transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100 motion-reduce:transition-none"
-          />
-          <span className="relative lg:col-span-6">
-            <StarLabel className="transition-colors duration-300 group-hover:text-forest-deep group-focus-visible:text-forest-deep" />
-            <h3 className="type-feature mt-4 text-primary transition-colors duration-300 group-hover:text-forest-deep group-focus-visible:text-forest-deep">
-              {starService.name}
-            </h3>
-          </span>
-          <span className="relative flex items-end justify-between gap-8 lg:col-span-6">
-            <span className="type-body text-foreground/90 transition-colors duration-300 group-hover:text-forest-deep group-focus-visible:text-forest-deep">
-              {starService.summary}
-            </span>
-            <ArrowRight
-              aria-hidden="true"
-              className="h-8 w-8 shrink-0 text-primary transition-[color,transform] duration-300 group-hover:translate-x-1 group-hover:text-forest-deep group-focus-visible:text-forest-deep"
-            />
-          </span>
-        </Link>
+        <div className={s.pick}>
+          <div>
+            {groups.map((group) => (
+              <div key={group.title} className={s.group}>
+                <h3>{group.title}</h3>
+                <ul>
+                  {group.services.map(({ name, summary, href }) => (
+                    <li key={name}>
+                      <label>
+                        <input
+                          type="checkbox"
+                          checked={picked.has(name)}
+                          onChange={() => toggle(name)}
+                        />
+                        <span className={s.tick} aria-hidden="true" />
+                        <span>
+                          <b>{name}</b>
+                          <span className={s.summary}>{summary}</span>
+                        </span>
+                      </label>
+                      <Link href={href} aria-label={`Details: ${name}`} className={s.details}>
+                        Details
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            {count > 0 ? (
+              <div className={s.pickbar}>
+                <span>{count} picked</span>
+                <a href="#brief" className={s.btn}>
+                  See your brief
+                </a>
+              </div>
+            ) : null}
+          </div>
 
-        <div className="mt-12 space-y-12 md:mt-16 md:space-y-16">
-          {serviceGroups.map((group) => (
-            <div key={group} className="grid gap-4 lg:grid-cols-12 lg:gap-12">
-              <h3 className="type-label text-foreground lg:sticky lg:top-32 lg:col-span-3 lg:self-start lg:pt-6">
-                {group}
-              </h3>
-              <ul className="border-t border-white/15 lg:col-span-9">
-                {servicesInGroup(group).map((service) => (
-                  <li key={service.slug} className="border-b border-white/15">
-                    <Link
-                      href={service.href}
-                      className="group relative grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 overflow-hidden rounded-sm py-5 outline-none focus-visible:ring-2 focus-visible:ring-primary md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] md:py-6"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 origin-bottom scale-y-0 bg-primary transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100"
-                      />
-                      <span className="type-label relative col-start-1 row-start-1 text-primary transition-[color,transform] duration-300 group-hover:translate-x-4 group-hover:text-forest-deep group-focus-visible:translate-x-4 group-focus-visible:text-forest-deep">
-                        {service.name}
-                      </span>
-                      <span className="relative col-span-2 col-start-1 type-body-sm row-start-2 text-foreground/85 transition-colors duration-300 group-hover:text-forest-deep group-focus-visible:text-forest-deep md:col-span-1 md:col-start-2 md:row-start-1">
-                        {service.summary}
-                      </span>
-                      <ArrowRight
-                        aria-hidden="true"
-                        className="relative col-start-2 row-start-1 h-6 w-6 text-primary transition-[color,transform] duration-300 group-hover:-translate-x-4 group-hover:text-forest-deep group-focus-visible:-translate-x-4 group-focus-visible:text-forest-deep md:col-start-3"
-                      />
-                    </Link>
-                  </li>
+          <aside id="brief" aria-label="Your brief" className={s.brief}>
+            <div className={s.peek}>
+              <Mascot name="home/stare" poster="/home/mascots/stare.webp" />
+            </div>
+            <h3 role="status">{title}</h3>
+            {count ? (
+              <ul>
+                {(hasAll
+                  ? ["Ads, social, SEO, events, video, websites, apps, games, agents and software."]
+                  : names
+                ).map((name) => (
+                  <li key={name}>{name}</li>
                 ))}
               </ul>
+            ) : (
+              <p className={s.hint}>
+                Tick what you need help with. It becomes a WhatsApp message you
+                can check before you send it.
+              </p>
+            )}
+            <a
+              href={count ? `${WHATSAPP_URL}?text=${encodeURIComponent(message)}` : WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={s.btn}
+            >
+              {count ? "Send this on WhatsApp" : "WhatsApp us"}
+            </a>
+            <div className={s.row}>
+              <button
+                type="button"
+                onClick={() => setPicked(new Set(count ? [] : allServices))}
+              >
+                {count ? "Clear all" : "Hand us the lot"}
+              </button>
+              <Link href="/booking">Book a call instead</Link>
             </div>
-          ))}
+          </aside>
         </div>
 
-        <div className="mt-10 lg:grid lg:grid-cols-12 lg:gap-12">
-          <Link
-            href="/services"
-            className="group inline-flex items-center gap-2 font-bricolage text-lg font-semibold text-primary underline-offset-4 hover:underline lg:col-span-9 lg:col-start-4"
-          >
+        <p className={s.all}>
+          <Link href="/services" className={s.txtlink}>
             See all services
-            <ArrowRight
-              aria-hidden="true"
-              className="h-5 w-5 motion-safe:transition-transform group-hover:translate-x-1"
-            />
           </Link>
-        </div>
+        </p>
       </div>
     </section>
   );

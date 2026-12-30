@@ -176,6 +176,8 @@ interface EnhancedFooterProps {
   showCTA?: boolean;
   accentColor?: string;
   mascotBgClass?: string;
+  /** The row of walking mascots above the links. */
+  showMascots?: boolean;
   hideDirectoryLinks?: boolean;
 }
 const FOOTER_LEAD_WEBHOOK_URL =
@@ -185,6 +187,7 @@ const EnhancedFooter = ({
   showCTA,
   accentColor = "#E2FEA5",
   mascotBgClass = "bg-forest-green",
+  showMascots = true,
   hideDirectoryLinks = false,
 }: EnhancedFooterProps) => {
   const { toast } = useToast();
@@ -206,11 +209,12 @@ const EnhancedFooter = ({
   const [animationData, setAnimationData] = useState(null);
 
   useEffect(() => {
+    if (!showMascots) return;
     fetch("/animations/photo click.json")
       .then((res) => res.json())
       .then((data) => setAnimationData(data))
       .catch((err) => console.error("Failed to load animation:", err));
-  }, []);
+  }, [showMascots]);
 
   const hasPlayedInitial = useRef(false);
   const hasLeftHero = useRef(false);

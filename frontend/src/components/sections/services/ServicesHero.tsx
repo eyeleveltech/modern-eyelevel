@@ -1,146 +1,164 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import GreenButton from "@/components/shared/GreenButton";
-import { Star18 } from "@/components/shared/Star18";
-import { mountMagician } from "./servicesMagician";
-import styles from "./ServicesMagician.module.css";
+import { useEffect, useRef } from "react";
+import { Mascot } from "@/components/shared/Mascot";
 
-const TEETH = [0, 45, 90, 135, 180, 225, 270, 315];
-const BARS = [24, 37, 29, 48, 60];
+const LETTERS = ["h", "i", "r", "e"];
+/** The labels he drops on the letters, one set for each time he crosses. */
+const LABELS = [
+  ["Ads", "SEO", "Social", "Events"],
+  ["Web", "Video", "Apps", "Games"],
+  ["Agents", "ChatGPT", "Bots", "CRM"],
+];
+const CROSSING_MS = 6800;
+const TURN_MS = 350;
 
-/**
- * Services hero. The magician sits on the gear that stands in for the "O" of
- * "video": hover, tap or tab to a part of the headline to see a growth chart,
- * a spinning gear or floating code.
- */
 const ServicesHero = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const walkerRef = useRef<HTMLDivElement>(null);
 
+  // He walks along HIRE and drops a service label on each letter as he passes.
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const controller = new AbortController();
-    const { signal } = controller;
+    const stage = stageRef.current;
+    const walker = walkerRef.current;
+    if (!stage || !walker) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    Promise.all([
-      import("lottie-web/build/player/lottie_light"),
-      fetch("/animations/services-magician.json", { signal }).then((res) => {
-        if (!res.ok) throw new Error(String(res.status));
-        return res.json();
-      }),
-    ])
-      .then(([{ default: lottie }, data]) => {
-        if (!signal.aborted) mountMagician(section, data, lottie, signal);
-      })
-      .catch((err) => {
-        if (!signal.aborted) console.error("Failed to load the magician:", err);
+    const letters = [...stage.querySelectorAll<HTMLElement>(".fire i")];
+    const tags = [...stage.querySelectorAll<HTMLElement>(".tag")];
+    let half = 0;
+    let centres: number[] = [];
+    let x = 0;
+    let direction = 1;
+    let crossing = 1;
+    let wait = 0;
+    let last = 0;
+    let isVisible = true;
+    let frame = 0;
+
+    const measure = () => {
+      const middle = window.innerWidth / 2;
+      const width = walker.offsetWidth;
+      const end = letters[letters.length - 1].getBoundingClientRect().right;
+      half = Math.min(end - middle, middle - width / 2) - width * 0.12;
+      centres = letters.map((letter) => {
+        const box = letter.getBoundingClientRect();
+        const centre = box.left + box.width / 2 - middle;
+        return Math.max(-half, Math.min(half, centre));
       });
+    };
 
-    return () => controller.abort();
+    const dropLabel = (index: number) => {
+      const tag = tags[index];
+      tag.dataset.t = LABELS[crossing % LABELS.length][index];
+      tag.classList.remove("pop");
+      void tag.offsetWidth; // Restarts the animation.
+      tag.classList.add("pop");
+    };
+
+    const step = (elapsed: number) => {
+      if (wait > 0) {
+        wait -= elapsed;
+        return;
+      }
+      const before = x;
+      x += (direction * elapsed * half * 2) / CROSSING_MS;
+      centres.forEach((centre, index) => {
+        if ((before - centre) * (x - centre) <= 0 && before !== x) {
+          dropLabel(index);
+        }
+      });
+      if (Math.abs(x) >= half) {
+        x = direction * half;
+        direction = -direction;
+        crossing += 1;
+        wait = TURN_MS;
+      }
+      walker.style.transform = `translateX(${x.toFixed(1)}px) scaleX(${direction})`;
+    };
+
+    const tick = (time: number) => {
+      const elapsed = last ? Math.min(50, time - last) : 0;
+      last = time;
+      if (isVisible) step(elapsed);
+      frame = requestAnimationFrame(tick);
+    };
+
+    measure();
+    x = -half;
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+    });
+    observer.observe(stage);
+    frame = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", measure);
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <section
-      ref={sectionRef}
-      className={`${styles.section} relative overflow-hidden px-4 pb-16 pt-28 text-center md:pb-20 lg:flex lg:min-h-[min(100svh,56rem)] lg:flex-col lg:justify-center lg:pb-10 lg:pt-24`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[26rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 text-secondary/70 md:h-[42rem] md:w-[42rem] lg:h-[50rem] lg:w-[50rem]"
-      >
-        <Star18 className="h-full w-full motion-safe:animate-[spin_120s_linear_infinite]" />
-      </div>
-
-      <div className="relative mx-auto w-full max-w-6xl">
-        <GreenButton>What we do</GreenButton>
-
-        <h1 className={`${styles.headline} font-dela uppercase tracking-tight text-primary`}>
-          <button type="button" data-act="0" className={styles.phrase}>
-            <span className="block md:inline">Digital </span>
-            <span className="block md:inline">marketing,</span>
-          </button>{" "}
-          <span className={styles.stage}>
-            <span className={styles.video}>
-              <span className={styles.magician} aria-hidden="true">
-                <span data-mg-actor className={styles.actor} />
-                <span data-act="3" className={styles.hat} />
-              </span>
-
-              <svg className={styles.chart} viewBox="0 -12 160 84" aria-hidden="true">
-                {BARS.map((height, i) => (
-                  <rect
-                    key={height}
-                    x={2 + i * 34}
-                    y={70 - height}
-                    width="19"
-                    height={height}
-                    rx="3"
-                  />
-                ))}
-                <path d="M1 35L43 17L78 26L147 -5M130 -8L147 -5L138 9" pathLength={1} />
+    <div className="hero2 h1 hire">
+      <div className="stage" ref={stageRef}>
+        <div className="walk">
+          <div className="mon" ref={walkerRef}>
+            <Mascot
+              name="home/box"
+              poster="/home/mascots/box.webp"
+              priority
+              className="absolute inset-0"
+            />
+          </div>
+        </div>
+        <h1>
+          <span className="fire">
+            {LETTERS.map((letter, index) => (
+              <i key={letter}>
+                {letter}
+                <b
+                  className="tag"
+                  data-t={LABELS[0][index]}
+                  aria-hidden="true"
+                />
+              </i>
+            ))}
+          </span>{" "}
+          <span className="rest">
+            the whole{" "}
+            <span className="ag">
+              team
+              <svg
+                className="ul"
+                viewBox="0 0 400 12"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d="M2 7C70 2 130 3 200 6s130 5 198 0" />
               </svg>
-              <svg className={`${styles.code} ${styles.codeLeft}`} viewBox="0 0 72 48" aria-hidden="true">
-                <path d="M20 8L4 24L20 40M43 5L29 43M52 8L68 24L52 40" />
-              </svg>
-              <svg className={`${styles.code} ${styles.codeRight}`} viewBox="0 0 72 48" aria-hidden="true">
-                <path d="M20 8L4 24L20 40M43 5L29 43M52 8L68 24L52 40" />
-              </svg>
-
-              <button type="button" data-act="1" className={styles.phrase}>
-                AI vide
-                <span className={styles.letterO}>
-                  o
-                  <svg className={styles.gear} viewBox="-40 -40 80 80" aria-hidden="true">
-                    <g id="mg-gear" fill="currentColor">
-                      <circle r="31.5" />
-                      {TEETH.map((angle) => (
-                        <path
-                          key={angle}
-                          transform={`rotate(${angle})`}
-                          d="M-11 -28L-9 -35Q-8 -38 -5 -38L5 -38Q8 -38 9 -35L11 -28Z"
-                        />
-                      ))}
-                    </g>
-                    <circle id="mg-hole" className={styles.hole} r="12" />
-                    <path
-                      id="mg-play"
-                      className={styles.play}
-                      opacity="0"
-                      d="M-7 -10Q-7 -14 -3 -12L12 -2Q15 0 12 2L-3 12Q-7 14 -7 10Z"
-                    />
-                  </svg>
-                </span>
-              </button>
-            </span>{" "}
-            and{" "}
+            </span>
+          </span>{" "}
+          <span className="kw">
+            Digital marketing, AI video and technology services
           </span>
-          <button type="button" data-act="2" className={`${styles.phrase} ${styles.technology}`}>
-            <span className="block md:inline">technology </span>
-            <span className="block md:inline">services</span>
-            <svg className={styles.underline} viewBox="0 0 800 12" aria-hidden="true">
-              <path id="mg-line" d="M2 7Q200 1 400 6T798 6" pathLength={1} />
-            </svg>
-          </button>
         </h1>
-
-        <p className="type-lead mx-auto mt-9 max-w-[38rem] text-balance text-foreground/85">
+        <p className="sub">
           Hire us for one service or combine several. One Chennai team plans and
           does the work for all 12.
         </p>
-        <Button asChild size="lg" className="group mt-6">
-          <Link href="/booking">
+        <div className="acts">
+          <Link className="btn" href="/booking">
             Book a free 30-minute call
-            <ArrowRight className="ml-2 h-5 w-5 motion-safe:transition-transform group-hover:translate-x-1" />
           </Link>
-        </Button>
-
-        <svg id="mg-fx" className={styles.sparkles} aria-hidden="true" />
+          <a className="txtlink" href="#agentic-ai">
+            See all 12 services
+          </a>
+        </div>
       </div>
-    </section>
+    </div>
   );
 };
 

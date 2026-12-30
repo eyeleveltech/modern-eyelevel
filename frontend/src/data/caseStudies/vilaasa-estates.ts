@@ -5,17 +5,14 @@ export const vilaasaEstates: CaseStudy = {
   name: "Vilaasa Estates",
   cardText: "A two-market property website with live listings, three currencies and OTP-verified enquiries.",
   tags: ["Web development", "SEO"],
-  filters: ["Web development"],
   seo: {
     title: "Vilaasa Estates case study: luxury real estate website",
     description: "How EyeLevel built vilaasaestates.com: Dubai and India listings, prices in three currencies, OTP-verified enquiries and online site visit booking.",
   },
   breadcrumb: "Vilaasa Estates",
-  eyebrow: "Web development",
-  heading: "Vilaasa Estates: a luxury real estate website",
-  headingUnderline: "luxury real estate",
-  summary:
-    "We designed and built vilaasaestates.com for buyers in Dubai and India, with live listings, prices in three currencies and online site visit booking.",
+  heading: "Vilaasa Estates: a luxury real estate website for Dubai and India",
+  summary: 
+    "Vilaasa Estates sells luxury homes in Dubai and real estate and franchise investments in India from its Chennai office. EyeLevel Growth Studio designed and built vilaasaestates.com to serve both markets. The website has live listings, prices in rupees, dollars and dirhams, a Wealth Projector, OTP-verified enquiries and online site visit booking. Everything runs from one admin dashboard.",
   fullVideo: {
     src: "/case-studies/vilaasa-estates-16x9.mp4",
     poster: "/case-studies/vilaasa-estates-thumb.jpg",
@@ -56,46 +53,6 @@ export const vilaasaEstates: CaseStudy = {
       value: "Public website (17 page templates), admin dashboard, channel partner portal, investor Vault, Wealth Projector, OTP lead capture, site visit calendar, email alerts",
     },
   ],
-  need: {
-    heading: "What did Vilaasa Estates need?",
-    paragraphs: [
-      "Vilaasa sells two very different things. In Dubai, it sells off-plan homes from developers like EMAAR, DAMAC and Ellington. In India, it sells villas, farmland and franchise units. Its buyers are investors who compare several options before picking up the phone.",
-      "They needed one website for both markets without making them look like separate brands. The website had to match the quality of the homes, display prices in the buyer's own currency and help the sales team receive genuine enquiries instead of fake form submissions.",
-    ],
-  },
-  work: {
-    heading: "What did EyeLevel do for Vilaasa Estates?",
-    steps: [
-      {
-        description: "Created the brand's visual style for the website using dark green and black, Playfair headlines, one green accent and aerial video on the first screen.",
-      },
-      {
-        description: "Added a region selection on the first screen. Visitors choose International (Dubai) or Domestic (India) and see the relevant listings.",
-      },
-      {
-        description: "Built a custom admin dashboard that lets the Vilaasa team add projects, photos and brochures without depending on a developer. Six Dubai projects and two India projects are live today.",
-      },
-      {
-        description: "Added a currency switch for rupees, US dollars and dirhams, along with a Wealth Projector that shows yield, monthly payout and how it compares with a bank fixed deposit.",
-      },
-      {
-        description: "Added OTP verification (mobile or email) before visitors can access floor plans and brochures, along with a calendar to book private site visits. The team receives an email alert for every enquiry.",
-      },
-      {
-        description: "Built a channel partner portal for brokers and an investor area called the Vault. Both have separate logins.",
-      },
-      {
-        description: "Set up the SEO basics for every page, including individual titles, meta descriptions, canonical tags, social sharing tags, a sitemap and robots.txt.",
-      },
-    ],
-  },
-  outcome: {
-    heading: "What changed after launch?",
-    paragraphs: [
-      "Search \"Vilaasa Estates\" on Google today and vilaasaestates.com is the first result (checked on 18 December 2026 from Chennai). Several other property brands in India use \"Vilaasa\" or \"Vilasa\" in their names. That makes the top search position for its own brand name important.",
-      "Vilaasa now has one website where it can direct investors from calls, WhatsApp and ads. The website also looks as premium as the homes the company sells.",
-    ],
-  },
   takeaways: [
     "A real estate website serving two countries works better when visitors can choose their market on the first screen.",
     "Adding OTP verification before visitors access brochures gives the sales team verified contacts instead of fake numbers.",

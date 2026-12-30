@@ -1,16 +1,5 @@
 import type { FaqEntry } from "@/hooks/schemas";
 
-export const CASE_STUDY_FILTERS = [
-  "Performance marketing",
-  "AI video production",
-  "Social media management",
-  "Web development",
-  "Brand and design",
-  "Photo and video production",
-] as const;
-
-export type CaseStudyFilter = (typeof CASE_STUDY_FILTERS)[number];
-
 export interface CaseStudyVideo {
   /** Path under /public. */
   src: string;
@@ -54,14 +43,29 @@ export interface CaseStudy {
   /** Client name as shown on the hub card. */
   name: string;
   cardText: string;
+  /** Services shown on the hub card, which the hub also filters by. */
   tags: string[];
-  filters: CaseStudyFilter[];
   seo: { title: string; description: string };
   breadcrumb: string;
-  eyebrow: string;
   heading: string;
-  headingUnderline?: string;
   summary: string;
+  /** Picture for link previews, needed when there is no video. */
+  shareImage?: string;
+  fullVideo?: CaseStudyVideo;
+  shortVideo?: CaseStudyVideo;
+  glance?: { label: string; value: string; href?: string }[];
+  takeaways?: string[];
+  faqs: FaqEntry[];
+  /** No href means there is no service page for it yet, so it shows as a tag. */
+  servicesUsed: { label: string; href?: string }[];
+  cta: { heading: string; line: string; button: string; source: string };
+  transcript?: { note?: string; columns: string[]; rows: string[][] };
+}
+
+/** A case study whose whole page comes from data, shown with CaseStudyTemplate. */
+export interface TemplateCaseStudy extends CaseStudy {
+  eyebrow: string;
+  headingUnderline?: string;
   fullVideo: CaseStudyVideo;
   shortVideo: CaseStudyVideo;
   glance: { label: string; value: string; href?: string }[];
@@ -71,9 +75,5 @@ export interface CaseStudy {
   results?: { intro: string; tables: CaseStudyTable[]; notes: string[] };
   outcome?: CaseStudyText;
   takeaways: string[];
-  faqs: FaqEntry[];
-  /** No href means there is no service page for it yet, so it shows as a tag. */
-  servicesUsed: { label: string; href?: string }[];
-  cta: { heading: string; line: string; button: string; source: string };
   transcript: { note?: string; columns: string[]; rows: string[][] };
 }

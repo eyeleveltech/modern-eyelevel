@@ -1,11 +1,10 @@
-import type { CaseStudy } from "@/types/caseStudy";
+import type { TemplateCaseStudy } from "@/types/caseStudy";
 
-export const brigadeRealEstateShoot: CaseStudy = {
+export const brigadeRealEstateShoot: TemplateCaseStudy = {
   slug: "brigade-real-estate-shoot",
   name: "Brigade",
   cardText: "Multi-exposure photography and walkthrough films for Brigade's Nebula and Stellaris homes in Chennai.",
   tags: ["Photo and video production"],
-  filters: ["Photo and video production"],
   seo: {
     title: "Brigade Group: luxury real estate photo and video shoot",
     description: "How EyeLevel planned and shot Brigade Group's Nebula and Stellaris homes in Chennai, with multi-exposure photos and gimbal walkthrough films.",
