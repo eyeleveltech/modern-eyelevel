@@ -1,13 +1,32 @@
 import { z } from "zod";
-import { answer, getSession, MAX_TURNS } from "@/lib/growth-monster/chat";
-import { allowMessage } from "@/lib/growth-monster/limits";
+import { answer, getSession, MAX_TURNS, noteDetails } from "@/lib/growth-monster/chat";
+import { allowDetails, allowMessage } from "@/lib/growth-monster/limits";
+import { detailsSchema, saveLead } from "@/lib/growth-monster/store";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const bodySchema = z.object({ session: z.string().max(60).optional(), message: z.string().trim().min(1).max(1500) });
+const sessionId = z.string().max(60).optional();
+const bodySchema = z.object({ session: sessionId, message: z.string().trim().min(1).max(1500) });
+const formSchema = z.object({ session: sessionId, details: detailsSchema });
 const CONTACT = "You can reach the team on +91 97890 99499 or hello@eyelevelstudio.in.";
 const fail = (status: number, error: string) => Response.json({ error }, { status });
+
+/** The details form in the chat window. It saves the lead the same way the bot does. */
+async function takeDetails(input: unknown, ip: string) {
+  const form = formSchema.safeParse(input);
+  if (!form.success) return fail(400, "Please check your details and try again.");
+  if (!allowDetails(ip)) return fail(429, `We already have several requests from you. ${CONTACT}`);
+  try {
+    await saveLead(form.data.details);
+  } catch (err) {
+    console.error("Saving chat details failed:", err instanceof Error ? err.message : err);
+    return fail(500, `Sorry, that didn't save. ${CONTACT}`);
+  }
+  const session = getSession(form.data.session);
+  noteDetails(session);
+  return Response.json({ session: session.id });
+}
 
 export async function POST(req: Request) {
   if (process.env.NEXT_PUBLIC_GROWTH_MONSTER_ENABLED !== "true") return fail(404, "Chat is unavailable.");
@@ -16,10 +35,13 @@ export async function POST(req: Request) {
   const origin = req.headers.get("origin");
   if (!origin || !URL.canParse(origin) || new URL(origin).host !== req.headers.get("host")) return fail(403, "Not allowed.");
 
-  const body = bodySchema.safeParse(await req.json().catch(() => null));
+  const ip = req.headers.get("x-real-ip") ?? "unknown"; // set by the trusted reverse proxy
+  const input = await req.json().catch(() => null);
+  if (input && typeof input === "object" && "details" in input) return takeDetails(input, ip);
+
+  const body = bodySchema.safeParse(input);
   if (!body.success) return fail(400, "Please send a message of up to 1,500 characters.");
 
-  const ip = req.headers.get("x-real-ip") ?? "unknown"; // set by the trusted reverse proxy
   if (!allowMessage(ip)) return fail(429, `I've hit my chat limit for now. ${CONTACT}`);
 
   const session = getSession(body.data.session);

@@ -28,6 +28,7 @@ import WavyUnderline from "@/components/shared/WavyUnderline";
 import GreenButton from "@/components/shared/GreenButton";
 import ClientLottie, { type ClientLottieRef } from "@/components/shared/ClientLottie";
 import { servicesInGroup, starService, type CatalogService } from "@/data/serviceCatalog";
+import { freeToolGroups, freeTools } from "@/data/freeTools";
 
 const toLink = (s: CatalogService) => ({ label: s.name, href: s.href });
 
@@ -765,23 +766,49 @@ const EnhancedFooter = ({
             </div>
           )}
 
-          {/* The tools run on their own small server, so this is a normal link. */}
+          {/* The tools run on their own small server, so these are normal links. */}
           {!hideDirectoryLinks && (
-            <div className="flex flex-col items-start gap-5 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4">
-                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-primary/25 bg-primary/10 text-primary">
-                  <Wrench className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <p className="font-bricolage text-base font-medium text-foreground md:text-lg">
-                  Free tools for your website, ads and social media
-                </p>
+            <div className="border-t border-white/10 pb-12 pt-8">
+              <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-4">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-primary/25 bg-primary/10 text-primary">
+                    <Wrench className="h-6 w-6" aria-hidden="true" />
+                  </span>
+                  <p className="font-bricolage text-base font-medium text-foreground md:text-lg">
+                    Free tools for your website, ads and social media
+                  </p>
+                </div>
+                <Button asChild className="group shrink-0 text-base">
+                  <a href="/tools/">
+                    Open free tools
+                    <ArrowRight className="motion-safe:transition-transform group-hover:translate-x-1" />
+                  </a>
+                </Button>
               </div>
-              <Button asChild className="group shrink-0 text-base">
-                <a href="/tools/">
-                  Open free tools
-                  <ArrowRight className="motion-safe:transition-transform group-hover:translate-x-1" />
-                </a>
-              </Button>
+              <nav
+                aria-label="Free tools"
+                className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 md:gap-12"
+              >
+                {freeToolGroups.map((group) => (
+                  <div key={group.title}>
+                    <h3 className="text-white font-semibold font-bricolage mb-4 text-sm">
+                      {group.title}
+                    </h3>
+                    <ul className="space-y-2">
+                      {group.slugs.map((slug) => (
+                        <li key={slug}>
+                          <a
+                            href={`/tools/${slug}/`}
+                            className="text-white/50 hover:text-primary transition-colors duration-300 text-sm font-bricolage"
+                          >
+                            {freeTools[slug].name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </nav>
             </div>
           )}
 

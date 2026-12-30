@@ -31,6 +31,15 @@ export function getSession(id: string | undefined): Session {
   return created;
 }
 
+/** Tells the bot that the details form was sent, without the details, so it doesn't ask for them again. */
+export function noteDetails(session: Session) {
+  if (session.busy) return;
+  session.messages.push(
+    { role: "user", content: "I've sent my name, contact and what I need through the details form in this chat." },
+    { role: "assistant", content: "Thanks. The team has your details and will get in touch." },
+  );
+}
+
 const text = (description: string) => ({ type: "string" as const, description });
 
 const TOOLS: Anthropic.Beta.Messages.BetaTool[] = [

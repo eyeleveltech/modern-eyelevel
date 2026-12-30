@@ -18,6 +18,16 @@ export const leadSchema = z
   });
 export type Lead = z.infer<typeof leadSchema>;
 
+/** The three answers from the details form in the chat window, turned into a lead. */
+export const detailsSchema = z
+  .object({ name: z.string().trim().min(1).max(120), reach: z.string().trim().min(5).max(200), need: z.string().trim().min(1).max(1000) })
+  .transform(({ name, reach, need }) => {
+    const email = reach.match(/\S+@\S+\.\S+/)?.[0];
+    const rest = email ? reach.replace(email, "").trim() : reach;
+    return { name, need, ...(email && { email }), ...(rest.replace(/\D/g, "").length >= 7 && { phone: rest }) };
+  })
+  .pipe(leadSchema);
+
 async function append(file: string, record: object) {
   const dir = process.env.DATA_DIR || path.join(/*turbopackIgnore: true*/ process.cwd(), "storage", "growth-monster");
   await mkdir(dir, { recursive: true, mode: 0o700 });

@@ -13,6 +13,10 @@ const ClientLottie = (props: ClientLottieProps) => {
 
     import("lottie-react")
       .then((module) => {
+        // The chat button loads its own copy of the player, and both copies number
+        // their clip shapes from 1. Without a prefix they share ids, and the
+        // browser crops one animation with the other one's shape.
+        module.LottiePlayer.setIDPrefix("site-");
         if (isMounted) {
           setLottieComponent(() => module.default as ComponentType<ClientLottieProps>);
         }

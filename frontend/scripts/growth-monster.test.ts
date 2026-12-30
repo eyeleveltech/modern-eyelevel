@@ -5,10 +5,11 @@ import type { AddressInfo } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { test } from "node:test";
-import { replyLanguage, runTool } from "../src/lib/growth-monster/chat.ts";
+import { getSession, noteDetails, replyLanguage, runTool } from "../src/lib/growth-monster/chat.ts";
 import { currentIndex, entryChunks } from "../src/lib/growth-monster/knowledge.ts";
-import { allowMessage } from "../src/lib/growth-monster/limits.ts";
+import { allowDetails, allowMessage } from "../src/lib/growth-monster/limits.ts";
 import { siteIndex } from "../src/lib/growth-monster/search.ts";
+import { detailsSchema } from "../src/lib/growth-monster/store.ts";
 
 // The tests must never reach a real backend, whatever is set on this computer.
 process.env.BACKEND_API_URL = "http://127.0.0.1:9/api";
@@ -118,4 +119,30 @@ test("one visitor is stopped at the hourly limit, others are not", () => {
   assert.deepEqual([1, 2, 3, 4].map(() => allowMessage("a", now)), [true, true, true, false]);
   assert.equal(allowMessage("b", now), true);
   assert.equal(allowMessage("a", now + 3_600_001), true);
+});
+
+test("the details form accepts a phone, an email or both, and nothing else", () => {
+  const read = (reach: string) => detailsSchema.safeParse({ name: " Asha ", reach, need: "Website" });
+  assert.deepEqual(read("+91 90000 00000").data, { name: "Asha", need: "Website", phone: "+91 90000 00000" });
+  assert.deepEqual(read("asha@example.com").data, { name: "Asha", need: "Website", email: "asha@example.com" });
+  assert.deepEqual(read("9000000000 asha@example.com").data, { name: "Asha", need: "Website", email: "asha@example.com", phone: "9000000000" });
+  for (const bad of ["", "call me", "12345", "asha@example", "9".repeat(201)]) assert.equal(read(bad).success, false, bad);
+  assert.equal(detailsSchema.safeParse({ name: "", reach: "9000000000", need: "Website" }).success, false);
+});
+
+test("the bot learns that the form was sent, but not mid-reply and not the details", () => {
+  const session = getSession(undefined);
+  noteDetails(session);
+  assert.deepEqual(session.messages.map((m) => m.role), ["user", "assistant"]);
+  session.busy = true;
+  noteDetails(session);
+  assert.equal(session.messages.length, 2);
+});
+
+test("a full chat day does not block the details form", () => {
+  process.env.MAX_MESSAGES_PER_DAY = "1";
+  const later = Date.now() + 3 * 86_400_000;
+  assert.deepEqual([allowMessage("c", later), allowMessage("d", later)], [true, false]);
+  assert.deepEqual(Array.from({ length: 7 }, () => allowDetails("d", later)), [true, true, true, true, true, true, false]);
+  delete process.env.MAX_MESSAGES_PER_DAY;
 });

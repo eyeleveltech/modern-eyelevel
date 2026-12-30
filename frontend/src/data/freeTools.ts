@@ -124,3 +124,41 @@ export const freeTools = {
 } satisfies Record<string, FreeTool>;
 
 export type FreeToolSlug = keyof typeof freeTools;
+
+/** Every tool, in the same four groups as the tools page. The footer lists them. */
+export const freeToolGroups: { title: string; slugs: FreeToolSlug[] }[] = [
+  {
+    title: "Plan a project",
+    slugs: [
+      "website-app-cost-calculator",
+      "crm-requirements-builder",
+      "ai-readiness-check",
+      "video-brief-maker",
+      "event-budget-planner",
+    ],
+  },
+  {
+    title: "Website and Google",
+    slugs: [
+      "website-audit",
+      "google-business-profile-audit",
+      "ai-search-checker",
+      "ai-robots-txt-generator",
+      "schema-generator",
+    ],
+  },
+  {
+    title: "Ads",
+    slugs: ["ads-cost-calculator", "google-ads-audit", "chatgpt-ads-checker"],
+  },
+  {
+    title: "WhatsApp and social media",
+    slugs: [
+      "whatsapp-marketing-cost-calculator",
+      "whatsapp-link-generator",
+      "social-media-calendar-maker",
+      "reel-safe-zone-checker",
+      "teleprompter",
+    ],
+  },
+];
