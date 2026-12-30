@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const TOOLS_URL = (process.env.TOOLS_URL || "http://127.0.0.1:4310").replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
+  // Set in the Dockerfile: puts everything the server needs in one small folder.
+  output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   // Tool pages need their closing slash. The first redirect below removes it everywhere else.
   skipTrailingSlashRedirect: true,
   async rewrites() {

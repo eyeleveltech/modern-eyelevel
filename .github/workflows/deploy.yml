@@ -1,0 +1,154 @@
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  API_IMAGE: ghcr.io/eyeleveltech/modern-eyelevel-api:${{ github.sha }}
+  WEB_IMAGE: ghcr.io/eyeleveltech/modern-eyelevel-web:${{ github.sha }}
+  SITE: https://theeyelevelstudio.com
+
+jobs:
+  backend:
+    name: Backend checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: backend } }
+    env:
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci?schema=public
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci, POSTGRES_DB: ci }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ci" --health-interval 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm run build
+      - run: npx prisma migrate deploy
+      - name: The migrations make the same tables as schema.prisma
+        run: npx prisma migrate diff --from-schema-datasource prisma/schema.prisma --to-schema-datamodel prisma/schema.prisma --exit-code
+
+  website:
+    name: Chat tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci --no-audit --no-fund
+      - run: node --test scripts/growth-monster.test.ts
+
+  images:
+    name: Build, start and store the images
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read, packages: write }
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: ci, POSTGRES_PASSWORD: ci, POSTGRES_DB: ci }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U ci" --health-interval 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # The blog pages are made during the build. Without this check a build could
+      # go live with an empty blog.
+      - name: The live blog can be read
+        run: |
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 "$SITE/api/posts?limit=1" -o posts.json
+          jq -e '.total > 0' posts.json
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: backend
+          tags: ${{ env.API_IMAGE }}
+          load: true
+          cache-from: type=gha,scope=api
+          cache-to: type=gha,scope=api,mode=max
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: frontend
+          tags: ${{ env.WEB_IMAGE }}
+          load: true
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+          # All public: these end up in the pages. Secrets stay in .env.local on the server.
+          build-args: |
+            NEXT_PUBLIC_API_URL=${{ env.SITE }}/api
+            NEXT_PUBLIC_GROWTH_MONSTER_ENABLED=true
+            INTERNAL_API_URL=${{ env.SITE }}/api
+            TOOLS_URL=http://127.0.0.1:4390
+
+      - name: Start them the way the server does
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+          COMPOSE_FILE: docker-compose.prod.yml
+        run: |
+          cat > backend/.env <<'ENV'
+          DATABASE_URL="postgresql://ci:ci@127.0.0.1:5432/ci?schema=public"
+          JWT_SECRET="only-for-this-test-run"
+          INTERNAL_API_SECRET="only-for-this-test-run"
+          ENV
+          cat > frontend/.env.local <<'ENV'
+          INTERNAL_API_URL="http://127.0.0.1:4001/api"
+          INTERNAL_API_SECRET="only-for-this-test-run"
+          INDEXNOW_ENABLED="false"
+          ENV
+          docker compose run --rm --no-deps -T api npx prisma migrate deploy
+          docker compose up -d --wait --wait-timeout 150 || { docker compose logs; exit 1; }
+          bash deploy/smoke.sh || { docker compose logs; exit 1; }
+          docker compose down
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Store the images
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: docker push "$API_IMAGE" && docker push "$WEB_IMAGE"
+
+  deploy:
+    name: Put it live
+    needs: [backend, website, images]
+    # Off until the server is ready: see deploy/README.md.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { packages: read }
+    environment: { name: production, url: "https://theeyelevelstudio.com" }
+    concurrency: { group: production, cancel-in-progress: false }
+    steps:
+      - name: Ask the server to switch to this version
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.DEPLOY_TARGET }} # user@address
+          TOKEN: ${{ secrets.GITHUB_TOKEN }} # only for downloading, stops working when this job ends
+          ACTOR: ${{ github.actor }}
+        run: |
+          umask 077
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
+          printf '%s\n' "$TOKEN" | ssh -i "$RUNNER_TEMP/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" \
+            -o ServerAliveInterval=15 "$TARGET" "$GITHUB_SHA $ACTOR"
+      - name: The public website answers
+        run: |
+          for path in / /blog /careers /admin/login /health /tools/; do
+            curl -fsS --retry 5 --retry-all-errors --retry-delay 3 -o /dev/null -w "%{http_code} $path\n" "$SITE$path"
+          done

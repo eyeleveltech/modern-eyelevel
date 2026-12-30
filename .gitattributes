@@ -1,0 +1,3 @@
+# The server runs these on Linux.
+deploy/*.sh text eol=lf
+Dockerfile text eol=lf

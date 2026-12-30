@@ -1,0 +1,58 @@
+# The live website and backend. docker-compose.yml is only the local test database.
+# Started by deploy/deploy.sh, which sets IMAGE_TAG. See deploy/README.md.
+name: modern-eyelevel
+
+x-app: &app
+  # Same addresses as before Docker, so Apache, PostgreSQL, n8n and the free tools
+  # are all reached on 127.0.0.1 without any change.
+  network_mode: host
+  restart: unless-stopped
+  init: true
+  cap_drop: [ALL]
+  cap_add: [DAC_OVERRIDE] # to read the settings files whoever owns them
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: "5" }
+
+services:
+  api:
+    <<: *app
+    image: ghcr.io/eyeleveltech/modern-eyelevel-api:${IMAGE_TAG:?set by deploy/deploy.sh}
+    environment:
+      NODE_ENV: production
+      PORT: "4001"
+    volumes:
+      - type: bind
+        source: ./backend/.env
+        target: /app/.env
+        read_only: true
+        bind: { create_host_path: false }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4001/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+  web:
+    <<: *app
+    image: ghcr.io/eyeleveltech/modern-eyelevel-web:${IMAGE_TAG:?set by deploy/deploy.sh}
+    depends_on:
+      api: { condition: service_healthy }
+    environment:
+      HOSTNAME: 127.0.0.1
+      PORT: "3002"
+      DATA_DIR: /data
+    volumes:
+      - type: bind
+        source: ./frontend/.env.local
+        target: /app/.env.local
+        read_only: true
+        bind: { create_host_path: false }
+      # Chat enquiries that could not be sent to the backend are kept here.
+      - ${CHAT_DATA_DIR:-./frontend/storage/growth-monster}:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3002/robots.txt').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
