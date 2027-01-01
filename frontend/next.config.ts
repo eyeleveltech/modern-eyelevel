@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       // The Tiruppur event page is a plain HTML page in public/tiruppur.
-      { source: "/tiruppur", destination: "/tiruppur/index.html" },
+      { source: "/tacfair_booking", destination: "/tiruppur/index.html" },
       { source: "/tools/", destination: `${TOOLS_URL}/tools/` },
       { source: "/tools/:path*/", destination: `${TOOLS_URL}/tools/:path*/` },
       { source: "/tools/:path*", destination: `${TOOLS_URL}/tools/:path*` },
@@ -97,6 +97,9 @@ const nextConfig: NextConfig = {
       ["/works", "/case-studies"],
       ["/portfolio", "/case-studies"],
       ["/portfolio/:path*", "/case-studies"],
+
+      // First address of the Tiruppur event page. Its files still load from /tiruppur/...
+      ["/tiruppur", "/tacfair_booking"],
 
       // Terms moved to /terms.
       ["/terms-and-condition", "/terms"],
