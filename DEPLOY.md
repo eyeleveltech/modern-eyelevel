@@ -232,6 +232,7 @@ RECRUITMENT_ADMIN_EMAILS=""
 
 # Hybrid n8n webhooks (server-side only; blank = saved to DB as SKIPPED)
 N8N_BOOKING_WEBHOOK_URL="<your-booking-webhook-url>"
+N8N_BUSY_WEBHOOK_URL="<your-busy-times-webhook-url>"   # greys out taken times; blank = only saved bookings count
 N8N_CONTACT_WEBHOOK_URL="<your-contact-webhook-url>"
 N8N_SERVICE_LEAD_WEBHOOK_URL="<your-service-lead-webhook-url>"
 N8N_SERVICE_LEAD_WEBHOOK_SECRET="<optional>"

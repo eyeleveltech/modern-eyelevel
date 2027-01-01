@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { BookingStatus, Prisma, WebhookStatus } from "@prisma/client";
 import { Router, type Request } from "express";
 import { env } from "../config/env.js";
+import { readCalendarBusy } from "../lib/calendarBusy.js";
 import { generateReferenceCode } from "../lib/leadSchemas.js";
 import { prisma } from "../lib/prisma.js";
 import { createRateLimiter } from "../lib/rateLimit.js";
@@ -50,6 +51,38 @@ const activeVisits = {
   },
 } satisfies Prisma.BookingWhereInput;
 
+const CALENDAR_FRESH_MS = 60 * 1000;
+let calendarTaken = new Set<string>();
+let calendarReadAt = 0;
+let calendarRead: Promise<void> | null = null;
+
+/**
+ * Visit times that overlap something in the team's Google Calendar.
+ * When the calendar can't be read, the last known times are used.
+ */
+async function busyInCalendar(maxAgeMs: number): Promise<Set<string>> {
+  if (Date.now() - calendarReadAt >= maxAgeMs) {
+    calendarRead ??= readCalendarBusy(activeVisits.startTime.gte, activeVisits.startTime.lt)
+      .then((busy) => {
+        calendarReadAt = Date.now();
+        if (!busy) return;
+        calendarTaken = new Set(
+          [...SLOTS].filter((slot) => {
+            const start = startOf(slot).getTime();
+            return busy.some(
+              (b) => Date.parse(b.start) < start + VISIT_MS && Date.parse(b.end) > start,
+            );
+          }),
+        );
+      })
+      .finally(() => {
+        calendarRead = null;
+      });
+    await calendarRead;
+  }
+  return calendarTaken;
+}
+
 /** Behind Apache every request comes from 127.0.0.1. Apache adds the real address last. */
 function visitorAddress(req: Request): string {
   const forwarded = req.headers["x-forwarded-for"];
@@ -91,11 +124,11 @@ function readForm(body: Record<string, unknown>) {
 /** GET /api/tiruppur/book: every visit time, and whether it is still free. */
 router.get("/book", async (_req, res, next) => {
   try {
-    const visits = await prisma.booking.findMany({
-      where: activeVisits,
-      select: { startTime: true },
-    });
-    const taken = new Set([...BLOCKED, ...visits.map((v) => slotOf(v.startTime))]);
+    const [visits, busy] = await Promise.all([
+      prisma.booking.findMany({ where: activeVisits, select: { startTime: true } }),
+      busyInCalendar(CALENDAR_FRESH_MS),
+    ]);
+    const taken = new Set([...BLOCKED, ...busy, ...visits.map((v) => slotOf(v.startTime))]);
     const now = Date.now();
     res.setHeader("Cache-Control", "no-store");
     res.json({
@@ -155,6 +188,11 @@ router.post("/book", bookLimiter, async (req, res, next) => {
       select: { phone: true, title: true },
     });
     if (holder && (holder.phone !== phone || holder.title !== title)) {
+      res.status(409).json({ error: "taken" });
+      return;
+    }
+    // The visitor's own visit is in the calendar too, so it doesn't count against them.
+    if (!holder && (await busyInCalendar(0)).has(slot)) {
       res.status(409).json({ error: "taken" });
       return;
     }
