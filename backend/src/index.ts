@@ -19,6 +19,7 @@ import leadsRoutes from "./routes/leads.js";
 import newsletterRoutes from "./routes/newsletter.js";
 import postsRoutes from "./routes/posts.js";
 import recruitmentV1Routes from "./routes/recruitmentV1.js";
+import tiruppurRoutes from "./routes/tiruppur.js";
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use("/api/categories", categoriesRoutes);
 app.use("/api/newsletter", newsletterRoutes);
 app.use("/api/leads", leadsRoutes);
 app.use("/api/bookings", bookingsRoutes);
+app.use("/api/tiruppur", tiruppurRoutes);
 app.use("/api/jobs", jobsRoutes);
 app.use("/api/applications", applicationsRoutes);
 app.use("/api/v1/applications", recruitmentV1Routes);

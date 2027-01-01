@@ -212,6 +212,7 @@ JWT_SECRET="<64-char hex secret>"
 FRONTEND_URL="https://theeyelevelstudio.com"
 REVALIDATION_SECRET="<shared-revalidation-secret>"
 INTERNAL_API_SECRET="<shared-internal-secret>"
+TIRUPPUR_SYNC_KEY="<key-for-the-n8n-tiruppur-workflow>"
 
 # Public blog media S3 (optional while serving from /images via Apache)
 S3_ENDPOINT="https://s3.ap-south-1.amazonaws.com"

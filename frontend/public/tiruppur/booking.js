@@ -1,6 +1,6 @@
 'use strict';
 (function () {
-  var API = location.hostname === 'localhost' ? 'http://localhost:4317/api/book' : 'https://tiruppur-visit.vercel.app/api/book';
+  var API = (location.hostname === 'localhost' ? 'http://localhost:4000' : '') + '/api/tiruppur/book';
   var DAY = { '2027-01-03': ['3', 'Sunday', '10 am to 6 pm'], '2027-01-04': ['4', 'Monday', 'Until 12:30 pm'] };
   var $ = function (s) { return document.querySelector(s); }, days = [], day = '2027-01-03', slot = '', form = $('#form'), mine = null;
   try { mine = JSON.parse(localStorage.getItem('el-tiruppur')); } catch (e) {}
