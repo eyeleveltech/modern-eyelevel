@@ -36,6 +36,9 @@ const SCHEDULE = DAYS.map(({ date, from, until, breaks }) => {
   return { date, times };
 });
 
+// Our team is already busy then.
+const BLOCKED = new Set(["2027-01-03T11:00", "2027-01-04T10:00"]);
+
 const SLOTS = new Set(SCHEDULE.flatMap((d) => d.times.map((t) => `${d.date}T${t}`)));
 
 const activeVisits = {
@@ -92,7 +95,7 @@ router.get("/book", async (_req, res, next) => {
       where: activeVisits,
       select: { startTime: true },
     });
-    const taken = new Set(visits.map((v) => slotOf(v.startTime)));
+    const taken = new Set([...BLOCKED, ...visits.map((v) => slotOf(v.startTime))]);
     const now = Date.now();
     res.setHeader("Cache-Control", "no-store");
     res.json({
@@ -127,6 +130,10 @@ router.post("/book", bookLimiter, async (req, res, next) => {
     }
 
     const { company, stall, name, phone, slot } = form;
+    if (BLOCKED.has(slot)) {
+      res.status(409).json({ error: "taken" });
+      return;
+    }
     const startTime = startOf(slot);
     const title = `${TITLE}${stall}`;
     // Unique in the database, so one time can never be saved twice.
@@ -139,6 +146,8 @@ router.post("/book", bookLimiter, async (req, res, next) => {
       name,
       company: `${company}, stall ${stall}`,
       idempotencyKey,
+      webhookStatus: WebhookStatus.PENDING, // not on the team site yet
+      webhookLastError: null,
     };
 
     const holder = await prisma.booking.findFirst({
@@ -171,11 +180,11 @@ router.post("/book", bookLimiter, async (req, res, next) => {
           phone,
           landingPageUrl: "/tiruppur",
           status: BookingStatus.CONFIRMED,
-          webhookStatus: WebhookStatus.SKIPPED,
         },
       });
     }
     res.status(mine ? 200 : 201).json({ ok: true, slot, stall });
+    void copyToTeamSite();
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       res.status(409).json({ error: "taken" });
@@ -184,6 +193,103 @@ router.post("/book", bookLimiter, async (req, res, next) => {
     next(error);
   }
 });
+
+const RETRY_MS = 5 * 60 * 1000;
+const BUSY_RETRY_MS = 60 * 60 * 1000;
+let copying = false;
+let copyAgain = false;
+let waitUntil = 0;
+
+/**
+ * Copies visits to the team's own site, where the people who go to the stalls look.
+ * Our booking never depends on it: whatever fails stays in line and is tried again.
+ * A cancelled visit has to be cancelled on the team site by hand.
+ */
+async function copyToTeamSite(): Promise<void> {
+  const url = env.TIRUPPUR_TEAM_URL.trim();
+  if (!url || Date.now() < waitUntil) return;
+  if (copying) {
+    copyAgain = true;
+    return;
+  }
+  copying = true;
+  const tried: string[] = [];
+  try {
+    for (;;) {
+      copyAgain = false;
+      const visit = await prisma.booking.findFirst({
+        where: {
+          ...activeVisits,
+          startTime: { gt: new Date(), lt: activeVisits.startTime.lt },
+          webhookStatus: { not: WebhookStatus.SENT },
+          id: { notIn: tried },
+        },
+        orderBy: { startTime: "asc" },
+      });
+      if (!visit) {
+        if (copyAgain) continue;
+        break;
+      }
+
+      const stall = visit.title.slice(TITLE.length);
+      let status = 0;
+      let problem = "";
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            slot: slotOf(visit.startTime),
+            company: (visit.company ?? "").replace(`, stall ${stall}`, ""),
+            stall,
+            name: visit.name,
+            phone: visit.phone.replace("+91", ""),
+            website: "",
+          }),
+          signal: AbortSignal.timeout(env.N8N_WEBHOOK_TIMEOUT_MS),
+        });
+        status = response.status;
+        const reply = (await response.json().catch(() => null)) as {
+          ok?: boolean;
+          error?: string;
+        } | null;
+        if (!response.ok || !reply?.ok) problem = `${status} ${reply?.error ?? ""}`.trim();
+      } catch (error) {
+        problem = error instanceof Error ? error.message : "no answer";
+      }
+
+      // If the visitor changed the time meanwhile, the new time is still to be sent.
+      const now = new Date();
+      await prisma.booking.updateMany({
+        where: { id: visit.id, startTime: visit.startTime },
+        data: {
+          webhookStatus: problem ? WebhookStatus.FAILED : WebhookStatus.SENT,
+          webhookAttempts: { increment: 1 },
+          webhookLastError: problem ? `Team site: ${problem}`.slice(0, 300) : null,
+          webhookLastAttemptAt: now,
+          ...(problem ? {} : { webhookSentAt: now }),
+        },
+      });
+
+      if (problem) {
+        tried.push(visit.id);
+        console.error(`[tiruppur] team site did not save ${visit.referenceCode}: ${problem}`);
+        // The team site limits bookings per network, and all of ours come from one server.
+        if (status === 429) waitUntil = Date.now() + BUSY_RETRY_MS;
+        if (status === 0 || status === 429 || status >= 500) break;
+      }
+    }
+  } catch (error) {
+    console.error("[tiruppur] copying to the team site stopped:", error);
+  } finally {
+    copying = false;
+  }
+}
+
+if (env.TIRUPPUR_TEAM_URL.trim()) {
+  void copyToTeamSite();
+  setInterval(() => void copyToTeamSite(), RETRY_MS).unref();
+}
 
 function hasSyncKey(req: Request): boolean {
   const expected = env.TIRUPPUR_SYNC_KEY.trim();

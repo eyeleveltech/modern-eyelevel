@@ -34,6 +34,7 @@ const envSchema = z.object({
   RECRUITMENT_ADMIN_EMAILS: z.string().optional().default(""),
   INTERNAL_API_SECRET: z.string().optional().default(""),
   TIRUPPUR_SYNC_KEY: z.string().optional().default(""),
+  TIRUPPUR_TEAM_URL: z.string().optional().default(""),
   // n8n hybrid webhook forwarding (server-side only; empty = SKIPPED)
   N8N_BOOKING_WEBHOOK_URL: z.string().optional().default(""),
   N8N_CONTACT_WEBHOOK_URL: z.string().optional().default(""),
