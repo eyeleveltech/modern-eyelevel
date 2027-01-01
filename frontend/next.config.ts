@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
   async rewrites() {
     return [
+      // The Tiruppur event page is a plain HTML page in public/tiruppur.
+      { source: "/tiruppur", destination: "/tiruppur/index.html" },
       { source: "/tools/", destination: `${TOOLS_URL}/tools/` },
       { source: "/tools/:path*/", destination: `${TOOLS_URL}/tools/:path*/` },
       { source: "/tools/:path*", destination: `${TOOLS_URL}/tools/:path*` },
