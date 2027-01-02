@@ -97,7 +97,7 @@ Keep it in-house if the event is small, the guests are internal and someone on y
 
 ### How we ran TNPPL Season 2, a 12-team pickleball league
 
-TNPPL Season 2 brought 12 teams to Express Avenue Mall in Chennai in September 2026, with Cavin’s as title sponsor. EyeLevel ran the league: branding, team and sponsor decks, venue management, match-day operations and live production. We also ran TNPA’s Instagram through the season. The account went from 3 posts a month to 210 in September, and TNPA’s reels drew 3.7 million views. Read the TNPA case study (/case-studies/tnpa-social-media).
+TNPPL Season 2 brought 12 teams to Express Avenue Mall in Chennai in September 2026, with Cavin’s as title sponsor. EyeLevel ran the league: branding, team and sponsor decks, venue management, match-day operations and live production. We also ran TNPA’s Instagram through the season. Reels on TNPA’s profile drew 14.5 million views, 75% of them from reels that partners published with TNPA. Read the TNPA case study (/case-studies/tnpa-social-media).
 
 ### Why clients pick EyeLevel for events
 

@@ -104,7 +104,7 @@ Every lead lands in your CRM or a Google Sheet with its campaign, ad and keyword
 
 #### Da One Sports, Gwalior: 1,283 parent enquiries from one campaign
 
-We ran Meta lead ads for the launch of Shikhar Dhawan’s first High Performance Centre. One campaign in May 2026 brought in 1,283 parent enquiries, and the cost per lead was 44% lower than the trial campaign before it. Read the Da One Sports case study (/case-studies/da-one-sports).
+We ran Meta lead ads for the launch of Shikhar Dhawan’s first High Performance Centre. The May 2026 launch campaign brought in 1,283 enquiries. The cost per confirmed Gwalior-based enquiry was 57% lower than in the April trial campaign, and the share of parents who said their child is based in Gwalior rose from 68% to 96%. Read the Da One Sports case study (/case-studies/da-one-sports).
 
 #### Right Hospitals, Chennai
 

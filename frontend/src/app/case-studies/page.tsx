@@ -32,7 +32,7 @@ export const metadata: Metadata = buildMetadata({
   description: DESCRIPTION,
   canonical: PAGE_URL,
   url: PAGE_URL,
-  image: `${ORIGIN}${tnpaSocialMedia.fullVideo?.poster}`,
+  image: `${ORIGIN}${tnpaSocialMedia.shareImage}`,
 });
 
 const card = (

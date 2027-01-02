@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,8 @@ import { Menu, X, ArrowUp } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import eyelevelLogo from "@/assets/branding/eyelevel_Logo.svg";
 import mascotGrowth from "@/assets/global/mascot/hide.webp";
+import { industries } from "@/data/industries";
+import { IndustryMenu } from "./IndustryMenu";
 const navLinks = [
   {
     href: "/services",
@@ -195,8 +197,8 @@ const Header = ({ compact = false, hideMenu = false, wide = false }: HeaderProps
                 {navLinks.map((link) => {
                   const isActive = pathname.startsWith(link.href);
                   return (
+                    <Fragment key={link.href}>
                     <Link
-                      key={link.href}
                       href={link.href}
                       className={`relative transition-colors text-[15px] ${isActive
                         ? "text-brand-black font-bold"
@@ -212,6 +214,8 @@ const Header = ({ compact = false, hideMenu = false, wide = false }: HeaderProps
                         />
                       )}
                     </Link>
+                    {link.href === "/services" && <IndustryMenu pathname={pathname} />}
+                    </Fragment>
                   );
                 })}
               </div>
@@ -314,6 +318,23 @@ const Header = ({ compact = false, hideMenu = false, wide = false }: HeaderProps
                         >
                           {link.label.toUpperCase()}
                         </Link>
+                        {link.href === "/services" && (
+                          <div className="py-2 text-center">
+                            <p className="font-bricolage text-base font-semibold text-foreground/85">
+                              Who We Grow
+                            </p>
+                            {industries.map((industry) => (
+                              <Link
+                                key={industry.href}
+                                href={industry.href}
+                                onClick={() => setIsMenuOpen(false)}
+                                className={`font-dela text-xl md:text-2xl lg:text-3xl tracking-[0.08em] transition-all duration-200 text-primary hover:scale-105 block py-2 text-center ${pathname.startsWith(industry.href) ? "opacity-100" : "opacity-70 hover:opacity-100"}`}
+                              >
+                                {industry.name.toUpperCase()}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </motion.div>
                     ))}
                   </div>

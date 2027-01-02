@@ -98,6 +98,10 @@ const nextConfig: NextConfig = {
       ["/portfolio", "/case-studies"],
       ["/portfolio/:path*", "/case-studies"],
 
+      // Case studies taken down on 29 Dec 2026.
+      ["/case-studies/pickabuuu", "/case-studies"],
+      ["/case-studies/brigade-real-estate-shoot", "/case-studies"],
+
       // First address of the Tiruppur event page. Its files still load from /tiruppur/...
       ["/tiruppur", "/tacfair_booking"],
 

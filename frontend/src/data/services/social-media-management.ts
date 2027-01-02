@@ -215,7 +215,7 @@ export const socialMediaManagementContent: ServicePageContent = {
       id: "how-we-ran-instagram-for-the-tamil",
       heading: "How we ran Instagram for the Tamil Nadu Pickleball Association",
       paragraphs: [
-        "We ran TNPA’s Instagram from April to December 2026. The account went from 3 posts a month to 210 in September, when we covered Cavin’s TNPPL Season 2 live from Express Avenue Mall in Chennai. TNPA’s own 414 posts drew 3.7 million views. [Read the TNPA case study](/case-studies/tnpa-social-media).",
+        "We have managed TNPA’s social media since February 2026. For Season 2 of its TNPPL league, we planned the season around the audiences of its 12 franchises, owners and media partners. Reels on TNPA’s Instagram profile drew 14.5 million views, and the account grew from 1,968 to 7,818 followers. TNPA’s own reels brought 3.7 million of those views. [Read the TNPA case study](/case-studies/tnpa-social-media).",
       ],
       image: "/case-studies/tnpa-social-media-thumb.jpg",
       othersIntro: "Other brands:",

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { fetchAllPublishedPosts, fetchCategories } from "@/lib/blogApi";
 import { careerDetailRoutes, jobListings } from "@/data/careers";
 import { CASE_STUDIES_LAST_UPDATED, caseStudies } from "@/data/caseStudies";
+import { industries } from "@/data/industries";
 import {
   fetchPublicJobsServer,
   isRecruitmentEnabledServer,
@@ -23,22 +24,23 @@ const staticRoutes: Record<string, string> = {
   "/": "2026-12-24",
   "/services": SERVICES_LAST_UPDATED,
   "/services/agentic-ai": SERVICES_LAST_UPDATED,
-  "/services/performance-marketing": SERVICES_LAST_UPDATED,
+  "/services/performance-marketing": "2026-12-30",
   "/services/chatgpt-ads": SERVICES_LAST_UPDATED,
-  "/services/social-media-management": SERVICES_LAST_UPDATED,
+  "/services/social-media-management": "2026-12-30",
   "/services/seo-aeo-geo": SERVICES_LAST_UPDATED,
-  "/services/event-management": SERVICES_LAST_UPDATED,
+  "/services/event-management": "2026-12-30",
   "/services/ai-video-production": SERVICES_LAST_UPDATED,
-  "/services/web-development": SERVICES_LAST_UPDATED,
-  "/services/app-development": SERVICES_LAST_UPDATED,
+  "/services/web-development": "2026-12-30",
+  "/services/app-development": "2026-12-30",
   "/services/game-development": SERVICES_LAST_UPDATED,
   "/services/ai-agent-development": SERVICES_LAST_UPDATED,
   "/services/custom-software-development": SERVICES_LAST_UPDATED,
-  "/case-studies": "2026-12-28",
+  ...Object.fromEntries(industries.map(({ href, updated }) => [href, updated])),
+  "/case-studies": "2026-12-30",
   ...Object.fromEntries(
     caseStudies.map((study) => [
       `/case-studies/${study.slug}`,
-      CASE_STUDIES_LAST_UPDATED,
+      study.updated ?? CASE_STUDIES_LAST_UPDATED,
     ]),
   ),
   "/about": "2026-12-28",

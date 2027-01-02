@@ -7,10 +7,11 @@ export const daOneSports: CaseStudy = {
     "Meta lead ads for the launch of Shikhar Dhawan’s first High Performance Centre.",
   tags: ["Performance marketing"],
   seo: {
-    title: "How Da One Sports cut the true cost of a local enquiry by 57%",
+    title: "Da One Sports: 57% lower cost per local enquiry",
     description:
-      "The trial campaign looked healthy on the dashboard, until we counted only the families based in Gwalior.",
+      "See how EyeLevel rebuilt Meta lead ads for Shikhar Dhawan’s cricket centre in Gwalior and cut the cost per confirmed local enquiry by 57%.",
   },
+  updated: "2026-12-30",
   breadcrumb: "Da One Sports",
   heading: "How Da One Sports cut the true cost of a local enquiry by 57%",
   summary:

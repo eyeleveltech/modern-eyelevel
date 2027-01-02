@@ -49,7 +49,7 @@ An app on top of your store, with push notifications, saved carts and faster che
 
 #### App UI and UX design
 
-Wireframes, screens and a clickable prototype, designed by the same team that designed the Pickabuuu (/case-studies/pickabuuu) brand and website UI.
+Wireframes, screens and a clickable prototype, designed by the same team that designed the Pickabuuu brand and website UI.
 
 ### Native or cross-platform: which is right for you?
 

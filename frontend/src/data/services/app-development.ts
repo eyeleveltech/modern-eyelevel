@@ -104,7 +104,7 @@ export const appDevelopmentContent: ServicePageContent = {
         },
         {
           title: "App UI and UX design",
-          description: "Wireframes, screens and a clickable prototype, designed by the same team that designed the [Pickabuuu](/case-studies/pickabuuu) brand and website UI.",
+          description: "Wireframes, screens and a clickable prototype, designed by the same team that designed the Pickabuuu brand and website UI.",
           icon: "pen",
         },
       ],
@@ -306,15 +306,6 @@ export const appDevelopmentContent: ServicePageContent = {
         {
           label: "Game development",
           href: "/services/game-development",
-        },
-      ],
-    },
-    {
-      label: "Case study",
-      links: [
-        {
-          label: "Pickabuuu",
-          href: "/case-studies/pickabuuu",
         },
       ],
     },

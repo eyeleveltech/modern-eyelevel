@@ -117,7 +117,7 @@ export const webDevelopmentContent: ServicePageContent = {
           id: "ui-and-ux-design",
           heading: "UI and UX design",
           paragraphs: [
-            "Every build starts with design. We map the pages, sketch wireframes and design the screens, then test them on real phones. For Pickabuuu, a gift registry, we designed the brand and every screen of the website from one set of design rules. [Read the Pickabuuu case study](/case-studies/pickabuuu).",
+            "Every build starts with design. We map the pages, sketch wireframes and design the screens, then test them on real phones. For Pickabuuu, a gift registry, we designed the brand and every screen of the website from one set of design rules.",
           ],
           image: "/case-studies/pickabuuu-short-thumb.jpg",
           wideImage: "/case-studies/pickabuuu-thumb.jpg",
@@ -199,9 +199,8 @@ export const webDevelopmentContent: ServicePageContent = {
         },
         {
           title: "Pickabuuu",
-          description: "Brand identity and the full website UI for an Indian wishlist and gift registry. [Case study](/case-studies/pickabuuu).",
+          description: "Brand identity and the full website UI for an Indian wishlist and gift registry.",
           image: "/case-studies/pickabuuu-thumb.jpg",
-          href: "/case-studies/pickabuuu",
         },
       ],
     },
@@ -334,10 +333,6 @@ export const webDevelopmentContent: ServicePageContent = {
         {
           label: "Vilaasa Estates",
           href: "/case-studies/vilaasa-estates",
-        },
-        {
-          label: "Pickabuuu",
-          href: "/case-studies/pickabuuu",
         },
       ],
     },

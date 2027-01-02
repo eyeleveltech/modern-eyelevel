@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ComponentType } from "react";
-import { CaseStudyTemplate } from "@/components/caseStudies/CaseStudyTemplate";
 import { DaOneSports } from "@/components/caseStudies/pages/DaOneSports";
 import { DinamalarFilm } from "@/components/caseStudies/pages/DinamalarFilm";
 import { TnpaSocialMedia } from "@/components/caseStudies/pages/TnpaSocialMedia";
@@ -15,7 +14,6 @@ import {
   CASE_STUDIES_LAST_UPDATED,
   caseStudies,
   getCaseStudy,
-  templateCaseStudies,
 } from "@/data/caseStudies";
 import {
   ORG_ID,
@@ -29,7 +27,7 @@ import "@/styles/case-studies.css";
 
 const ORIGIN = "https://theeyelevelstudio.com";
 
-/** Case studies with a designed page of their own. The rest use the template. */
+/** Every case study in the data needs its page here. */
 const DESIGNED_PAGES: Record<string, ComponentType<{ study: CaseStudy }>> = {
   "da-one-sports": DaOneSports,
   "dinamalar-ai-film": DinamalarFilm,
@@ -85,10 +83,10 @@ function videoSchema(video: CaseStudyVideo) {
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
-  if (!study) notFound();
-  const url = `${ORIGIN}/case-studies/${study.slug}`;
   const DesignedPage = DESIGNED_PAGES[slug];
-  const templateStudy = templateCaseStudies.find((item) => item.slug === slug);
+  if (!study || !DesignedPage) notFound();
+  const url = `${ORIGIN}/case-studies/${study.slug}`;
+  const updated = study.updated ?? CASE_STUDIES_LAST_UPDATED;
 
   return (
     <>
@@ -114,7 +112,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             },
             publisher: { "@id": ORG_ID },
             datePublished: CASE_STUDIES_LAST_UPDATED,
-            dateModified: CASE_STUDIES_LAST_UPDATED,
+            dateModified: updated,
             mainEntityOfPage: url,
           },
           ...[study.fullVideo, study.shortVideo].flatMap((video) =>
@@ -128,15 +126,9 @@ export default async function CaseStudyPage({ params }: PageProps) {
           faqPageSchema(study.faqs, { url }),
         ]}
       />
-      {DesignedPage ? (
-        <>
-          <Header wide />
-          <DesignedPage study={study} />
-          <EnhancedFooter showCTA={false} showMascots={false} />
-        </>
-      ) : (
-        templateStudy && <CaseStudyTemplate study={templateStudy} />
-      )}
+      <Header wide />
+      <DesignedPage study={study} />
+      <EnhancedFooter showCTA={false} showMascots={false} />
     </>
   );
 }

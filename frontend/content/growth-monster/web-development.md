@@ -41,7 +41,7 @@ Next.js and React are the right pick when you need top speed, custom features or
 
 ### UI and UX design
 
-Every build starts with design. We map the pages, sketch wireframes and design the screens, then test them on real phones. For Pickabuuu, a gift registry, we designed the brand and every screen of the website from one set of design rules. Read the Pickabuuu case study (/case-studies/pickabuuu).
+Every build starts with design. We map the pages, sketch wireframes and design the screens, then test them on real phones. For Pickabuuu, a gift registry, we designed the brand and every screen of the website from one set of design rules.
 
 ### Shopify, WordPress or Next.js: which should you pick?
 
@@ -78,7 +78,7 @@ VERTX runs drone light shows. We built the website, set up SEO and the Google Bu
 
 #### Pickabuuu
 
-Brand identity and the full website UI for an Indian wishlist and gift registry. Case study (/case-studies/pickabuuu).
+Brand identity and the full website UI for an Indian wishlist and gift registry.
 
 ### Why build with EyeLevel?
 

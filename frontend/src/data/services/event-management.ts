@@ -43,6 +43,7 @@ export const eventManagementContent: ServicePageContent = {
     heading: "Event management company in Chennai",
     headingUnderline: "in Chennai",
     line: "Sports leagues, corporate events, award nights and launches, planned, run and promoted by one team.",
+    video: "event-management",
     intro: {
       text: "EyeLevel Growth Studio is an event management company in Chennai. We plan and run sports leagues, corporate events, award nights, product launches and conferences across India. We ran Cavin’s TNPPL Season 2, a 12-team pickleball league at Express Avenue Mall. We also handle the marketing: sponsors, event branding, ticket and registration campaigns, photo and video crews, and content after the day.",
       points: [
@@ -219,7 +220,7 @@ export const eventManagementContent: ServicePageContent = {
       id: "how-we-ran-tnppl-season-2-a",
       heading: "How we ran TNPPL Season 2, a 12-team pickleball league",
       paragraphs: [
-        "TNPPL Season 2 brought 12 teams to Express Avenue Mall in Chennai in September 2026, with Cavin’s as title sponsor. EyeLevel ran the league: branding, team and sponsor decks, venue management, match-day operations and live production. We also ran TNPA’s Instagram through the season. The account went from 3 posts a month to 210 in September, and TNPA’s reels drew 3.7 million views. [Read the TNPA case study](/case-studies/tnpa-social-media).",
+        "TNPPL Season 2 brought 12 teams to Express Avenue Mall in Chennai in September 2026, with Cavin’s as title sponsor. EyeLevel ran the league: branding, team and sponsor decks, venue management, match-day operations and live production. We also ran TNPA’s Instagram through the season. Reels on TNPA’s profile drew 14.5 million views, 75% of them from reels that partners published with TNPA. [Read the TNPA case study](/case-studies/tnpa-social-media).",
       ],
       image: brand6Image,
     },

@@ -26,6 +26,7 @@ Use only these colours. They are the brand.
 | Butter `--butter` | `#fcfac2` | Buttons, small tags, a picture panel now and then |
 | Black `--black` | `#0a0a0a` | Outlines, hard shadows, body text on light sections |
 
+- **Who We Grow (industry) pages stay green.** Use only the three greens (forest mid, forest, forest deep) as section backgrounds, with lime for headings and small highlights. A page may have one lime panel. No cream or lime sections. Cards and drawings there may also use moss `#3f5f51` and sage `#6f9478`.
 - No bright yellow, blue, orange, red or purple in backgrounds, panels or drawings. The only bright yellow is the mascot. Client logos and photos keep their real colours.
 - People's photos sit on lime. Use the same colour for everyone in a group.
 - Headings are lime on green, and forest on cream, lime or mist.
@@ -117,6 +118,7 @@ Every heading of the same level is the same size on the whole page. Do not make 
 | Home | `frontend/src/components/sections/home/Home.module.css` |
 | Main Services page | `frontend/src/styles/services.css` |
 | Case studies | `frontend/src/styles/case-studies.css` |
+| Who We Grow (industry pages) | `frontend/src/styles/industries.css` |
 | About (design only) | `EyeLevel_About_Redesign.html` |
 | Careers (design only) | `EyeLevel_Careers_Redesign.html` |
 
